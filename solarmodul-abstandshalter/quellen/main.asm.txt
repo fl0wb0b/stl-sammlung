@@ -2,9 +2,26 @@ partdown 3
 assembly "Solarmodul-Abstandshalter 10 mm" {
   use a = part("haelfte.part")
   use b = part("haelfte.part")
+  use mutter_1 = part("schmelzmutter.part")
+  use schraube_1 = part("senkschraube.part")
+  use mutter_2 = part("schmelzmutter.part")
+  use schraube_2 = part("senkschraube.part")
+  use mutter_3 = part("schmelzmutter.part")
+  use schraube_3 = part("senkschraube.part")
+  use mutter_4 = part("schmelzmutter.part")
+  use schraube_4 = part("senkschraube.part")
   frame seam = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   joint place_a = fixed(seam, a.joint, same_way: true)
   joint place_b = fixed(a.joint, b.joint_turned, same_way: true)
+  joint m1 = fixed(a.insert_a, mutter_1.seat, same_way: true)
+  joint s1 = fixed(a.screw_a, schraube_1.seat, same_way: true)
+  joint m2 = fixed(a.insert_b, mutter_2.seat, same_way: true)
+  joint s2 = fixed(a.screw_b, schraube_2.seat, same_way: true)
+  joint m3 = fixed(b.insert_a, mutter_3.seat, same_way: true)
+  joint s3 = fixed(b.screw_a, schraube_3.seat, same_way: true)
+  joint m4 = fixed(b.insert_b, mutter_4.seat, same_way: true)
+  joint s4 = fixed(b.screw_b, schraube_4.seat, same_way: true)
   check no_collisions()
   check size.x < 402 mm
+  check size.y < 35 mm
 }

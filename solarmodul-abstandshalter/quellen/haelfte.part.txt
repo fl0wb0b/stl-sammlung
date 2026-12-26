@@ -13,6 +13,8 @@ part "Abstandshalter-Haelfte" {
   param peg_w = 7 mm in 5..9 mm "Zapfen-Kantenlaenge"
   param peg_gap = 0.12 mm in 0..0.3 mm "Spiel am Zapfen je Seite"
   param stop_out = 12 mm in 8..14 mm "Ueberstand Anschlag je Seite"
+  param insert_d = 4 mm in 3.8..4.4 mm "Bohrung Schmelzmutter"
+  param sink_d = 7.2 mm in 6.8..7.6 mm "Senkung Schraubenkopf"
   let tip = lap - 0.15 mm
   let mid_x = -(half_length + lap) / 2
 
@@ -52,9 +54,14 @@ part "Abstandshalter-Haelfte" {
   sketch peg_hole_plan on xz { holes = repeat(rect(peg_w + 2 * peg_gap, peg_w + 2 * peg_gap, turn: 45 deg), at: [[-18 mm, -12 mm], [-18 mm, 38 mm]]) }
   peg_holes = cut(peg_hole_plan)
 
-  // Optional: M4-Schraube oder Kabelbinder als Sicherung
-  sketch lock_plan on xz { hole = circle(d: 4.5 mm, center: [0, 38 mm]) }
-  lock_hole = cut(lock_plan)
+  // Kurze Schmelzmuttern M3 x 4 in der Verbindungsflaeche
+  // why: von dort eingeschmolzen, die andere Haelfte deckt sie ab
+  insert_holes = hole(lap_cut.start, at: [[7 mm, 0, -12 mm], [7 mm, 0, 38 mm]], d: insert_d)
+
+  // Senkungen fuer M3 x 8, Koepfe liegen unter der Oberflaeche
+  // why: im unteren Bereich gleitet der Modulrahmen darueber
+  screw_low = hole(plate.front.near([-7 mm, -gap / 2, -12 mm]), at: [[-7 mm, -gap / 2, -12 mm]], d: 3.4 mm, countersink_d: sink_d)
+  screw_high = hole(plate.front.near([-7 mm, -gap / 2, 38 mm]), at: [[-7 mm, -gap / 2, 38 mm]], d: 3.4 mm, countersink_d: sink_d)
 
   // Kanten am Druckbett brechen, gegen breite erste Schicht
   bed_edges = chamfer(edges(plate.top), 0.8 mm, run_on: false)
@@ -62,4 +69,8 @@ part "Abstandshalter-Haelfte" {
   frame print_bed = place(plate.top, at: [0, 0])
   frame joint = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame joint_turned = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame insert_a = place(origin: [7 mm, -0.05 mm, -12 mm], z: [0, 1, 0])
+  frame insert_b = place(origin: [7 mm, -0.05 mm, 38 mm], z: [0, 1, 0])
+  frame screw_a = place(origin: [-7 mm, -gap / 2 + 0.24 mm, -12 mm], z: [0, -1, 0])
+  frame screw_b = place(origin: [-7 mm, -gap / 2 + 0.24 mm, 38 mm], z: [0, -1, 0])
 }

@@ -1,0 +1,11 @@
+partdown 3
+part "Schmelzmutter M3 x 4" {
+  material "360 brass"
+  color "#c9a14a"
+  bought
+  designation "Gewindeeinsatz M3 x 4 kurz zum Einschmelzen, Bohrung 4,0 mm"
+  // rough: Raendel weggelassen, Aussenmass wie die Bohrung
+  sketch plan on xy { ring = circle(d: 4 mm) - circle(d: 3.02 mm) }
+  ring = extrude(plan, 4 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
