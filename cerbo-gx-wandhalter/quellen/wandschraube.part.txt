@@ -1,0 +1,15 @@
+partdown 3
+part "Wandschraube M6 mit Scheibe" {
+  material "304 stainless"
+  color "#b9bcc0"
+  bought
+  designation "M6, Länge passend zu Wand und Dübel, mit Scheibe 12 mm"
+  // rough: Länge hängt von Wand und Dübel ab
+  sketch washer_plan on xy { washer = circle(d: 12 mm) }
+  washer = extrude(washer_plan, 1.6 mm)
+  sketch head_plan on washer.top { head = ngon(6, across: 10 mm) }
+  head = extrude(head_plan, 4 mm)
+  sketch shank_plan on xy { shank = circle(d: 6 mm) }
+  shank = extrude(shank_plan, 36 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

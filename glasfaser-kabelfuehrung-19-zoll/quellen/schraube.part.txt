@@ -1,0 +1,12 @@
+partdown 3
+part "Senkschraube M4" {
+  material "304 stainless"
+  color "#d5d9dd"
+  bought
+  designation "Senkschraube ISO 10642 M4 x 16, A2"
+  sketch half on xz { side = polygon([[0, 0], [4 mm, 0], [4 mm, -0.3 mm], [2 mm, -2.3 mm], [2 mm, -16 mm], [0, -16 mm]]) }
+  body = revolve(half, axis: y)
+  sketch key_plan on body.top { key = ngon(6, across: 2.5 mm) }
+  key = cut(key_plan, depth: 1.5 mm)
+  frame seat = place(origin: [0, 0, -0.25 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

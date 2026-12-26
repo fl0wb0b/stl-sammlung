@@ -1,0 +1,65 @@
+{
+ "title": "Kabelzug unten",
+ "format": "5.159",
+ "target": 2,
+ "maxDeflection": "3 mm",
+ "body": "main.asm#halter",
+ "inputs": [
+  "halter.overhang",
+  "halter.overhang_low",
+  "halter.room",
+  "halter.rail_t",
+  "halter.lug"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dirzdyc2166136261;axis=z;parts=0l4fe,1,1 1qtgy,4,4 3815p,1,0 5pdnn,4,4 bj67k,1,0 u3ww1,1,0 x9ska,4,4;0l4fe:contact=-76.7,76.7,-76.6,76.7 -34,0,-34,-34 -56,48,-39,39;1qtgy:contact=-76.7,76.7,-74.3,-74.3,68.7,68.7,-68.7,-68.7,74.3,74.3 -34,0,-34,-34,-34,-34,-27.5,-27.5,-27.5,-27.5 -56,48,-31.8,-31.8,26.2,26.2,-26.2,-26.2,31.8,31.8;5pdnn:contact=-76.7,76.7,-61,-61,49,49,-49,-49,61,61 -34,0,-11.6,-11.6,-11.6,-11.6,0,0,0,0 -56,48,-33,-33,21,21,-21,-21,33,33;x9ska:contact=-76.7,76.7,-73.8,-73.8,69.2,69.2,-69.2,-69.2,73.8,73.8 -34,0,-34,-34,-34,-34,-28.3,-28.3,-28.3,-28.3 -56,48,-31.3,-31.3,26.7,26.7,-26.7,-26.7,31.3,31.3;5pdnn:material=304 stainless;halter.overhang @ halter.overhang:mm1:9 @ halter.overhang=9;halter.overhang_low @ halter.overhang_low:mm1:17 @ halter.overhang_low=17;halter.room @ halter.room:mm1:30 @ halter.room=30;halter.rail_t @ halter.rail_t:mm1:10 @ halter.rail_t=10;halter.lug @ halter.lug:mm1:6 @ halter.lug=6;#=28ahvu",
+  "touches": "0=1;0:5pdnn=1;1=1;1:5pdnn=1;2=1;2:5pdnn=1;3=1;3:5pdnn=1;4=0",
+  "strength": "formed=",
+  "answer": "source=dirzdyc2166136261;axis=z;solid=350960045;strength=2969604251;up=[0,0,1];asked=196661651;seconds=24",
+  "edges": "akuia9=x 0~0 -35.75~35.75 middle min0:1.9 max1:-1.9,y -24~-24 -24~-24 near min:-24 min:-24,z -55~-55 -56~-35 near min:-56 min2:-52.5|low_slots concave [0,1,0] from [1.9,-30,-52.5] to [2.5,-24,-51.9] 0t7z-1sqs-157-6zmi-gbpc-@2zvl|low_slots concave [0,1,0] from [-2.5,-30,-52.5] to [-1.9,-24,-51.9] 0t7z-1n2m-157-7hzn-qeq9-@nqol|low_slots flat [0,0,1] from [-55.6,-34,-52.5] to [55.6,-24,-52.5] 0t7z-lpm3-53-@rgt4"
+ },
+ "partBox": [
+  [-76.66,-34,-56],
+  [76.66,0,48]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "60 s",
+ "clamps": [
+  {
+   "name": "Schraube 1",
+   "faces": [
+    "heads flat [0,-1,0] from [48.01,-6,20.01] to [62,-6,33.99] 0t7z-nsam-48-tkgv-mszf-@x6n8"
+   ]
+  },
+  {
+   "name": "Schraube 2",
+   "faces": [
+    "heads flat [0,-1,0] from [-61.99,-6,20.01] to [-48,-6,33.99] 0t7z-c520-48-guzw-yq06-@x6n8"
+   ]
+  },
+  {
+   "name": "Schraube 3",
+   "faces": [
+    "heads flat [0,-1,0] from [48.01,-6,-33.99] to [62,-6,-20.01] 0t7z-em1k-48-yq06-guzw-@x6n8"
+   ]
+  },
+  {
+   "name": "Schraube 4",
+   "faces": [
+    "heads flat [0,-1,0] from [-61.99,-6,-33.99] to [-48,-6,-20.01] 0t7z-lbb2-48-mszf-tkgv-@x6n8"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Kabel",
+   "faces": [
+    "low_rail flat [0,1,0] from [-35.75,-24,-56] to [35.75,-24,-35] 0t7z-xup4-83-4t7u-24bp-@qa2t"
+   ],
+   "spot": [0,"-24 mm","-55 mm"],
+   "force": [0,"-100 N",0]
+  }
+ ]
+}

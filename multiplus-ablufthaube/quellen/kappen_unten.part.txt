@@ -1,0 +1,16 @@
+partdown 3
+part "MultiPlus-II Eckkappe unten" {
+  material "ABS"
+  color "#66696c"
+  bought
+  designation ""
+  // rough: Umriss aus der Seitenansicht skaliert, 31 breit
+  sketch side_plan on yz { cap = polygon([[10 mm, 60 mm], [10 mm, 26 mm], [16 mm, 20 mm], [42 mm, 2 mm], [86 mm, 0], [86 mm, 20 mm], [58 mm, 24 mm], [37 mm, 38 mm], [36 mm, 60 mm]], corner: 1.5 mm) }
+  cap = extrude(side_plan, 161.5 mm)
+  // innen hohl um Dach und Seite
+  sketch core_plan on yz(160 mm) { core = polygon([[13.8 mm, 70 mm], [14 mm, 27.4 mm], [43.6 mm, 5 mm], [90 mm, 3.5 mm], [90 mm, 70 mm]]) }
+  core = cut(core_plan, depth: 160 mm)
+  sketch inner_plan on xy(80 mm) { gone = rect(128.9 mm, 200 mm, center: [64.45 mm, 50 mm]) }
+  inner = cut(inner_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

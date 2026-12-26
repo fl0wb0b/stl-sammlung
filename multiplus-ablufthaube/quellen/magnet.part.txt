@@ -1,0 +1,10 @@
+partdown 3
+part "Magnet 10 x 3" {
+  material "NdFeB" (density: 7500 kg/m3)
+  color "#c9ccd0"
+  bought
+  designation "Neodym-Scheibenmagnet 10 x 3 mm, temperaturfest N35H oder besser"
+  sketch plan on xy { disc = circle(d: 10 mm) }
+  disc = extrude(plan, 3 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

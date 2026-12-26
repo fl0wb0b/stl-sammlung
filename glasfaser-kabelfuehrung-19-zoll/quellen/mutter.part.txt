@@ -1,0 +1,10 @@
+partdown 3
+part "Sicherungsmutter M4" {
+  material "304 stainless"
+  color "#b9bfc5"
+  bought
+  designation "Sicherungsmutter DIN 985 M4, A2"
+  sketch plan on xy { nut = ngon(6, across: 7 mm) - circle(d: 4 mm) }
+  nut = extrude(plan, 5 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Lüfterrahmen 140" {
+  material "PA12"
+  color "#c9b79c"
+  mass 170 g
+  bought
+  // rough: Form vereinfacht, zusammen mit dem Rad 225 g
+  designation "Noctua-Lüfter 140 x 140 x 25 mm, Lochabstand 124,5 mm, 12 V PWM"
+  sketch plan on xy { outline = rect(140 mm, 140 mm, corner: 5 mm) - circle(d: 136 mm) }
+  frame_body = extrude(plan, 25 mm)
+  // why: Noctua bläst zur Seite mit Streben und Aufkleber, die muss nach oben zum Deckel
+  sketch stator_plan on xy(22 mm) { stator = circle(d: 42 mm) + spin(slot(from: [0, 0], to: [67.5 mm, 0], width: 3.5 mm), count: 4) }
+  stator = extrude(stator_plan, 2.7 mm)
+  sketch sticker_plan on stator.top { sticker = circle(d: 36 mm) }
+  sticker = extrude(sticker_plan, 0.3 mm)
+  color sticker.end "#f2e9d6"
+  screw_holes = hole(frame_body.top, at: grid(center: [0, 0], count: [2, 2], step: [124.5 mm, 124.5 mm]), d: 4.4 mm)
+  frame top_face = place(origin: [0, 0, 25 mm], z: [0, 0, 1])
+  frame spindle = place(origin: [0, 0, 1.5 mm], z: [0, 0, 1])
+}

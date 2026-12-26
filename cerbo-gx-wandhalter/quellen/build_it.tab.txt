@@ -1,0 +1,204 @@
+{
+ "title": "Build it",
+ "about": "Drucken, anschrauben, Cerbo aufsetzen",
+ "show": "build",
+ "format": "4.159",
+ "inputs": [
+  "22 mm <= halter.room <= 40 mm",
+  "9 mm <= halter.overhang <= 16 mm",
+  "12 mm <= halter.overhang_low <= 20 mm",
+  "halter.lug = 6 mm",
+  "halter.wall_screw = 6.5 mm",
+  "halter.insert_d = 4.2 mm",
+  "8 mm <= halter.rail_t <= 13 mm",
+  "halter.screw_head = 16 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material}-Filament, 1,75 mm, 1-kg-Spule",
+   "parts": [
+    "halter.part"
+   ],
+   "note": "Der Halter braucht etwa {parts.mass as mass}.\nReserve für einen Fehldruck ist dabei.",
+   "count": 1,
+   "inputs": [
+    "material = PETG or ASA"
+   ]
+  },
+  {
+   "name": "Kabelbinder, höchstens 4,8 mm breit, 200 mm lang",
+   "note": "Ein Stück je Kabel.\n12 reichen für alle Schlitze: 5 oben, 7 unten.",
+   "count": 12
+  }
+ ],
+ "tools": [
+  "Messschieber",
+  "Zollstock oder Maßband",
+  "Wasserwaage",
+  "Bleistift",
+  "3D-Drucker, Druckbett ab 180 × 180 mm",
+  "Lötkolben, am besten mit Einsatz für M3-Einpressmuttern",
+  "Leitungssucher",
+  "Bohrmaschine",
+  "Steckschlüssel SW 10 mit Verlängerung",
+  "Innensechskantschlüssel 2 mm",
+  "Seitenschneider",
+  "Zweipoliger Spannungsprüfer"
+ ],
+ "before": [
+  {
+   "title": "Ohren am echten Cerbo messen",
+   "note": "Bitte vor dem Drucken prüfen.\nLochabstand der Ohren: 143 × 58 mm, von Mitte zu Mitte.\nGehäuse: 154 × 78 mm samt Ohren.\nOhren etwa 3,5 mm dick. Ab 4,5 mm nimm M3 × 12 statt M3 × 10.\nWeicht der Lochabstand ab, nicht drucken, sondern erst die Maße ändern."
+  },
+  {
+   "title": "Platz zu den Kabelkanälen messen",
+   "note": "Vom Cerbo-Gehäuse bis zum Kanal:\noben etwa 40 mm, unten etwa {halter.overhang_low + 18 mm as length}.\nDas ist geschätzt, mit Stecker und Kabelbogen. Steife Kabel brauchen mehr."
+  },
+  {
+   "title": "Länge der unteren Stecker messen",
+   "note": "Miss, wie weit die Stecker von Relais und Versorgung unten herausragen.\nDie Leiste ist {halter.overhang_low as length} lang und soll bündig enden.\nWenn nötig, stell am Halter „Überstand unten“ um."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "halter.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Halter drucken",
+     "note": "Die Cerbo-Seite liegt auf dem Druckbett, ohne Stützen.\n6 Wände, 100 % Füllung, 0,2 mm Schichthöhe.\nPrüf die Werte im Slicer. Die Zugtests gelten nur damit.\nDas Filament vorher trocknen.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Halter mit der Cerbo-Seite nach oben legen",
+   "note": "Die vier 4,2-mm-Bohrungen in den Ohren zeigen nach oben.\nReste vom Druckbett an den Kanten entfernen.",
+   "moves": [
+    {
+     "on": "halter",
+     "up": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Vier Einpressmuttern einschmelzen",
+   "note": "Lötkolben auf etwa 230 °C stellen.\nMutter gerade ansetzen und langsam eindrücken, bis sie bündig ist.\nAbkühlen lassen, dann eine M3-Schraube von Hand probieren.\nLötkolben und Mutter sind heiß.",
+   "moves": [
+    {
+     "add": "einsaetze",
+     "on": "halter",
+     "from": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Cerbo und Relaiskreise freischalten",
+   "note": "Ohne Cerbo fehlen ESS-Regelung und BMS-Daten, wenn sie über ihn laufen. Anlage vorher geordnet herunterfahren.\nVersorgung des Cerbo an der Sicherung trennen, gegen Einschalten sichern, Spannungsfreiheit prüfen.\nRelaiskontakte können Fremdspannung führen, also auch diese Kreise freischalten.\nErst dann die Stecker beschriften und abziehen.\nHängt der Cerbo schon an der Stelle, jetzt abnehmen.",
+   "show": [
+    "halter"
+   ]
+  },
+  {
+   "title": "Vier Löcher an der Wand anzeichnen",
+   "note": "Zuerst mit dem Leitungssucher prüfen.\nLochbild: {2 * halter.screw_x as length} breit, {2 * halter.screw_z as length} hoch.\nHalter als Schablone anhalten, mit der Wasserwaage ausrichten und durch die Langlöcher anzeichnen.\nDie Leiste mit den beiden einzelnen Schlitzen außen gehört nach unten.",
+   "show": [
+    "halter"
+   ]
+  },
+  {
+   "title": "Löcher bohren",
+   "note": "Viermal für M6. Dübel und Länge nach Wand.",
+   "do": {
+    "tool": "drill",
+    "on": "wall(wandschrauben)"
+   }
+  },
+  {
+   "title": "Halter an die Wand schrauben",
+   "note": "Vier M6-Schrauben, je eine Scheibe mit 12 mm Außendurchmesser.\nMit SW 10 und Verlängerung durch die großen Bohrungen.\nAlle ansetzen, ausrichten, dann handfest anziehen. Kunststoff nicht quetschen.",
+   "moves": [
+    {
+     "on": "halter",
+     "wall": "+y"
+    },
+    {
+     "add": "wandschrauben",
+     "on": "halter",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Kabelbinder jetzt einfädeln",
+   "note": "Solange der Cerbo ab ist, kommst du gut an die Schlitze.\nVon hinten durch einen Schlitz, vorn durch die Rille, durch den nächsten zurück.\nDicke Kabel: einen Schlitz überspringen.\nAußen unten: durch den Schlitz und um das Ende der Leiste.\nNoch nicht zuziehen.",
+   "show": [
+    "halter"
+   ]
+  },
+  {
+   "title": "Kabel hinter dem Halter verlegen",
+   "note": "Kabel zwischen Wand und Halter durchführen, Enden oben und unten herausschauen lassen.\nNicht über Schraubenköpfe oder scharfe Kanten ziehen.\nDas Kabel der Versorgung unten etwas zur Mitte führen, weil außen eine Rippe sitzt.",
+   "show": [
+    "halter"
+   ]
+  },
+  {
+   "title": "Cerbo auf den Halter setzen",
+   "note": "Gehäuse gerade ansetzen, die vier Ohren liegen auf den Einpressmuttern.\nPrüfen, dass kein Kabel eingeklemmt ist.",
+   "moves": [
+    {
+     "add": [
+      "boden",
+      "haube",
+      "streifen",
+      "klemmen"
+     ],
+     "on": "halter",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Cerbo mit vier M3 festschrauben",
+   "note": "Alle vier M3 × 10 von Hand ansetzen, dann mit dem 2-mm-Schlüssel leicht anziehen.\nZu fest dreht die Mutter aus dem Kunststoff.",
+   "moves": [
+    {
+     "add": "schrauben",
+     "on": "boden",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Kabel um die Leisten legen, festbinden",
+   "note": "Kabel vom Stecker um die Kante der Leiste nach hinten führen, einen lockeren Bogen lassen.\nKabelbinder zuziehen, ohne das Kabel zu quetschen, und Enden abschneiden.\nUnten bleibt der Stecker dafür abgezogen, sonst kommst du kaum an die Schlitze.",
+   "show": [
+    "halter",
+    "boden"
+   ]
+  },
+  {
+   "title": "Stecker einstecken und prüfen",
+   "note": "Alle Stecker nach Beschriftung einstecken, Polung der Versorgung prüfen.\nLeicht an jedem Kabel ziehen: Am Stecker darf sich nichts bewegen.\nErst dann einschalten.\nBMS, Wechselrichter, Netzwerk und Relais am Cerbo prüfen."
+  },
+  {
+   "title": "Später: vor dem Abziehen freischalten",
+   "note": "Willst du unten an einen Kabelbinder, zuerst die Versorgung des Cerbo und die Relaiskreise freischalten.\nDann den Stecker abziehen und den Kabelbinder tauschen."
+  }
+ ]
+}

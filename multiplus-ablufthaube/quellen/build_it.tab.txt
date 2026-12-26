@@ -1,0 +1,468 @@
+{
+ "title": "Build it",
+ "about": "Eine Haube drucken, zusammenbauen und testen",
+ "show": "build",
+ "format": "4.159",
+ "inputs": [
+  "haube.fan = 140 mm",
+  "haube.fan_t = 25 mm",
+  "haube.fan_holes = 124.5 mm",
+  "haube.wall = 3 mm",
+  "haube.seal = 3 mm",
+  "haube.flange_w = 10 mm",
+  "haube.foot_pad = 1 mm",
+  "haube.magnet_d = 10.2 mm",
+  "haube.magnet_t = 3.2 mm",
+  "haube.lid_seal = 1 mm",
+  "40 mm <= haube.chamber <= 50 mm",
+  "luefterdeckel.plate = 6 mm",
+  "fanggitter.slot_w <= 5 mm"
+ ],
+ "tools": [
+  "Messschieber und Zollstock",
+  "Geschlossener 3D-Drucker, Bett mindestens 180 x 180 mm",
+  "Lötkolben mit Spitze für M3-Gewindeeinsätze",
+  "Innensechskant 2 mm und 2,5 mm",
+  "Maulschlüssel 7 mm",
+  "Cutter",
+  "Multimeter"
+ ],
+ "buy": [
+  {
+   "name": "Für drei Hauben",
+   "note": "Diese Liste gilt für EINE Haube. Erst eine bauen und testen, dann nachkaufen.\nFür drei alles mal 3, außer Netzteil, 5-V-Wandler und ESP32: die reichen einmal für alle."
+  },
+  {
+   "name": "{material} Filament, hellgrau",
+   "note": "Für {parts}.\nMit Brandklasse V-0 im Datenblatt kaufen. Sie gilt für das Material, nicht als Nachweis für das Druckteil.",
+   "parts": [
+    "haube.part",
+    "luefterdeckel.part",
+    "fanggitter.part"
+   ],
+   "inputs": [
+    "material = ABS FR, UL94 V-0"
+   ]
+  },
+  {
+   "name": "Lüftertyp: Noctua NF-A14x25 G2 PWM",
+   "note": "Das ist der Typ zur Zeile „Noctua-Lüfter 140 x 140“, also 2 Stück, nicht zusätzlich.\nLaut Noctua liegen je Lüfter Verlängerung NA-EC1, 4 Silikonstifte NA-AV2 und Silikonpads bei. Stifte und Silikonrahmen nur kaufen, wenn die beiliegenden nicht passen."
+  },
+  {
+   "name": "Moosgummi: Sorte",
+   "note": "Gilt für alle Dichtbänder der Liste: flammgeschützte Sorte wählen, zum Beispiel UL94 HF-1.\nBand 10 x 5 mm zusammen etwa 1 m, Band 3 x 1 mm zusammen etwa 1,2 m."
+  },
+  {
+   "name": "Epoxidkleber, zwei Komponenten",
+   "note": "Für die Magnete, warmfest laut Datenblatt."
+  },
+  {
+   "name": "Kabelbinder 2,5 mm breit",
+   "count": 4
+  },
+  {
+   "name": "Steuerkabel 8-adrig, außen etwa 5 mm",
+   "note": "7 Adern belegt, 1 Reserve. Länge bis zur Steuerung messen."
+  },
+  {
+   "name": "Temperaturfühler DS18B20"
+  },
+  {
+   "name": "Widerstand 4,7 kΩ",
+   "note": "Fühlerdaten nach 3,3 V."
+  },
+  {
+   "name": "NPN-Transistor, zum Beispiel BC547",
+   "note": "Für das PWM-Signal."
+  },
+  {
+   "name": "Widerstand 1 kΩ",
+   "note": "Vom ESP32 zur Basis."
+  },
+  {
+   "name": "Widerstand 10 kΩ",
+   "note": "Einer von Basis nach GND, zwei für die beiden Tachosignale.",
+   "count": 3
+  },
+  {
+   "name": "ESP32 Entwicklungsboard",
+   "note": "Einmal für alle drei Hauben."
+  },
+  {
+   "name": "Netzteil Mean Well HDR-30-12",
+   "note": "12 V, einmal für alle drei Hauben."
+  },
+  {
+   "name": "Wandler 12 V auf 5 V, mindestens 1 A",
+   "note": "Versorgt den ESP32, einmal für alle drei Hauben."
+  }
+ ],
+ "before": [
+  {
+   "title": "Vorher lesen: Freiraum am Gerät",
+   "note": "Victron verlangt bei parallelen Geräten mindestens 10 cm Freiraum unter, über und neben dem Gerät.\nMit dem eigenen Freiraum vergleichen. Die Haube behebt das nicht, die Zuluft bleibt eng."
+  },
+  {
+   "title": "Dach und Eckkappen messen",
+   "note": "Noch nichts drucken, die Dachform ist aus der Victron-Zeichnung abgegriffen.\nZwischen den oberen Eckkappen: Der Haubenhals ist {haube.low_x * 2 as length} breit, im Modell sind 258 mm frei.\nDachknick im Modell 54 mm hinter der Front, dahinter steigt das Dach leicht zur Wand.\nWeicht etwas mehr als 2 mm ab, erst das Modell ändern."
+  },
+  {
+   "title": "Abluftspalt und Wandabstand messen",
+   "note": "Dachkante bis Wand: im Modell etwa 32 mm.\nGerätefront bis Wand: im Modell 148 mm.\nBreite des Ausschnitts in der Dachkante: im Modell 289 mm."
+  },
+  {
+   "title": "Platz für den Mittelsteg prüfen",
+   "note": "In der Mitte greift ein Steg hinter die Dachkante.\nMit der Taschenlampe schauen, nichts in den Spalt stecken.\nFrei sein müssen: 7 mm Breite, 14 mm nach hinten, 11 mm nach unten ab Dachkante."
+  },
+  {
+   "title": "Platz über dem Gerät prüfen",
+   "note": "Die Haube ist 302 mm breit und steht vorn 18 mm über.\nSie ragt {all.zmax - deckel.zmax as length} über das Dach, dazu kommt Platz für Hand und Abluft.\nMit einem Magneten testen, ob das Dachblech hält."
+  }
+ ],
+ "steps": [
+  {
+   "title": "Rohteile am Gerät anhalten",
+   "note": "Druck nach Datenblatt des Filaments, geschlossener Drucker, gut lüften.\nHaube und Deckel liegen mit der Oberseite auf dem Bett.\nBeide rohen Hälften kurz auf das Gerät halten: Hals zwischen den Kappen, Steg hinter der Dachkante.\nPasst es nicht, hier stoppen.",
+   "show": [
+    "haube_r"
+   ]
+  },
+  {
+   "title": "Gewindeeinsätze einschmelzen",
+   "note": "Je Hälfte 4 lange Einsätze M3 x 5,7 von oben in die Dome.\nJe Hälfte 2 kurze Einsätze M3 x 4 von unten in die Gitterauflagen.\nSenkrecht und bündig, dann abkühlen lassen.",
+   "moves": [
+    {
+     "add": "einsaetze_r",
+     "on": "haube_r",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "gittermuttern_r",
+     "on": "haube_r",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "einsaetze_l",
+     "on": "haube_l",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "gittermuttern_l",
+     "on": "haube_l",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Magnete einkleben",
+   "note": "Je Hälfte 3 Magnete mit Epoxid in die runden Taschen der Füße.\nSie dürfen nicht überstehen. Die Polung ist egal, das Dach ist Stahlblech.\nVoll aushärten lassen.",
+   "moves": [
+    {
+     "add": "magnete_r",
+     "on": "haube_r",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "magnete_l",
+     "on": "haube_l",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Silikonpads unter die Füße kleben",
+   "note": "Je Hälfte 3 Pads über die Magnete, 1 Pad unter die vordere Stütze.\nSo soll nichts hart auf dem Blech liegen.",
+   "moves": [
+    {
+     "add": "pads_r",
+     "on": "haube_r",
+     "from": "-z"
+    },
+    {
+     "add": "stuetzpad_r",
+     "on": "haube_r",
+     "from": "-z"
+    },
+    {
+     "add": "pads_l",
+     "on": "haube_l",
+     "from": "-z"
+    },
+    {
+     "add": "stuetzpad_l",
+     "on": "haube_l",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Beide Hälften verschrauben",
+   "note": "Auf ebener Fläche ausrichten, die Oberkanten müssen fluchten.\nVon oben in den offenen Kasten greifen: Schrauben M4 x 12 von rechts durch die Mittelwand, Muttern links.\nHandfest anziehen, Kunststoff nicht quetschen.",
+   "moves": [
+    {
+     "add": "haube_l",
+     "on": "haube_r",
+     "from": "-x"
+    },
+    {
+     "add": "bolzen",
+     "on": "haube_r",
+     "from": "+z",
+     "slide": [
+      "16 mm",
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "muttern",
+     "on": "haube_l",
+     "from": "+z",
+     "slide": [
+      "-9 mm",
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Fanggitter einsetzen",
+   "note": "Von oben, die Vorderkante steil nach unten geneigt.\nVorderkante unter die Auflagen führen, flach schwenken, dann die Zungen in die Schlitze der Rückwand schieben.\nJe Seite 2 Schrauben M3 x 6 von unten.\nEs soll Kleinteile auffangen, bevor sie ins Gerät fallen. Nie weglassen.",
+   "moves": [
+    {
+     "add": "fanggitter_r",
+     "on": "haube_r",
+     "from": "+z"
+    },
+    {
+     "add": "fanggitter_l",
+     "on": "haube_l",
+     "from": "+z"
+    },
+    {
+     "add": "gitterschrauben_r",
+     "on": "fanggitter_r",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "gitterschrauben_l",
+     "on": "fanggitter_l",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Moosgummi aufkleben",
+   "note": "Flächen entfetten.\nBand 10 x 5 mm unter den Flansch, dazu ein gerades Stück auf die Rückseite.\nReststück in die linke Kerbe, dort kommt kein Kabel durch.",
+   "moves": [
+    {
+     "add": "dichtung_r",
+     "on": "haube_r",
+     "from": "-z"
+    },
+    {
+     "add": "dichtung_l",
+     "on": "haube_l",
+     "from": "-z"
+    },
+    {
+     "add": "stopfen",
+     "on": "haube_l",
+     "from": "+y"
+    },
+    {
+     "add": "wandband",
+     "on": "haube_r",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Lüfter richtig herum an die Deckel",
+   "note": "Die Seite mit dem runden Aufkleber und den Streben muss nach OBEN zum Gitter zeigen, dorthin bläst der Lüfter.\nDas Bild zeigt es richtig: Aufkleber beim Gitter, glatte Nabe unten.\nMit 4 Silikonstiften und 1 mm Silikon dazwischen befestigen, schmales Band auf den Deckelrand.\nRad von Hand drehen, es darf nicht streifen.",
+   "moves": [
+    {
+     "add": "deckeldichtung_r",
+     "on": "luefterdeckel_r",
+     "from": "-z"
+    },
+    {
+     "add": "rahmen_r",
+     "on": "luefterdeckel_r",
+     "from": "-z"
+    },
+    {
+     "add": "rad_r",
+     "on": "luefter_r",
+     "from": "-z"
+    },
+    {
+     "add": "luefter_r",
+     "on": "luefterdeckel_r",
+     "from": "-z"
+    },
+    {
+     "add": "stifte_r",
+     "on": "luefterdeckel_r",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "deckeldichtung_l",
+     "on": "luefterdeckel_l",
+     "from": "-z"
+    },
+    {
+     "add": "rahmen_l",
+     "on": "luefterdeckel_l",
+     "from": "-z"
+    },
+    {
+     "add": "rad_l",
+     "on": "luefter_l",
+     "from": "-z"
+    },
+    {
+     "add": "luefter_l",
+     "on": "luefterdeckel_l",
+     "from": "-z"
+    },
+    {
+     "add": "stifte_l",
+     "on": "luefterdeckel_l",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Deckelschrauben sichern",
+   "note": "Je Deckel 4 Senkschrauben M3 x 12 von oben durchstecken.\nVon unten je einen O-Ring aufschieben, er soll die Schraube am Deckel halten.",
+   "moves": [
+    {
+     "add": "deckelschrauben_r",
+     "on": "luefterdeckel_r",
+     "from": "+z"
+    },
+    {
+     "add": "oringe_r",
+     "on": "luefterdeckel_r",
+     "from": "-z"
+    },
+    {
+     "add": "deckelschrauben_l",
+     "on": "luefterdeckel_l",
+     "from": "+z"
+    },
+    {
+     "add": "oringe_l",
+     "on": "luefterdeckel_l",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Kabel anlöten",
+   "note": "Von beiden Verlängerungen NA-EC1 das Ende verwenden, in das der Lüfterstecker passt.\nNoctua-Farben: gelb 12 V, schwarz GND, blau PWM, grün Tacho.\n12 V, GND und PWM beider Lüfter gemeinsam, jeder Tacho auf eine eigene Ader.\nFühler: 3,3 V und Daten auf je eine Ader, GND gemeinsam. Eine Ader bleibt frei.\nDas beiliegende Y-Kabel nicht nehmen, es meldet nur eine Drehzahl."
+  },
+  {
+   "title": "Lüfterrichtung prüfen",
+   "note": "Vor dem Einbau 12 V anlegen, Deckel mit dem Gitter nach oben.\nEinen Papierstreifen über jedes Gitter halten: Er muss nach oben fliegen.\nSonst den Lüfter umdrehen.\nDanach beide Drehzahlen und den Fühler am ESP32 prüfen."
+  },
+  {
+   "title": "Kabel und Fühler in der Haube befestigen",
+   "note": "Leitung zum linken Lüfter über dem Fanggitter durch das Fenster zwischen den Kammern führen.\nIm Modell gibt es keinen Fühlerhalter: Den DS18B20 mit Kabelbinder zwischen Fanggitter und Lüfter in die Abluft setzen, ohne den Lüfter zu berühren.\nKabel rechts an der Öse zugentlasten, dann hinten durch die offene Kerbe zur Wand.\nNichts darf in ein Lüfterrad reichen."
+  },
+  {
+   "title": "Deckel aufschrauben",
+   "note": "Lüfter anstecken, Deckel gerade von oben einsetzen, kein Kabel einklemmen.\nJe 4 Schrauben über Kreuz handfest anziehen, bis das Band anliegt.",
+   "moves": [
+    {
+     "add": "luefterdeckel_r",
+     "on": "haube_r",
+     "from": "+z"
+    },
+    {
+     "add": "luefterdeckel_l",
+     "on": "haube_l",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Das MultiPlus bleibt geschlossen",
+   "note": "Es hängt fertig an der Wand, das Bild zeigt nur seine Teile.\nKein Blech öffnen, nichts in den Abluftspalt fallen lassen.\nDach entstauben und entfetten.",
+   "moves": [
+    {
+     "add": "deckel",
+     "on": "geraet",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "streifen",
+      "anzeige",
+      "kappe_r",
+      "kappe_l",
+      "kappe_ru",
+      "kappe_lu"
+     ],
+     "on": "deckel",
+     "from": "-y"
+    },
+    {
+     "add": "halter",
+     "on": "geraet",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Haube auf das Gerät setzen",
+   "note": "Das Gehäuse des MultiPlus bleibt zu.\nHaube fertig montiert von oben absenken, Rückseite an der Wand, Kabel in der Kerbe.\nDer Mittelsteg greift hinter die Dachkante.\nAlle Füße müssen aufliegen, nichts darf kippeln oder nach vorn rutschen.",
+   "moves": [
+    {
+     "add": "haube_r",
+     "on": "deckel",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Steuerung anschließen",
+   "note": "12 V aus dem eigenen Netzteil, der ESP32 über den 5-V-Wandler. GND überall verbinden.\nPWM: ESP32 über 1 kΩ an die Basis, 10 kΩ von Basis nach GND, Emitter an GND, Kollektor an PWM. Das Signal ist damit invertiert.\nJeder Tacho mit 10 kΩ, Fühlerdaten mit 4,7 kΩ nach 3,3 V.\nESP32 abziehen: Beide Lüfter sollen dann voll laufen."
+  },
+  {
+   "title": "Erste Haube testen",
+   "note": "Interner Lüfter und Temperaturschutz des MultiPlus bleiben aktiv.\nUnter Volllast Temperatur, Ladestrom und Geräusch mit und ohne Haube vergleichen.\nDann die Haubenlüfter abschalten: Wird das Gerät deutlich wärmer oder regelt früher ab, die Haube abnehmen.\nIn den ersten Tagen Sitz, Kabel und Verformung prüfen.\nErst danach weitere Hauben drucken."
+  }
+ ],
+ "flexible": [
+  "fanggitter_r",
+  "fanggitter_l",
+  "stifte_r",
+  "stifte_l",
+  "deckel"
+ ]
+}

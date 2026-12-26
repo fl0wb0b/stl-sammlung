@@ -1,0 +1,18 @@
+partdown 3
+part "MultiPlus-II Deckel" {
+  material "1018 steel"
+  color "#0b8fd3"
+  bought
+  designation ""
+  // Dachkanten wie in der Haube, aus der Zeichnung skaliert
+  sketch side_plan on yz { sheet = polygon([[4 mm, 533.3 mm], [53.8 mm, 557.7 mm], [140.6 mm, 565.3 mm], [140.6 mm, 545.4 mm], [139.1 mm, 545.3 mm], [139.1 mm, 563.6 mm], [54.2 mm, 556.2 mm], [5.4 mm, 532.2 mm], [14.5 mm, 100 mm], [13 mm, 100 mm]]) }
+  sheet = extrude(side_plan, 317 mm, both: true)
+  // Seitenlaschen
+  sketch ear_plan on yz(158 mm) { ear = polygon([[4 mm, 533.3 mm], [53.8 mm, 557.7 mm], [140.6 mm, 565.3 mm], [140.6 mm, 545.4 mm], [60 mm, 538 mm], [24 mm, 520 mm], [32 mm, 100 mm], [13 mm, 100 mm]]) }
+  right_ear = extrude(ear_plan, 2 mm)
+  left_ear = mirror(right_ear, across: yz)
+  // rough: Ausschnitt hinten, 289 x 25 aus der Isometrie skaliert
+  sketch notch_plan on xy(580 mm) { notch = rect(289 mm, 45 mm, center: [0, 138.1 mm], corner: 3 mm) }
+  notch = cut(notch_plan, depth: 50 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

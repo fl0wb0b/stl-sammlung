@@ -1,0 +1,162 @@
+[
+ {
+  "id": "mp2tab",
+  "type": "tab",
+  "label": "MultiPlus Lüfter"
+ },
+ {
+  "id": "mp2brk",
+  "type": "mqtt-broker",
+  "name": "MQTT-Broker eintragen",
+  "broker": "",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true
+ },
+ {
+  "id": "mp2n",
+  "type": "inject",
+  "z": "mp2tab",
+  "name": "Nacht 23:55: 25 %",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "",
+  "crontab": "55 23 * * *",
+  "once": false,
+  "onceDelay": "5",
+  "topic": "",
+  "payload": "25",
+  "payloadType": "num",
+  "x": 170,
+  "y": 80,
+  "wires": [
+   [
+    "mp2set"
+   ]
+  ]
+ },
+ {
+  "id": "mp2d",
+  "type": "inject",
+  "z": "mp2tab",
+  "name": "Tag 05:05: 35 %",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "",
+  "crontab": "05 05 * * *",
+  "once": false,
+  "onceDelay": "5",
+  "topic": "",
+  "payload": "35",
+  "payloadType": "num",
+  "x": 170,
+  "y": 120,
+  "wires": [
+   [
+    "mp2set"
+   ]
+  ]
+ },
+ {
+  "id": "mp2set",
+  "type": "mqtt out",
+  "z": "mp2tab",
+  "name": "Grunddrehzahl",
+  "topic": "mp2-luefter/number/grunddrehzahl/command",
+  "qos": "1",
+  "retain": "false",
+  "broker": "mp2brk",
+  "x": 440,
+  "y": 100,
+  "wires": []
+ },
+ {
+  "id": "mp2in",
+  "type": "mqtt in",
+  "z": "mp2tab",
+  "name": "Stillstand",
+  "topic": "mp2-luefter/binary_sensor/+/state",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "mp2brk",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 140,
+  "y": 200,
+  "wires": [
+   [
+    "mp2f"
+   ]
+  ]
+ },
+ {
+  "id": "mp2on",
+  "type": "mqtt in",
+  "z": "mp2tab",
+  "name": "ESP32 online/offline",
+  "topic": "mp2-luefter/status",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "mp2brk",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 160,
+  "y": 240,
+  "wires": [
+   [
+    "mp2f"
+   ]
+  ]
+ },
+ {
+  "id": "mp2f",
+  "type": "function",
+  "z": "mp2tab",
+  "name": "nur Störungen",
+  "func": "const key = msg.topic;\nconst last = context.get(key);\ncontext.set(key, msg.payload);\nif (last === msg.payload) return null;\n\nif (key.endsWith(\"/status\")) {\n    if (msg.payload !== \"offline\") return null;\n    msg.payload = \"Lüftersteuerung offline\";\n    return msg;\n}\nconst m = key.match(/stillstand-(\\d)([lr])/);\nif (!m || msg.payload !== \"ON\") return null;\nmsg.payload = \"Lüfter steht: Haube \" + m[1] + (m[2] === \"l\" ? \" links\" : \" rechts\");\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 380,
+  "y": 220,
+  "wires": [
+   [
+    "mp2dbg"
+   ]
+  ]
+ },
+ {
+  "id": "mp2dbg",
+  "type": "debug",
+  "z": "mp2tab",
+  "name": "Störung",
+  "active": true,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": true,
+  "complete": "payload",
+  "targetType": "msg",
+  "statusVal": "payload",
+  "statusType": "auto",
+  "x": 580,
+  "y": 220,
+  "wires": []
+ }
+]

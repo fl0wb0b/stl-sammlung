@@ -1,0 +1,23 @@
+partdown 3
+part "Dichtband zum Dach" {
+  // rough: Bandmaß 10 x 5 mm angenommen, Produkt noch nicht gewählt
+  // Auf 3 mm zusammengedrückt gezeichnet
+  material "EPDM foam" (density: 150 kg/m3)
+  color "#2a2a2b"
+  bought
+  designation "EPDM-Moosgummiband selbstklebend 10 x 5 mm, 0,27 m"
+  use haube = part("haube.part")
+  let d = haube.flange_w - 0.3 mm
+  sketch plan on xy(530 mm) {
+    outside = polygon([[0.2 mm, 10.3 mm], [125 mm, 10.3 mm], [125 mm, 89.1 mm], [150.7 mm, 111.1 mm], [150.7 mm, 140 mm], [0.2 mm, 140 mm]], corner: [0, 15.7 mm, 24.3 mm, 13.7 mm, 0, 0])
+    inside = polygon([[-9 mm, 10 mm + d], [125.3 mm - d, 10 mm + d], [125.3 mm - d, 89 mm + 0.46 * d], [151 mm - d, 111 mm + 0.46 * d], [151 mm - d, 160 mm], [-9 mm, 160 mm]], corner: [0, 6 mm, 34 mm, 4 mm, 0, 0])
+    band = outside - inside
+  }
+  band = extrude(plan, 60 mm)
+  sketch low_plan on yz { below = polygon([[-20 mm, 500 mm], [160 mm, 500 mm], [160 mm, 557.75 mm + 106.2 mm * 0.0882], [53.8 mm, 557.75 mm], [-20 mm, 557.75 mm - 73.8 mm * 0.49]]) }
+  low = cut(low_plan)
+  let up = haube.seal
+  sketch high_plan on yz { above = polygon([[-20 mm, 640 mm], [160 mm, 640 mm], [160 mm, 557.7 mm + up + 106.2 mm * 0.0882], [53.8 mm, 557.7 mm + up], [-20 mm, 557.7 mm + up - 73.8 mm * 0.49]]) }
+  high = cut(high_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

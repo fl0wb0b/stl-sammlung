@@ -1,0 +1,10 @@
+partdown 3
+part "O-Ring 3 x 1" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#2a2a2b"
+  bought
+  designation "O-Ring 3 x 1 mm, hält die Schraube am Deckel"
+  sketch plan on xy { ring = circle(d: 5 mm) - circle(d: 3.02 mm) }
+  ring = extrude(plan, 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

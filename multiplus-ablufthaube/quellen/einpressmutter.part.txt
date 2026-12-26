@@ -1,0 +1,11 @@
+partdown 3
+part "Einpressmutter M3" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "Gewindeeinsatz M3 x 5,7 zum Einschmelzen, Bohrung 4,0 mm"
+  // rough: Rändel nicht gezeichnet, hier auf Bohrungsmaß
+  sketch plan on xy { ring = circle(d: 4 mm) - circle(d: 3.02 mm) }
+  ring = extrude(plan, 5.7 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

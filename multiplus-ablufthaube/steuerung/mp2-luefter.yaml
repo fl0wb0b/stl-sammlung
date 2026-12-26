@@ -1,0 +1,234 @@
+# MultiPlus-Ablufthauben: 3 Hauben, je 2x Noctua NF-A14x25 G2 PWM (L = links, R = rechts)
+#
+# PWM:  GPIO -> 1k -> Basis NPN (z. B. BC547), Basis mit 10k nach GND
+#       Kollektor an Pin 4 (blau) beider Luefter einer Haube, Emitter an GND
+#       ESP32 aus oder abgestuerzt = Transistor sperrt = Luefter laufen voll
+# Tacho: Pin 3 (gruen) je Luefter an eigenen GPIO, je 10k nach 3,3 V (nicht nach 5 V oder 12 V)
+# DS18B20: je Haube ein eigener Pin, 4,7k nach 3,3 V
+# GND von 12-V-Netzteil und ESP32 verbinden, ESP32 ueber 12-V-auf-5-V-Wandler
+#
+# Kabel je Haube, 8 Adern: 12 V, GND, PWM, Tacho L, Tacho R, 3,3 V, DS18B20-Daten, Reserve
+
+substitutions:
+  name: mp2-luefter
+
+esphome:
+  name: ${name}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  reboot_timeout: 0s
+
+mqtt:
+  broker: !secret mqtt_broker
+  username: !secret mqtt_username
+  password: !secret mqtt_password
+  topic_prefix: ${name}
+  discovery: false
+  reboot_timeout: 0s
+
+output:
+  - platform: ledc
+    id: pwm1
+    pin: {number: GPIO25, inverted: true}
+    frequency: 25000 Hz
+  - platform: ledc
+    id: pwm2
+    pin: {number: GPIO26, inverted: true}
+    frequency: 25000 Hz
+  - platform: ledc
+    id: pwm3
+    pin: {number: GPIO27, inverted: true}
+    frequency: 25000 Hz
+
+one_wire:
+  - platform: gpio
+    id: bus1
+    pin: GPIO16
+  - platform: gpio
+    id: bus2
+    pin: GPIO17
+  - platform: gpio
+    id: bus3
+    pin: GPIO18
+
+number:
+  - platform: template
+    name: grunddrehzahl
+    id: grund
+    unit_of_measurement: "%"
+    min_value: 20
+    max_value: 100
+    step: 1
+    initial_value: 30
+    restore_value: true
+    optimistic: true
+  - platform: template
+    name: regelstart
+    id: t_start
+    unit_of_measurement: "°C"
+    min_value: 25
+    max_value: 50
+    step: 1
+    initial_value: 38
+    restore_value: true
+    optimistic: true
+  - platform: template
+    name: volllast
+    id: t_voll
+    unit_of_measurement: "°C"
+    min_value: 40
+    max_value: 60
+    step: 1
+    initial_value: 52
+    restore_value: true
+    optimistic: true
+
+sensor:
+  - platform: dallas_temp
+    one_wire_id: bus1
+    id: t1
+    name: abluft-1
+    update_interval: 10s
+  - platform: dallas_temp
+    one_wire_id: bus2
+    id: t2
+    name: abluft-2
+    update_interval: 10s
+  - platform: dallas_temp
+    one_wire_id: bus3
+    id: t3
+    name: abluft-3
+    update_interval: 10s
+
+  # 2 Impulse pro Umdrehung
+  - platform: pulse_counter
+    id: rpm1l
+    name: drehzahl-1l
+    pin: {number: GPIO32, mode: {input: true}}
+    unit_of_measurement: rpm
+    accuracy_decimals: 0
+    update_interval: 10s
+    filters: [{multiply: 0.5}]
+  - platform: pulse_counter
+    id: rpm1r
+    name: drehzahl-1r
+    pin: {number: GPIO33, mode: {input: true}}
+    unit_of_measurement: rpm
+    accuracy_decimals: 0
+    update_interval: 10s
+    filters: [{multiply: 0.5}]
+  - platform: pulse_counter
+    id: rpm2l
+    name: drehzahl-2l
+    pin: {number: GPIO13, mode: {input: true}}
+    unit_of_measurement: rpm
+    accuracy_decimals: 0
+    update_interval: 10s
+    filters: [{multiply: 0.5}]
+  - platform: pulse_counter
+    id: rpm2r
+    name: drehzahl-2r
+    pin: {number: GPIO14, mode: {input: true}}
+    unit_of_measurement: rpm
+    accuracy_decimals: 0
+    update_interval: 10s
+    filters: [{multiply: 0.5}]
+  - platform: pulse_counter
+    id: rpm3l
+    name: drehzahl-3l
+    pin: {number: GPIO19, mode: {input: true}}
+    unit_of_measurement: rpm
+    accuracy_decimals: 0
+    update_interval: 10s
+    filters: [{multiply: 0.5}]
+  - platform: pulse_counter
+    id: rpm3r
+    name: drehzahl-3r
+    pin: {number: GPIO21, mode: {input: true}}
+    unit_of_measurement: rpm
+    accuracy_decimals: 0
+    update_interval: 10s
+    filters: [{multiply: 0.5}]
+
+  - platform: template
+    id: soll1
+    name: soll-1
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: never
+  - platform: template
+    id: soll2
+    name: soll-2
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: never
+  - platform: template
+    id: soll3
+    name: soll-3
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: never
+
+binary_sensor:
+  - platform: template
+    name: stillstand-1l
+    lambda: "return !(id(rpm1l).state > 100);"
+    filters: [{delayed_on: 40s}]
+  - platform: template
+    name: stillstand-1r
+    lambda: "return !(id(rpm1r).state > 100);"
+    filters: [{delayed_on: 40s}]
+  - platform: template
+    name: stillstand-2l
+    lambda: "return !(id(rpm2l).state > 100);"
+    filters: [{delayed_on: 40s}]
+  - platform: template
+    name: stillstand-2r
+    lambda: "return !(id(rpm2r).state > 100);"
+    filters: [{delayed_on: 40s}]
+  - platform: template
+    name: stillstand-3l
+    lambda: "return !(id(rpm3l).state > 100);"
+    filters: [{delayed_on: 40s}]
+  - platform: template
+    name: stillstand-3r
+    lambda: "return !(id(rpm3r).state > 100);"
+    filters: [{delayed_on: 40s}]
+
+# Regelung laeuft im ESP32, auch ohne WLAN, MQTT und Node-RED.
+# Fuehler defekt oder fehlt = 100 %.
+interval:
+  - interval: 10s
+    then:
+      - lambda: |-
+          auto soll = [](float t) -> float {
+            float g = id(grund).state;
+            float a = id(t_start).state;
+            float b = id(t_voll).state;
+            if (std::isnan(t) || std::isnan(g) || std::isnan(a) || std::isnan(b) || b <= a) return 100.0f;
+            if (t <= a) return g;
+            if (t >= b) return 100.0f;
+            return g + (100.0f - g) * (t - a) / (b - a);
+          };
+          float s1 = soll(id(t1).state);
+          float s2 = soll(id(t2).state);
+          float s3 = soll(id(t3).state);
+          id(pwm1).set_level(s1 / 100.0f);
+          id(pwm2).set_level(s2 / 100.0f);
+          id(pwm3).set_level(s3 / 100.0f);
+          id(soll1).publish_state(s1);
+          id(soll2).publish_state(s2);
+          id(soll3).publish_state(s3);

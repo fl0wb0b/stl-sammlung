@@ -1,0 +1,10 @@
+partdown 3
+part "Fußpad" {
+  material "Silicone" (density: 1150 kg/m3)
+  color "#2a2a2b"
+  bought
+  designation "Silikonpad selbstklebend 12 mm rund, 1 mm"
+  sketch plan on xy { disc = circle(d: 12 mm) }
+  disc = extrude(plan, 1 mm, down: true)
+  frame top_face = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

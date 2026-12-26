@@ -1,0 +1,16 @@
+partdown 3
+part "Cerbo GX, Gehäuse" {
+  material "ABS"
+  color "#0b8fd3"
+  bought
+  designation ""
+  mass 1 g
+  // rough: vereinfachte Kulisse, im Gewicht des Unterteils enthalten
+  sketch shell_plan on xz { outline = rect(131 mm, 77.5 mm, corner: 8 mm) }
+  shell_body = extrude(shell_plan, 36 mm, draft: 3 deg)
+  edge = fillet(edges(shell_body.end), 3 mm)
+  sketch dip_plan on shell_body.end { dip = rect(140 mm, 49 mm) }
+  dip = cut(dip_plan, depth: 2.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame stripe = place(origin: [0, -33.5 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

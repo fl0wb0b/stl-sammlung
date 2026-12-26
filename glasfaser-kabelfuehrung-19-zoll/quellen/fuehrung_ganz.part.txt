@@ -1,0 +1,64 @@
+partdown 3
+part "Führung ganz" {
+  // why: ungeteilte Form, aus der die linke und die rechte Hälfte geschnitten werden.
+  material "PC/ABS" (density: 1170 kg/m3)
+  color "#e6e8ea"
+  made by print(walls: 5, infill: 30)
+  param length = 440 mm in 380..444 mm "Länge zwischen den Rackschrauben"
+  param reach = 50 mm in 45..70 mm "Tiefe vor der Rackebene"
+  param plate_t = 2 mm in 1..4 mm "Dicke der Stahlplatte"
+  param wall_t = 5 mm in 4..7 mm "Dicke der Rückwand"
+  param floor_t = 5.5 mm in 4..7 mm "Dicke des Bodens"
+  param post_w = 20 mm in 14..22 mm "Breite der Führungen"
+  param slit = 3.2 mm in 2.4..6 mm "Einlegeschlitz"
+  param bend_r = 30 mm in 20..32 mm "Radius der Kabelflanken"
+  let pitch = 30 mm
+  let low = -21 mm
+  let high = 18 mm
+  let floor_z = low + floor_t
+  let back = -plate_t
+  let front = -reach
+  let half_w = post_w / 2
+  let nose = 4 mm
+  let first = -217 mm
+  // Trennstelle in der Mitte einer Führung.
+  let seam = first + 7 * pitch
+  let screw_z = -2 mm
+  let sill = -8 mm
+
+  // why: Boden 5 mm und Hohlkehle, weil der Boden sonst an der Rückwand am schwächsten ist.
+  // Querschnitt: Rückwand, Boden und eine weich gerundete Schwelle vorn.
+  let crown_y = front + 10 mm
+  let ramp_r = 30 mm
+  let ramp_h = ramp_r + floor_z - sill
+  let ramp_y = crown_y + sqrt(ramp_r * ramp_r - ramp_h * ramp_h)
+  sketch section on yz(-length / 2) {
+    profile = path([back, low], line([back, high]), line([back - wall_t, high]), line([back - wall_t, floor_z + 4 mm]), arc([back - wall_t - 4 mm, floor_z], center: [back - wall_t - 4 mm, floor_z + 4 mm], way: cw), line([ramp_y, floor_z]), arc([crown_y, sill], center: [crown_y, sill - ramp_r], way: ccw), arc([front, sill - 10 mm], center: [crown_y, sill - 10 mm], way: ccw), line([front, low]))
+  }
+  trough = extrude(section, length)
+
+  // Führungen: hinten mit großem Radius zur Seite geöffnet, damit kein Kabel über eine Kante knickt.
+  let tip_w = 1.5 mm
+  let shoulder_y = front + nose
+  let tip_x = bend_r - half_w + tip_w
+  let tip_y = shoulder_y + sqrt(bend_r * bend_r - tip_x * tip_x)
+  let posts = row(from: [first, 0], to: [first + 14 * pitch, 0], count: 15)
+  sketch post_plan on xy(floor_z - 1 mm) {
+    drop = path([-half_w + nose, front], line([half_w - nose, front]), arc([half_w, shoulder_y], center: [half_w - nose, shoulder_y], way: ccw), arc([tip_w, tip_y], center: [half_w - bend_r, shoulder_y], way: ccw), arc([-tip_w, tip_y], radius: 1.6 mm, way: ccw), arc([-half_w, shoulder_y], center: [bend_r - half_w, shoulder_y], way: ccw), arc([-half_w + nose, front], center: [-half_w + nose, shoulder_y], way: ccw))
+    plan = repeat(drop, at: posts) & rect(length, 200 mm)
+  }
+  guides = extrude(post_plan, high - floor_z + 1 mm)
+
+  // Köpfe: machen die Lücke oben bis auf den Einlegeschlitz zu, damit die Kabel drin bleiben.
+  let head_w = (pitch - slit) / 2
+  let flare = head_w - half_w
+  sketch head_plan on xz(reach - 13 mm) {
+    head = polygon([[-half_w, high - 3 mm - flare], [half_w, high - 3 mm - flare], [head_w, high - 3 mm], [head_w, high], [-head_w, high], [-head_w, high - 3 mm]])
+    heads = repeat(head, at: posts) & rect(length, 200 mm)
+  }
+  heads = extrude(head_plan, 13 mm)
+  soft_tops = fillet(edges(heads.top, heads.sides), 1.4 mm)
+
+  // Acht Senkschrauben M4 in einer Linie, je in der Mitte einer Lücke.
+  let screws = [[-202 mm, screw_z], [-142 mm, screw_z], [-82 mm, screw_z], [-22 mm, screw_z], [8 mm, screw_z], [68 mm, screw_z], [128 mm, screw_z], [188 mm, screw_z]]
+}

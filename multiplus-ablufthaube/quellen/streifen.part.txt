@@ -1,0 +1,10 @@
+partdown 3
+part "MultiPlus-II Frontstreifen" {
+  material "ABS"
+  color "#ff7a00"
+  bought
+  designation ""
+  sketch side_plan on yz { band = polygon([[7.18 mm, 380 mm], [6.68 mm, 380 mm], [6.33 mm, 397 mm], [6.83 mm, 397 mm]]) }
+  band = extrude(side_plan, 314 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

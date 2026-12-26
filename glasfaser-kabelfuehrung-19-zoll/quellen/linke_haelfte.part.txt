@@ -1,0 +1,29 @@
+partdown 3
+part "Linke Hälfte" {
+  // why: PC/ABS mit V-0, weil das Teil im Netzwerkschrank unter aktiver Technik sitzt.
+  material "PC/ABS" (density: 1170 kg/m3)
+  color "#3b82c4"
+  made by print(walls: 5, infill: 30)
+  or made by print(walls: 5, infill: 30), material "PETG", warning "Nicht flammgeschützt"
+  use ganz = part("fuehrung_ganz.part")
+  // Die ganze Führung, an der Trennstelle abgeschnitten.
+  body = import(ganz)
+  cut_off = cut(above: yz(ganz.seam))
+  // Schwalbenschwanz: hält die Fuge vorn zusammen, ganz ohne Schraube in der Mitte.
+  sketch key_plan on xy(ganz.low) {
+    key = polygon([[ganz.seam - 1 mm, -44 mm], [ganz.seam, -44 mm], [ganz.seam + 5 mm, -46 mm], [ganz.seam + 5 mm, -36 mm], [ganz.seam, -38 mm], [ganz.seam - 1 mm, -38 mm]])
+  }
+  // why: nur unten, damit der Zug in den dicken Boden geht und nicht in die Führung.
+  key = extrude(key_plan, 18 mm)
+  // Zwei Quetschrippen nehmen der Fuge das Spiel.
+  sketch crush_plan on xy(ganz.low + 3 mm) { crush = repeat(circle(r: 0.6 mm), at: [[ganz.seam + 4.75 mm, -43.5 mm], [ganz.seam + 4.75 mm, -38.5 mm]]) }
+  crush = extrude(crush_plan, 13 mm)
+  // Senkschrauben M4, bündig in der Rückwand.
+  frame wall_face = place(origin: [0, -ganz.plate_t - ganz.wall_t, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch bore_plan on wall_face { bore = repeat(circle(d: 4.5 mm), at: [ganz.screws[0], ganz.screws[1], ganz.screws[2], ganz.screws[3]]) }
+  bores = cut(bore_plan, depth: 10 mm)
+  sketch sink_low on wall_face { rim = repeat(circle(d: 9 mm), at: [ganz.screws[0], ganz.screws[1], ganz.screws[2], ganz.screws[3]]) }
+  sinks = cut(sink_low, depth: 2.25 mm, draft: 45 deg)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -25 mm, ganz.low], z: [0, 0, -1], x: [1, 0, 0])
+}

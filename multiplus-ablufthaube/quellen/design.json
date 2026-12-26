@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-26T15:12:00Z"
+ },
+ "title": "MultiPlus-II 5000 Ablufthaube oben",
+ "units": "metric",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Warme Luft steigt durch die Haube"
+  },
+  {
+   "title": "Build it",
+   "about": "Drucken, verschrauben, aufsetzen"
+  },
+  {
+   "title": "Check airflow",
+   "about": "Estimate: wie stark drosselt der Spalt?"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-26T15:31:39.312Z"}
+}

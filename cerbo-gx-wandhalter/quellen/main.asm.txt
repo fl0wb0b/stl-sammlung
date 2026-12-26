@@ -1,0 +1,28 @@
+partdown 3
+assembly "Cerbo GX Wandabstandshalter" {
+  use halter = part("halter.part")
+  use einsaetze = part("einpressmutter.part", copies: 4)
+  use boden = part("cerbo_boden.part")
+  use haube = part("cerbo_haube.part")
+  use streifen = part("cerbo_streifen.part")
+  use klemmen = part("cerbo_klemmen.part")
+  use wandschrauben = part("wandschraube.part", copies: 4)
+  use schrauben = part("schraube_m3.part", copies: 4)
+
+  joint muttern = fixed(halter.insert_seats, einsaetze.seat, same_way: true)
+  joint cerbo_ab = prismatic(halter.cerbo_seat, boden.seat, same_way: true, limit: 0..120 mm, at: 0 mm)
+  joint c2 = fixed(boden.lid, haube.seat, same_way: true)
+  joint c3 = fixed(haube.stripe, streifen.seat, same_way: true)
+  joint c4 = fixed(boden.below, klemmen.seat, same_way: true)
+  joint w0 = fixed(halter.wall_seat_0, wandschrauben[0].seat, same_way: true)
+  joint w1 = fixed(halter.wall_seat_1, wandschrauben[1].seat, same_way: true)
+  joint w2 = fixed(halter.wall_seat_2, wandschrauben[2].seat, same_way: true)
+  joint w3 = fixed(halter.wall_seat_3, wandschrauben[3].seat, same_way: true)
+  joint s0 = fixed(boden.screw_seat_0, schrauben[0].seat, same_way: true)
+  joint s1 = fixed(boden.screw_seat_1, schrauben[1].seat, same_way: true)
+  joint s2 = fixed(boden.screw_seat_2, schrauben[2].seat, same_way: true)
+  joint s3 = fixed(boden.screw_seat_3, schrauben[3].seat, same_way: true)
+
+  fit gewinde = threaded(schrauben, einsaetze)
+  fit gepresst = pressed(einsaetze, halter, by: 0.25 mm)
+}

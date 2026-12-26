@@ -1,0 +1,11 @@
+partdown 3
+part "Silikonstift" {
+  material "Silicone" (density: 1150 kg/m3)
+  color "#7a4f35"
+  bought
+  // rough: Form vereinfacht, Stift hält den Lüfter ohne harte Schraube
+  designation "Anti-Vibrations-Stift aus Silikon für 25-mm-Lüfter, z. B. Noctua NA-AV"
+  sketch half on xz { section = polygon([[0, -0.3 mm], [4.8 mm, -0.3 mm], [4.8 mm, -2.4 mm], [2 mm, -2.4 mm], [2 mm, -32.2 mm], [4 mm, -32.2 mm], [1.5 mm, -38 mm], [0, -38 mm]]) }
+  pin = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

@@ -1,0 +1,111 @@
+{
+ "title": "Build it",
+ "about": "Drucken, bohren und ins Rack schrauben",
+ "show": "build",
+ "format": "4.159",
+ "inputs": [
+  "fuehrung_ganz.length = 440 mm",
+  "fuehrung_ganz.plate_t = 2 mm",
+  "4 mm <= fuehrung_ganz.wall_t <= 5 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material} Filament, flammgeschützt V-0",
+   "parts": [
+    "linke_haelfte.part",
+    "rechte_haelfte.part"
+   ],
+   "note": "Etwa 300 g für beide Hälften, zum Beispiel Spectrum PC/ABS FR V0.",
+   "inputs": [
+    "material = PC/ABS"
+   ]
+  },
+  {
+   "name": "Rackschrauben M6 mit Käfigmuttern",
+   "count": 4
+  }
+ ],
+ "tools": [
+  "Akkuschrauber oder Bohrmaschine",
+  "Metallbohrer 4,5 mm",
+  "Körner und Hammer",
+  "Inbusschlüssel 2,5 mm",
+  "Schraubenschlüssel 7 mm",
+  "Feile oder Entgrater",
+  "Stift"
+ ],
+ "before": [
+  {
+   "title": "Platz im Schrank messen",
+   "note": "Von der Rackebene bis zur geschlossenen Tür.\nGebraucht werden etwa 58 mm: Stecker etwa 45 mm, dazu der Kabelbogen.\nStehen eure Stecker weiter vor, Winkel-Knickschutz verwenden."
+  }
+ ],
+ "making": [],
+ "steps": [
+  {
+   "title": "Hälften zusammenstecken",
+   "note": "Linke Hälfte flach hinlegen.\nRechte Hälfte von oben auf den Schwalbenschwanz drücken, bis beide Böden eben sind.\nKlemmt es, die zwei schmalen Rippen am Zapfen etwas abschaben.",
+   "moves": [
+    {
+     "add": "rechte_haelfte",
+     "on": "linke_haelfte",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Löcher in der Stahlplatte anzeichnen",
+   "note": "Führung mittig auf die Platte legen, links und rechts gleich viel Rand.\nUnterkante der Führung knapp über der Plattenkante.\nDurch die acht Löcher anzeichnen, dann die Führung wieder abnehmen.",
+   "moves": [
+    {
+     "add": "stahlplatte",
+     "on": "linke_haelfte",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Acht Löcher bohren",
+   "note": "Führung vorher abnehmen, Platte festspannen.\nKörnen, mit 4,5 mm bohren, Löcher entgraten.\nSpäne nicht im Netzwerkschrank machen.",
+   "do": {
+    "tool": "drill",
+    "on": "stahlplatte.bores"
+   }
+  },
+  {
+   "title": "Führung anschrauben",
+   "note": "Senkschrauben von vorn durch die Lücken stecken.\nVon hinten die Muttern aufdrehen.\nErst alle ansetzen, dann von der Mitte nach außen handfest anziehen.",
+   "moves": [
+    {
+     "add": "schrauben",
+     "on": "stahlplatte",
+     "from": "-y"
+    },
+    {
+     "add": "muttern",
+     "on": "stahlplatte",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Unter den Switch ins Rack setzen",
+   "note": "Direkt in die Höheneinheit unter dem Switch.\nMit vier M6-Schrauben an den Rackschienen befestigen.",
+   "show": [
+    "stahlplatte"
+   ]
+  },
+  {
+   "title": "Kabel einlegen",
+   "note": "Jedes Kabel einzeln durch den schmalen Schlitz von oben in die Lücke unter seinem Port drücken.\nHinten in der Rinne nach links oder rechts führen.\nNicht straff ziehen: beim Einlegen mindestens 20 mm Radius, fertig verlegt mindestens 10 mm.",
+   "show": [
+    "linke_haelfte",
+    "rechte_haelfte"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+partdown 3
+part "Fanggitter" {
+  // why: soll Schrauben und Kleinteile auffangen, bevor sie in den Abluftspalt fallen
+  material "ABS FR, UL94 V-0" (density: 1180 kg/m3)
+  color "#6f767c"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA", warning "Normal brennbar, am Wechselrichter nicht empfohlen"
+
+  use haube = part("haube.part")
+  param slot_w = 5 mm in 4..5 mm "Schlitzbreite, kleiner als ein M3-Schraubenkopf"
+  param bar_w = 1.2 mm in 1.2..3 mm "Stegbreite"
+
+  // Eine ebene Platte, liegt vorn auf den Auflagen und steigt zur Rückwand
+  sketch side_plan on yz(3.8 mm) { sheet = polygon([[72 mm, haube.grid_top - 3.23 mm - 1 mm * haube.grid_rise], [144.6 mm, haube.grid_top - 3.23 mm + 71.6 mm * haube.grid_rise], [144.6 mm, haube.grid_top + 71.6 mm * haube.grid_rise], [72 mm, haube.grid_top - 1 mm * haube.grid_rise]]) }
+  sheet = extrude(side_plan, 144 mm)
+  // Kontur folgt dem Haubenhals
+  sketch rim_plan on xy(540 mm) { outline = polygon([[3.8 mm, 60 mm], [113.9 mm, 60 mm], [113.9 mm, 89 mm], [124 mm, 96.5 mm], [145.8 mm, 113.4 mm], [145.8 mm, 141.4 mm], [3.8 mm, 141.4 mm]])
+    // Zungen stecken in der Rückwand
+    tongues = repeat(rect(14 mm, 10 mm), at: [[37 mm, 142 mm], [107 mm, 142 mm]])
+    all = outline + tongues
+  }
+  contour = cut(rim_plan, outside: true)
+  // Platz für den hinteren Magnetfuß
+  sketch foot_plan on xy(620 mm) { gone = polygon([[114.6 mm, 101.4 mm], [114.6 mm, 117 mm], [160 mm, 117 mm], [160 mm, 80 mm], [128 mm, 101.4 mm]]) }
+  foot_room = cut(foot_plan, depth: 90 mm)
+  // Schlitze, durch einen Quersteg geteilt
+  let pitch = slot_w + bar_w
+  sketch slot_plan on xy(620 mm) {
+    keep_in = polygon([[6.6 mm, 84.8 mm], [111.4 mm, 84.8 mm], [111.4 mm, 119.6 mm], [143.4 mm, 119.6 mm], [143.4 mm, 138.6 mm], [6.6 mm, 138.6 mm]])
+    strips = repeat(rect(slot_w, 64 mm, center: [0, 112 mm]), at: row(from: [6.8 mm + slot_w / 2, 0], to: [6.8 mm + slot_w / 2 + 21 * pitch, 0], count: 22))
+    cross = rect(200 mm, 1.6 mm, center: [70 mm, 111.5 mm])
+    open = (strips & keep_in) - cross
+  }
+  slots = cut(slot_plan, depth: 90 mm)
+  // Schraubenlöcher, senkrecht zur Platte
+  frame place_a = place(origin: [9.5 mm, 77.5 mm, haube.grid_top + 4.5 mm * haube.grid_rise], z: [0, haube.grid_rise, -1], x: [1, 0, 0])
+  frame place_b = place(origin: [106 mm, 77.5 mm, haube.grid_top + 4.5 mm * haube.grid_rise], z: [0, haube.grid_rise, -1], x: [1, 0, 0])
+  sketch hole_a_plan on place_a { bore = circle(d: 3.4 mm) }
+  hole_a = cut(hole_a_plan, depth: 8 mm, both: true)
+  sketch hole_b_plan on place_b { bore = circle(d: 3.4 mm) }
+  hole_b = cut(hole_b_plan, depth: 8 mm, both: true)
+  frame print_bed = place(origin: [70 mm, 108 mm, haube.grid_top - 3.23 mm + 35 mm * haube.grid_rise], z: [0, haube.grid_rise, -1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

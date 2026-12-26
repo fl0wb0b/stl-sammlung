@@ -1,0 +1,15 @@
+partdown 3
+part "Dichtband unter dem Deckel" {
+  material "EPDM foam" (density: 150 kg/m3)
+  color "#2a2a2b"
+  bought
+  designation "Moosgummiband selbstklebend 3 x 1 mm, etwa 0,6 m"
+  sketch plan on xy {
+    outside = polygon([[0.4 mm, -17.3 mm], [148.2 mm, -17.3 mm], [148.2 mm, 85 mm], [150.8 mm, 112 mm], [150.8 mm, 144.8 mm], [0.4 mm, 144.8 mm]], corner: [0, 15.8 mm, 24 mm, 14 mm, 4.8 mm, 0])
+    inside = polygon([[2.8 mm, -14.7 mm], [145.6 mm, -14.7 mm], [145.6 mm, 85 mm], [148.2 mm, 112 mm], [148.2 mm, 142.2 mm], [2.8 mm, 142.2 mm]], corner: [0, 13.2 mm, 24 mm, 14 mm, 2.2 mm, 0])
+    screw_room = repeat(circle(d: 7 mm), at: [[10 mm, -8.9 mm], [136 mm, -8.9 mm], [10 mm, 140.2 mm], [136 mm, 140.2 mm]])
+    band = outside - inside - screw_room
+  }
+  band = extrude(plan, 1 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

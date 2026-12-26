@@ -1,0 +1,12 @@
+partdown 3
+part "Cerbo GX, Streifen" {
+  material "ABS"
+  color "#ff7a00"
+  bought
+  designation ""
+  mass 1 g
+  // rough: nur Kulisse
+  sketch plan on xz { stripe = rect(118 mm, 5 mm, center: [0, 14 mm]) }
+  stripe = extrude(plan, 0.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

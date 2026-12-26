@@ -1,0 +1,19 @@
+partdown 3
+part "Stahlplatte 1 HE" {
+  // why: durchgehendes Rückgrat, damit die Fuge der Druckteile nichts tragen muss.
+  material "1018 steel"
+  color "#3f474f"
+  bought
+  designation "19-Zoll-Blindplatte 1 HE, Stahl 2 mm, flach"
+  use ganz = part("fuehrung_ganz.part")
+  sketch outline_plan on xz { outline = rect(482.6 mm, 43.6 mm, corner: 1 mm) }
+  plate = extrude(outline_plan, ganz.plate_t)
+  // Rackschlitze nach 19-Zoll-Maß: 465,1 mm quer, 31,75 mm hoch.
+  sketch slot_plan on plate.front { slots = repeat(slot(from: [-1.6 mm, 0], to: [1.6 mm, 0], width: 6.8 mm), at: grid(center: [0, 0], count: [2, 2], step: [465.1 mm, 31.75 mm])) }
+  slots = cut(slot_plan)
+  // Acht Löcher, nach den Druckteilen angezeichnet und gebohrt.
+  bores = hole(plate.front, at: ganz.screws, d: 4.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(bores, at: plate.front)
+  frame nut_seats = axis(bores, at: plate.back)
+}

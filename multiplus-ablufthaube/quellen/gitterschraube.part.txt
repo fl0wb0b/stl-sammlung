@@ -1,0 +1,13 @@
+partdown 3
+part "Gitterschraube M3 x 6" {
+  material "304 stainless"
+  color "#b9bcc0"
+  bought
+  designation "ISO 7380 M3 x 6, sitzt unter dem Gitter über dem Dachblech"
+  sketch head_plan on xy(-3 mm) { head = circle(d: 5.7 mm) }
+  head = extrude(head_plan, 1.65 mm, down: true)
+  sketch shank_plan on xy(-3.1 mm) { shank = circle(d: 3 mm) }
+  shank = extrude(shank_plan, 6 mm)
+  // Schraubenkopf zeigt nach unten zum Dach
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

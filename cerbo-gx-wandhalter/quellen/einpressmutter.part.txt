@@ -1,0 +1,10 @@
+partdown 3
+part "Einpressmutter M3" {
+  material "360 brass"
+  color "#c9a14a"
+  bought
+  designation "Einpressmutter M3 x 5,7, Bohrung 4,2 mm"
+  sketch plan on xy { ring = circle(d: 4.6 mm) - circle(d: 3 mm) }
+  ring = extrude(plan, 5.7 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

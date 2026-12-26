@@ -1,0 +1,168 @@
+partdown 3
+part "Haubenkörper (Hälfte)" {
+  // why: sitzt an einem Wechselrichter, deshalb flammhemmendes Filament
+  material "ABS FR, UL94 V-0" (density: 1180 kg/m3)
+  color "#8d949a"
+  // Warme Abluft, kein PLA. V-0 gilt nur für das Material laut Datenblatt, nicht für das Druckteil.
+  made by print(walls: 3, infill: 25)
+  or made by print(walls: 3, infill: 25), material "ASA", warning "Normal brennbar, am Wechselrichter nicht empfohlen"
+  or made by print(process: "SLS"), material "PA12", warning "Nur als flammhemmende Sorte mit V-0"
+  or made by print(walls: 3, infill: 25), material "PETG", warning "Normal brennbar, am Wechselrichter nicht empfohlen"
+
+  param chamber = 45 mm in 40..80 mm "Luftraum unter den Lüftern"
+  // why: vom Nutzer gewünscht, 140er Noctua statt 120er
+  param fan = 140 mm in 120..140 mm "Lüftergröße"
+  param fan_holes = 124.5 mm in 100..130 mm "Lochabstand Lüfter"
+  param fan_t = 25 mm in 15..30 mm "Lüfterdicke"
+  param wall = 3 mm in 2.4..3.4 mm "Wandstärke"
+  param lid_seal = 1 mm in 0.5..2 mm "Dichtband unter dem Deckel"
+  // why: Lüfter soll nirgends hart anliegen, leise ist das Hauptziel
+  param fan_play = 1 mm in 1..2 mm "Luft um den Lüfter"
+  param fan_pad = 1 mm in 1..3 mm "Silikonrahmen über dem Lüfter"
+  param foot_pad = 1 mm in 0.5..2 mm "Weiches Pad unter den Füßen"
+  param seal = 3 mm in 2..5 mm "Dichtband zusammengedrückt"
+  // why: Auflagefläche für normales Moosgummiband, vom Nutzer gewünscht
+  param flange_w = 10 mm in 8..12 mm "Breite der Auflagefläche"
+  param magnet_d = 10.2 mm in 6..15 mm "Magnettasche Durchmesser"
+  param magnet_t = 3.2 mm in 2..5 mm "Magnettasche Tiefe"
+
+  use rand = part("flansch.part", seal: seal, flange_w: flange_w)
+
+  // Dachkanten des Geräts, aus der Victron-Zeichnung skaliert
+  let crease_y = 53.8 mm
+  let crease_z = 557.7 mm
+  let rise = 0.0882
+  let fall = 0.49
+  let low_x = 125.3 mm
+  let flare_z = 577 mm
+  let flare_h = 25 mm
+  let fan_x = wall + fan_play + fan / 2
+  // why: hinten bleibt Platz für die Schraubdome des Deckels
+  let fan_y = 135.5 mm - fan / 2
+  let fan_low = 565 mm + chamber
+  let under = fan_low + fan_t + fan_pad
+  let rim_z = under - lid_seal
+
+  // why: unten schmal zwischen den Eckkappen, oben breit genug für zwei 140er
+  let foot_plan = formula(d, is: polygon([[d, 10 mm + d], [low_x - d, 10 mm + d], [low_x - d, 89 mm + 0.448 * d], [151 mm - d, 111 mm + 0.448 * d], [151 mm - d, 145 mm - d], [d, 145 mm - d]], corner: [0, 16 mm - d, 24 mm + d, 14 mm - d, 5 mm - d, 0]))
+  let top_plan = formula(d, is: polygon([[d, -17.5 mm + d], [148.4 mm - d, -17.5 mm + d], [148.4 mm - d, 85 mm], [151 mm - d, 112 mm], [151 mm - d, 145 mm - d], [d, 145 mm - d]], corner: [0, 16 mm - d, 24 mm, 14 mm, 5 mm - d, 0]))
+
+  // Hals zwischen den Eckkappen
+  sketch neck_plan on xy(520 mm) { outline = foot_plan(0 mm) }
+  neck = extrude(neck_plan, flare_z - 520 mm)
+  // Schräge Aufweitung über die Kappen
+  sketch flare_low on xy(flare_z) { outline = foot_plan(0 mm) }
+  sketch flare_high on xy(flare_z + flare_h) { outline = top_plan(0 mm) }
+  flare = loft([flare_low, flare_high])
+  // Kasten für die Lüfter
+  sketch box_plan on xy(flare_z + flare_h) { outline = top_plan(0 mm) }
+  body = extrude(box_plan, rim_z - flare_z - flare_h)
+  // Luftraum, oben und unten offen
+  sketch room_low_plan on xy(flare_z + 1.2 mm) { outline = foot_plan(wall) }
+  room_low = cut(room_low_plan, depth: 80 mm)
+  sketch room_high_plan on xy(flare_z + flare_h + 1.2 mm) { outline = top_plan(wall) }
+  room_flare = cut(loft: [room_low_plan, room_high_plan])
+  sketch room_top_plan on xy(rim_z) { outline = top_plan(wall) }
+  hollow = cut(room_top_plan, depth: rim_z - flare_z - flare_h - 1.2 mm)
+
+  // why: Deckel abnehmbar, weil ein 140er Lüfter nicht durch den Hals passt
+  let lid_screws = [[10 mm, -8.9 mm], [136 mm, -8.9 mm], [10 mm, 140.2 mm], [136 mm, 140.2 mm]]
+  sketch dome_plan on xy(rim_z) {
+    front = slot(from: lid_screws[0], to: [10 mm, -13 mm], width: 8 mm) + slot(from: lid_screws[1], to: [136 mm, -13 mm], width: 8 mm)
+    rear = slot(from: lid_screws[2], to: [10 mm, 141 mm], width: 8 mm) + slot(from: lid_screws[3], to: [136 mm, 141 mm], width: 8 mm)
+    domes = (front + rear) & top_plan(0 mm)
+  }
+  domes = extrude(dome_plan, 14 mm, down: true)
+  // Bohrungen für M3-Einpressmuttern
+  inserts = hole(body.top, at: lid_screws, d: 4 mm, depth: 9 mm)
+
+  // Unterkante folgt dem Dach, mit Spalt für das Dichtprofil
+  sketch rim_plan on yz { below = polygon([[-20 mm, 500 mm], [160 mm, 500 mm], [160 mm, crease_z + seal + (160 mm - crease_y) * rise], [crease_y, crease_z + seal], [-20 mm, crease_z + seal - (crease_y + 20 mm) * fall]]) }
+  rim = cut(rim_plan)
+
+  // Flansch innen, parallel zum Dach
+  flange = import(rand)
+  // Vorn etwas steiler, weil das Dach dort abfällt
+  sketch front_ramp_plan on yz { ramp = polygon([[11.5 mm, 546 mm], [19.95 mm, 546 mm], [19.95 mm, 547 mm], [12.8 mm, 555.5 mm], [11.5 mm, 555.5 mm]]) }
+  front_ramp = extrude(front_ramp_plan, 111 mm)
+
+  // Füße mit Magneten, 45-Grad-Ansatz druckt ohne Stützen
+  let feet = [[122.9 mm, 109.3 mm], [low_x - 17.4 mm, 61 mm], [8.8 mm, 61 mm]]
+  sketch front_foot_plan on xz(-68 mm) { wedge = polygon([[low_x - 24 mm, 540 mm], [low_x - 24 mm, 568.5 mm], [145.5 mm, 609 mm], [145.5 mm, 601.5 mm], [low_x - 1 mm, 577 mm], [low_x - 1 mm, 565 mm], [low_x - 10.7 mm, 565 mm], [low_x - 10.7 mm, 540 mm]]) }
+  front_foot = extrude(front_foot_plan, 14 mm)
+  // why: unten rund, neben der Auflagefläche für das Dichtband
+  sketch rear_round_plan on xy(540 mm) { disc = circle(d: 13.4 mm, center: feet[0]) }
+  rear_round = extrude(rear_round_plan, 34 mm)
+  sketch rear_foot_plan on xz(-115.5 mm) { wedge = polygon([[116.2 mm, 569 mm], [116.2 mm, 572 mm], [148.3 mm, 604.1 mm], [148.3 mm, 597 mm], [147 mm, 593.5 mm], [129.4 mm, 576 mm], [129.4 mm, 569 mm]]) }
+  rear_foot = extrude(rear_foot_plan, 11 mm)
+  sketch mid_foot_plan on xz(-68 mm) { wedge = polygon([[1 mm, 540 mm], [16.5 mm, 540 mm], [16.5 mm, 571 mm], [1 mm, 586.5 mm]]) }
+  mid_foot = extrude(mid_foot_plan, 14 mm)
+
+  // Füße stehen über ein weiches Pad auf dem Dachblech
+  sketch roof_plan on yz { below = polygon([[-20 mm, 500 mm], [160 mm, 500 mm], [160 mm, crease_z + foot_pad + (160 mm - crease_y) * rise], [crease_y, crease_z + foot_pad], [-20 mm, crease_z + foot_pad - (crease_y + 20 mm) * fall]]) }
+  foot_trim = cut(roof_plan)
+
+  // why: Stützen auf der Dachschräge, damit die Haube auch ohne Magnete nicht nach vorn kippen soll
+  sketch stay_plan on yz(95 mm) { stay = polygon([[21.2 mm, 543.1 mm], [32 mm, 548.4 mm], [32 mm, 555 mm], [11.5 mm, 575.5 mm], [11.5 mm, 558 mm], [21.2 mm, 550.5 mm]]) }
+  stay = extrude(stay_plan, 14 mm)
+  // Steg hinter der Dachkante, soll das Abrutschen nach vorn verhindern
+  sketch keel_plan on yz { keel = polygon([[117 mm, 553 mm], [125 mm, 553 mm], [129 mm, 560 mm], [129 mm, 575 mm], [117 mm, 575 mm]], corner: [1 mm, 1 mm, 1 mm, 0, 0]) }
+  keel = extrude(keel_plan, wall)
+
+  // Auflagen für das Fanggitter, verschraubt von unten über dem Dachblech
+  let grid_rise = 0.4
+  let grid_top = 566.23 mm
+  sketch rest_mid_plan on xz(-84 mm) { rest = polygon([[1 mm, 562.5 mm], [16.5 mm, 562.5 mm], [16.5 mm, 571 mm], [1 mm, 586.5 mm]]) }
+  rest_mid = extrude(rest_mid_plan, 17 mm)
+  sketch rest_side_plan on xz(-84 mm) { rest = polygon([[99.3 mm, 564.5 mm], [99.3 mm, 572 mm], [145.5 mm, 609 mm], [145.5 mm, 601 mm], [low_x - 1 mm, 577 mm], [low_x - 1 mm, 564.5 mm]]) }
+  rest_side = extrude(rest_side_plan, 17 mm)
+  // Unterseite der Auflagen folgt der Gitterschräge
+  sketch rest_trim_mid_plan on yz(17 mm) { under_grid = polygon([[68.2 mm, 550 mm], [84.5 mm, 550 mm], [84.5 mm, grid_top + 11.5 mm * grid_rise], [68.2 mm, grid_top - 4.8 mm * grid_rise]]) }
+  rest_trim_mid = cut(rest_trim_mid_plan, depth: 17 mm - wall)
+  sketch rest_trim_side_plan on yz(114.3 mm) { under_grid = polygon([[68.2 mm, 550 mm], [84.5 mm, 550 mm], [84.5 mm, grid_top + 11.5 mm * grid_rise], [68.2 mm, grid_top - 4.8 mm * grid_rise]]) }
+  rest_trim_side = cut(rest_trim_side_plan, depth: 16 mm)
+  frame grid_seat_a = place(origin: [9.5 mm, 77.5 mm, grid_top + 4.5 mm * grid_rise], z: [0, grid_rise, -1], x: [1, 0, 0])
+  frame grid_seat_b = place(origin: [106 mm, 77.5 mm, grid_top + 4.5 mm * grid_rise], z: [0, grid_rise, -1], x: [1, 0, 0])
+  sketch insert_a_plan on grid_seat_a { bore = circle(d: 4 mm) }
+  insert_a = cut(insert_a_plan, depth: 4.3 mm)
+  sketch insert_b_plan on grid_seat_b { bore = circle(d: 4 mm) }
+  insert_b = cut(insert_b_plan, depth: 4.3 mm)
+  // Schlitze für die Zungen des Fanggitters
+  sketch tongue_plan on xz(-140 mm) { slots = repeat(rect(15 mm, 5.4 mm, corner: 0.5 mm), at: [[37 mm, 592.6 mm], [107 mm, 592.6 mm]]) }
+  tongue_slots = cut(tongue_plan, depth: 8 mm)
+
+  // Magnettaschen, senkrecht zum Dachblech
+  frame magnet_a = place(origin: [feet[0][0], feet[0][1], crease_z + foot_pad + (feet[0][1] - crease_y) * rise], z: [0, rise, -1], x: [1, 0, 0])
+  frame magnet_b = place(origin: [feet[1][0], feet[1][1], crease_z + foot_pad + (feet[1][1] - crease_y) * rise], z: [0, rise, -1], x: [1, 0, 0])
+  frame magnet_c = place(origin: [feet[2][0], feet[2][1], crease_z + foot_pad + (feet[2][1] - crease_y) * rise], z: [0, rise, -1], x: [1, 0, 0])
+  sketch pocket_a_plan on magnet_a { disc = circle(d: magnet_d) }
+  pocket_a = cut(pocket_a_plan, depth: magnet_t)
+  sketch pocket_b_plan on magnet_b { disc = circle(d: magnet_d) }
+  pocket_b = cut(pocket_b_plan, depth: magnet_t)
+  sketch pocket_c_plan on magnet_c { disc = circle(d: magnet_d) }
+  pocket_c = cut(pocket_c_plan, depth: magnet_t)
+
+  // Verbindung der beiden Hälften mit M4
+  // why: alle über dem Fanggitter oder vor dem Abluftspalt, damit nichts ins Gerät fallen soll
+  bolt_holes = hole(body.left, at: [[0, 44 mm, 575 mm], [0, 95 mm, 590 mm], [0, 130 mm, 598 mm]], d: 4.5 mm, depth: 6 mm)
+
+  // why: vom Nutzer gewünscht, Kabel liegt offen an der Wand und wird vom Moosgummi angedrückt
+  // rough: Kabel mit etwa 5 mm Außendurchmesser angenommen
+  sketch notch_plan on yz(154 mm) { notch = polygon([[139.6 mm, 600.5 mm], [150 mm, 600.5 mm], [150 mm, 587.5 mm], [139.6 mm, 595.5 mm]], corner: [1.5 mm, 0, 0, 1.5 mm]) }
+  notch = cut(notch_plan, depth: 10 mm)
+  // Öse für einen Kabelbinder als Zugentlastung
+  sketch tie_plan on xz(-130 mm) { post = polygon([[148.5 mm, 609 mm], [144.5 mm, 605 mm], [144.5 mm, 594 mm], [148.5 mm, 594 mm]]) }
+  tie_post = extrude(tie_plan, 10 mm)
+  sketch tie_slot_plan on xz(-135 mm) { eye = rect(1.7 mm, 4 mm, center: [147.1 mm, 600 mm]) }
+  tie_slot = cut(tie_slot_plan, depth: 20 mm, both: true)
+  // Fenster zwischen den Kammern für das Y-Kabel, über dem Fanggitter
+  sketch pass_plan on yz { pass = polygon([[20 mm, 608 mm], [40 mm, 608 mm], [40 mm, 598 mm], [30 mm, 592 mm], [20 mm, 598 mm]], corner: 2 mm) }
+  pass_through = cut(pass_plan, depth: 8 mm, both: true)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame stay_foot = place(origin: [102 mm, 26.6 mm, crease_z - (crease_y - 26.6 mm) * fall + 1.4 mm], z: [0, fall, -1], x: [1, 0, 0])
+  frame bolt_seats = axis(bolt_holes, at: body.left)
+  frame lid_seat = place(origin: [0, 0, under], z: [0, 0, 1])
+  frame insert_seats = axis(inserts, at: body.top)
+  frame print_bed = place(body.top, at: [0, 0])
+}

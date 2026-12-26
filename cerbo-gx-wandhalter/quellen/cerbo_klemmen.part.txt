@@ -1,0 +1,15 @@
+partdown 3
+part "Cerbo GX, Klemmen" {
+  material "ABS"
+  color "#1f2224"
+  bought
+  designation ""
+  mass 1 g
+  // rough: nur Kulisse, Lage aus der Victron-Zeichnung skaliert
+  sketch plan on xy { blocks = rect(47 mm, 11 mm, center: [-31.5 mm, -1 mm]) + rect(34 mm, 14 mm, center: [25.5 mm, 0]) + rect(8 mm, 11 mm, center: [49 mm, -1 mm]) }
+  blocks = extrude(plan, 16 mm, down: true)
+  // Leiste verbindet die Blöcke zu einem Teil
+  sketch bar_plan on xy { bar = rect(108 mm, 3 mm, center: [-1 mm, 4 mm]) }
+  bar = extrude(bar_plan, 1.5 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

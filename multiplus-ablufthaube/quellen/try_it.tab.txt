@@ -1,0 +1,741 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "place": {
+  "like": "garage",
+  "wall": "149 mm"
+ },
+ "result": "illustrated",
+ "air": {},
+ "design": {
+  "fixed": true,
+  "at": [
+   0,
+   0,
+   "1000 mm"
+  ]
+ },
+ "props": {
+  "kalt": {
+   "on": "design",
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-88.8 mm",
+       "-230 mm",
+       "30 mm"
+      ],
+      [
+       "-88.8 mm",
+       "-60 mm",
+       "-8 mm"
+      ],
+      [
+       "-81.4 mm",
+       "30 mm",
+       "-6 mm"
+      ],
+      [
+       "-77.7 mm",
+       "50 mm",
+       "50 mm"
+      ],
+      [
+       "-77.7 mm",
+       "70 mm",
+       "280 mm"
+      ],
+      [
+       "-81.4 mm",
+       "120 mm",
+       "470 mm"
+      ]
+     ],
+     "d": [
+      "24 mm",
+      "14 mm",
+      "14 mm",
+      "44 mm",
+      "56 mm",
+      "36 mm"
+     ],
+     "flow": "500 mm/s",
+     "color": [
+      "#8fd0ff",
+      "#4aa3e8"
+     ],
+     "opacity": 0.5
+    },
+    {
+     "tube": [
+      [
+       "88.8 mm",
+       "-230 mm",
+       "30 mm"
+      ],
+      [
+       "88.8 mm",
+       "-60 mm",
+       "-8 mm"
+      ],
+      [
+       "81.4 mm",
+       "30 mm",
+       "-6 mm"
+      ],
+      [
+       "77.7 mm",
+       "50 mm",
+       "50 mm"
+      ],
+      [
+       "77.7 mm",
+       "70 mm",
+       "280 mm"
+      ],
+      [
+       "81.4 mm",
+       "120 mm",
+       "470 mm"
+      ]
+     ],
+     "d": [
+      "24 mm",
+      "14 mm",
+      "14 mm",
+      "44 mm",
+      "56 mm",
+      "36 mm"
+     ],
+     "flow": "500 mm/s",
+     "color": [
+      "#8fd0ff",
+      "#4aa3e8"
+     ],
+     "opacity": 0.5
+    }
+   ]
+  },
+  "warm": {
+   "on": "design",
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-81.4 mm",
+       "120 mm",
+       "470 mm"
+      ],
+      [
+       "-81.4 mm",
+       "130 mm",
+       "550 mm"
+      ],
+      [
+       "-77.7 mm",
+       "122 mm",
+       "585 mm"
+      ],
+      [
+       "-74 mm",
+       "72 mm",
+       "640 mm"
+      ],
+      [
+       "-74 mm",
+       "70 mm",
+       "740 mm"
+      ],
+      [
+       "-74 mm",
+       "62 mm",
+       "860 mm"
+      ],
+      [
+       "-85.1 mm",
+       "48 mm",
+       "1010 mm"
+      ]
+     ],
+     "d": [
+      "36 mm",
+      "24 mm",
+      "36 mm",
+      "90 mm",
+      "100 mm",
+      "115 mm",
+      "140 mm"
+     ],
+     "flow": "500 mm/s",
+     "color": [
+      "#f7b267",
+      "#f0803c"
+     ],
+     "opacity": 0.5
+    },
+    {
+     "tube": [
+      [
+       "81.4 mm",
+       "120 mm",
+       "470 mm"
+      ],
+      [
+       "81.4 mm",
+       "130 mm",
+       "550 mm"
+      ],
+      [
+       "77.7 mm",
+       "122 mm",
+       "585 mm"
+      ],
+      [
+       "74 mm",
+       "72 mm",
+       "640 mm"
+      ],
+      [
+       "74 mm",
+       "70 mm",
+       "740 mm"
+      ],
+      [
+       "74 mm",
+       "62 mm",
+       "860 mm"
+      ],
+      [
+       "85.1 mm",
+       "48 mm",
+       "1010 mm"
+      ]
+     ],
+     "d": [
+      "36 mm",
+      "24 mm",
+      "36 mm",
+      "90 mm",
+      "100 mm",
+      "115 mm",
+      "140 mm"
+     ],
+     "flow": "500 mm/s",
+     "color": [
+      "#f7b267",
+      "#f0803c"
+     ],
+     "opacity": 0.5
+    }
+   ]
+  },
+  "nachbar_l": {
+   "on": "design",
+   "fixed": true,
+   "at": [
+    "-350 mm",
+    0,
+    0
+   ],
+   "material": "steel",
+   "shapes": [
+    {
+     "box": [
+      "316 mm",
+      "128 mm",
+      "455 mm"
+     ],
+     "at": [
+      "0 mm",
+      "77 mm",
+      "329.5 mm"
+     ],
+     "round": "3 mm",
+     "color": "#1f86c4"
+    },
+    {
+     "box": [
+      "318 mm",
+      "132 mm",
+      "98 mm"
+     ],
+     "at": [
+      "0 mm",
+      "75 mm",
+      "53 mm"
+     ],
+     "round": "3 mm",
+     "color": "#33363a"
+    },
+    {
+     "box": [
+      "250 mm",
+      "130 mm",
+      "30 mm"
+     ],
+     "at": [
+      "0 mm",
+      "75 mm",
+      "562 mm"
+     ],
+     "round": "6 mm",
+     "color": "#8d949a"
+    },
+    {
+     "box": [
+      "302 mm",
+      "154 mm",
+      "62 mm"
+     ],
+     "at": [
+      "0 mm",
+      "68 mm",
+      "611 mm"
+     ],
+     "round": "8 mm",
+     "color": "#8d949a"
+    },
+    {
+     "box": [
+      "100 mm",
+      "3 mm",
+      "50 mm"
+     ],
+     "at": [
+      "-87 mm",
+      "11 mm",
+      "234 mm"
+     ],
+     "round": "1 mm",
+     "color": "#33363a"
+    },
+    {
+     "box": [
+      "314 mm",
+      "3 mm",
+      "14 mm"
+     ],
+     "at": [
+      "0 mm",
+      "12 mm",
+      "388 mm"
+     ],
+     "round": "1 mm",
+     "color": "#f08a24"
+    },
+    {
+     "cylinder": [
+      "134 mm",
+      "3 mm"
+     ],
+     "at": [
+      "-74 mm",
+      "71 mm",
+      "641 mm"
+     ],
+     "color": "#2a2c2f"
+    },
+    {
+     "cylinder": [
+      "134 mm",
+      "3 mm"
+     ],
+     "at": [
+      "74 mm",
+      "71 mm",
+      "641 mm"
+     ],
+     "color": "#2a2c2f"
+    }
+   ]
+  },
+  "nachbar_r": {
+   "on": "design",
+   "fixed": true,
+   "at": [
+    "350 mm",
+    0,
+    0
+   ],
+   "material": "steel",
+   "shapes": [
+    {
+     "box": [
+      "316 mm",
+      "128 mm",
+      "455 mm"
+     ],
+     "at": [
+      "0 mm",
+      "77 mm",
+      "329.5 mm"
+     ],
+     "round": "3 mm",
+     "color": "#1f86c4"
+    },
+    {
+     "box": [
+      "318 mm",
+      "132 mm",
+      "98 mm"
+     ],
+     "at": [
+      "0 mm",
+      "75 mm",
+      "53 mm"
+     ],
+     "round": "3 mm",
+     "color": "#33363a"
+    },
+    {
+     "box": [
+      "250 mm",
+      "130 mm",
+      "30 mm"
+     ],
+     "at": [
+      "0 mm",
+      "75 mm",
+      "562 mm"
+     ],
+     "round": "6 mm",
+     "color": "#8d949a"
+    },
+    {
+     "box": [
+      "302 mm",
+      "154 mm",
+      "62 mm"
+     ],
+     "at": [
+      "0 mm",
+      "68 mm",
+      "611 mm"
+     ],
+     "round": "8 mm",
+     "color": "#8d949a"
+    },
+    {
+     "box": [
+      "100 mm",
+      "3 mm",
+      "50 mm"
+     ],
+     "at": [
+      "-87 mm",
+      "11 mm",
+      "234 mm"
+     ],
+     "round": "1 mm",
+     "color": "#33363a"
+    },
+    {
+     "box": [
+      "314 mm",
+      "3 mm",
+      "14 mm"
+     ],
+     "at": [
+      "0 mm",
+      "12 mm",
+      "388 mm"
+     ],
+     "round": "1 mm",
+     "color": "#f08a24"
+    },
+    {
+     "cylinder": [
+      "134 mm",
+      "3 mm"
+     ],
+     "at": [
+      "-74 mm",
+      "71 mm",
+      "641 mm"
+     ],
+     "color": "#2a2c2f"
+    },
+    {
+     "cylinder": [
+      "134 mm",
+      "3 mm"
+     ],
+     "at": [
+      "74 mm",
+      "71 mm",
+      "641 mm"
+     ],
+     "color": "#2a2c2f"
+    }
+   ]
+  },
+  "kabelkanal": {
+   "on": "design",
+   "fixed": true,
+   "at": [
+    0,
+    "74 mm",
+    "-80 mm"
+   ],
+   "material": "PVC",
+   "shapes": [
+    {
+     "box": [
+      "1100 mm",
+      "148 mm",
+      "60 mm"
+     ],
+     "round": "2 mm",
+     "color": "#d9d3c3"
+    }
+   ]
+  }
+ },
+ "joints": {
+  "drehen_r": {
+   "sound": "motor"
+  },
+  "drehen_l": {
+   "sound": "motor"
+  },
+  "abheben": {
+   "friction": "15 N"
+  },
+  "deckel_auf_r": {
+   "friction": "15 N"
+  },
+  "deckel_auf_l": {
+   "friction": "15 N"
+  }
+ },
+ "camera": {
+  "from": [
+   "-28 deg",
+   "11 deg"
+  ],
+  "at": [
+   "10 mm",
+   "40 mm",
+   "1480 mm"
+  ],
+  "span": "1300 mm"
+ },
+ "scenes": [
+  {
+   "title": "Warme Luft raus",
+   "duration": "9 s",
+   "expect": [],
+   "inputs": [
+    "140 mm <= haube.fan <= 140 mm",
+    "40 mm <= haube.chamber <= 50 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.5 s",
+     "spin": "drehen_r",
+     "spinSpeed": "-1000 rpm",
+     "button": "Lüfter an"
+    },
+    {
+     "t": "0.5 s",
+     "for": "1.5 s",
+     "spin": "drehen_l",
+     "spinSpeed": "-1000 rpm"
+    },
+    {
+     "t": "0.7 s",
+     "for": "1 s",
+     "change": "geraet",
+     "opacity": 0.25
+    },
+    {
+     "t": "0.7 s",
+     "for": "1 s",
+     "change": "deckel",
+     "opacity": 0.25
+    },
+    {
+     "t": "0.7 s",
+     "for": "1 s",
+     "change": "haube_r",
+     "opacity": 0.25
+    },
+    {
+     "t": "0.7 s",
+     "for": "1 s",
+     "change": "haube_l",
+     "opacity": 0.25
+    },
+    {
+     "t": "1.2 s",
+     "for": "1 s",
+     "change": "kalt",
+     "opacity": 1
+    },
+    {
+     "t": "2 s",
+     "for": "1 s",
+     "change": "warm",
+     "opacity": 1
+    },
+    {
+     "t": "7 s",
+     "for": "1.5 s",
+     "spin": "drehen_r",
+     "spinSpeed": 0,
+     "button": "Lüfter aus"
+    },
+    {
+     "t": "7 s",
+     "for": "1.5 s",
+     "spin": "drehen_l",
+     "spinSpeed": 0
+    },
+    {
+     "t": "7.2 s",
+     "for": "1 s",
+     "change": "kalt",
+     "opacity": 0
+    },
+    {
+     "t": "7.2 s",
+     "for": "1 s",
+     "change": "warm",
+     "opacity": 0
+    },
+    {
+     "t": "7.6 s",
+     "for": "1 s",
+     "change": "geraet",
+     "opacity": 1
+    },
+    {
+     "t": "7.6 s",
+     "for": "1 s",
+     "change": "deckel",
+     "opacity": 1
+    },
+    {
+     "t": "7.6 s",
+     "for": "1 s",
+     "change": "haube_r",
+     "opacity": 1
+    },
+    {
+     "t": "7.6 s",
+     "for": "1 s",
+     "change": "haube_l",
+     "opacity": 1
+    },
+    {
+     "t": "0.7 s",
+     "for": "1 s",
+     "change": "luefterdeckel_r",
+     "opacity": 0.4
+    },
+    {
+     "t": "0.7 s",
+     "for": "1 s",
+     "change": "luefterdeckel_l",
+     "opacity": 0.4
+    },
+    {
+     "t": "7.6 s",
+     "for": "1 s",
+     "change": "luefterdeckel_r",
+     "opacity": 1
+    },
+    {
+     "t": "7.6 s",
+     "for": "1 s",
+     "change": "luefterdeckel_l",
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "title": "Lüfter tauschen",
+   "duration": "7 s",
+   "expect": [
+    "joint of deckel_auf_r under 2 mm"
+   ],
+   "inputs": [
+    "140 mm <= haube.fan <= 140 mm",
+    "40 mm <= haube.chamber <= 50 mm"
+   ],
+   "camera": {
+    "from": [
+     "-32 deg",
+     "12 deg"
+    ],
+    "at": [
+     0,
+     "60 mm",
+     "1610 mm"
+    ],
+    "span": "860 mm"
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.5 s",
+     "drive": "deckel_auf_r",
+     "to": "75 mm",
+     "button": "Deckel abnehmen"
+    },
+    {
+     "t": "4.5 s",
+     "for": "1.5 s",
+     "drive": "deckel_auf_r",
+     "to": 0,
+     "button": "Deckel aufsetzen"
+    }
+   ]
+  },
+  {
+   "title": "Haube abheben",
+   "duration": "7 s",
+   "expect": [
+    "joint of abheben under 2 mm"
+   ],
+   "inputs": [
+    "140 mm <= haube.fan <= 140 mm",
+    "40 mm <= haube.chamber <= 50 mm"
+   ],
+   "camera": {
+    "from": [
+     "-32 deg",
+     "12 deg"
+    ],
+    "at": [
+     0,
+     "60 mm",
+     "1610 mm"
+    ],
+    "span": "860 mm"
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.5 s",
+     "drive": "abheben",
+     "to": "110 mm",
+     "button": "Haube abheben"
+    },
+    {
+     "t": "4.5 s",
+     "for": "1.5 s",
+     "drive": "abheben",
+     "to": 0,
+     "button": "Haube aufsetzen"
+    }
+   ]
+  }
+ ]
+}

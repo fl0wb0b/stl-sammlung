@@ -1,0 +1,11 @@
+partdown 3
+part "Dichtband zur Wand" {
+  material "EPDM foam" (density: 150 kg/m3)
+  color "#2a2a2b"
+  bought
+  designation "EPDM-Moosgummiband selbstklebend 10 x 5 mm, 0,30 m"
+  // Auf 3 mm zusammengedrückt gezeichnet
+  sketch plan on xz(-148 mm) { strip = rect(302 mm, 10 mm, center: [0, 594.8 mm]) }
+  strip = extrude(plan, 3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Cerbo GX, Unterteil" {
+  material "ABS"
+  color "#2f3234"
+  bought
+  designation "Victron Cerbo GX"
+  mass 400 g
+  // rough: vereinfachte Kulisse, Höhe des Unterteils und Klemmen skaliert, Masse angenommen
+  let hole_grid = grid(center: [0, 0], count: [2, 2], step: [143 mm, 58 mm])
+  sketch base_plan on xz { outline = rect(132 mm, 78 mm, corner: 8 mm) }
+  base = extrude(base_plan, 12 mm)
+  sketch ear_plan on xz { ears = polygon([[-60 mm, 38.8 mm], [-75.4 mm, 35 mm], [-77 mm, 23.5 mm], [-66 mm, 20.7 mm], [-60 mm, 20 mm]], corner: [0, 4 mm, 3 mm, 0, 0])
+    all = ears + mirror(ears, across: y) + mirror(ears, across: x) + mirror(mirror(ears, across: y), across: x) }
+  ears = extrude(ear_plan, 3.5 mm)
+  screw_holes = hole(ears.end.near([71.5 mm, -3.5 mm, 29 mm]), at: [71.5 mm, 29 mm], d: 4 mm)
+  holes_b = mirror(screw_holes, across: yz)
+  holes_c = mirror(screw_holes + holes_b, across: xy)
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame lid = place(origin: [0, -12 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame below = place(origin: [0, -9 mm, -39 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_seat_0 = place(origin: [71.5 mm, 0, 29 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_seat_1 = place(origin: [-71.5 mm, 0, 29 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_seat_2 = place(origin: [71.5 mm, 0, -29 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_seat_3 = place(origin: [-71.5 mm, 0, -29 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

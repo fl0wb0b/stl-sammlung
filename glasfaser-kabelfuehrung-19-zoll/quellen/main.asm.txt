@@ -1,0 +1,16 @@
+partdown 3
+assembly "Glasfaser-Kabelführung 19 Zoll" {
+  use stahlplatte = part("stahlplatte.part")
+  use linke_haelfte = part("linke_haelfte.part")
+  use rechte_haelfte = part("rechte_haelfte.part")
+  use schrauben = part("schraube.part", copies: 8)
+  use muttern = part("mutter.part", copies: 8)
+  joint rack = fixed(world, stahlplatte.base, same_way: true)
+  // Beide Hälften liegen an der durchgehenden Stahlplatte an.
+  joint left_half = fixed(stahlplatte.base, linke_haelfte.base, same_way: true)
+  joint right_half = fixed(stahlplatte.base, rechte_haelfte.base, same_way: true)
+  joint screws = fixed(stahlplatte.screw_seats, schrauben.seat, same_way: true, offset_a: place(origin: [0, 0, 5 mm], z: [0, 0, 1]))
+  joint nuts = fixed(stahlplatte.nut_seats, muttern.face)
+  // Die Quetschrippen drücken sich beim Zusammenstecken in das Gegenstück.
+  fit seam_fit = pinched(linke_haelfte, rechte_haelfte, by: 0.2 mm)
+}

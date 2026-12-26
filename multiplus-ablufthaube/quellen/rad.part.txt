@@ -1,0 +1,18 @@
+partdown 3
+part "Lüfterrad" {
+  material "PA12"
+  color "#7a4f35"
+  mass 55 g
+  bought
+  designation ""
+  sketch hub_plan on xy { hub = circle(d: 43 mm) }
+  hub = extrude(hub_plan, 20 mm)
+  // Geschlossene Nabe zeigt nach unten zur Ansaugseite
+  soft = fillet(edges(hub.bottom, hub.sides), 2 mm)
+  // Drückt nach oben, wenn es sich von oben gesehen im Uhrzeigersinn dreht
+  sketch low on yz(19.5 mm) { blade = polygon([[-12 mm, 2.5 mm], [-11 mm, 1 mm], [13 mm, 15.5 mm], [12 mm, 17 mm]]) }
+  sketch high on yz(61 mm) { blade = polygon([[-27 mm, 5 mm], [-26.4 mm, 3.8 mm], [4 mm, 12.6 mm], [3.4 mm, 14 mm]]) }
+  blade = loft([low, high])
+  blades = spin(blade, count: 7, about: z)
+  frame bore = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

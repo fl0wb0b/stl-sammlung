@@ -1,0 +1,22 @@
+partdown 3
+part "Auflagefläche" {
+  // Teil des Haubenkörpers, nicht einzeln drucken
+  material "ABS FR, UL94 V-0" (density: 1180 kg/m3)
+  param seal = 3 mm in 2..5 mm "Dichtband zusammengedrückt"
+  param flange_w = 10 mm in 8..12 mm "Breite der Auflagefläche"
+  let d = flange_w
+  sketch plan on xy(530 mm) {
+    outside = polygon([[0, 11 mm], [124.3 mm, 11 mm], [124.3 mm, 89.45 mm], [150 mm, 111.45 mm], [150 mm, 144 mm], [0, 144 mm]], corner: [0, 15 mm, 25 mm, 13 mm, 4 mm, 0])
+    inside = polygon([[-9 mm, 10 mm + d], [125.3 mm - d, 10 mm + d], [125.3 mm - d, 89 mm + 0.46 * d], [151 mm - d, 111 mm + 0.46 * d], [151 mm - d, 160 mm], [-9 mm, 160 mm]], corner: [0, 6 mm, 34 mm, 4 mm, 0, 0])
+    ring = outside - inside
+  }
+  ring = extrude(plan, 60 mm)
+  // Unterseite 3 mm über dem Dachblech
+  sketch low_plan on yz { below = polygon([[-20 mm, 500 mm], [160 mm, 500 mm], [160 mm, 557.7 mm + seal + 106.2 mm * 0.0882], [53.8 mm, 557.7 mm + seal], [-20 mm, 557.7 mm + seal - 73.8 mm * 0.49]]) }
+  low = cut(low_plan)
+  let up = seal + d - 1 mm
+  sketch high_plan on yz { above = polygon([[-20 mm, 640 mm], [160 mm, 640 mm], [160 mm, 557.7 mm + up + 106.2 mm * 0.0882], [53.8 mm, 557.7 mm + up], [-20 mm, 557.7 mm + up - 73.8 mm * 0.49]]) }
+  high = cut(high_plan)
+  // 45-Grad-Übergang, druckt ohne Stützen
+  slope = chamfer(edges(near: [115.3 mm, 70 mm, 571.13 mm]) + edges(near: [60 mm, 20 mm, 553.14 mm]), d - 3 mm)
+}

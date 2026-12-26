@@ -1,0 +1,26 @@
+partdown 3
+part "Rechte Hälfte" {
+  // why: PC/ABS mit V-0, weil das Teil im Netzwerkschrank unter aktiver Technik sitzt.
+  material "PC/ABS" (density: 1170 kg/m3)
+  color "#e08a3c"
+  made by print(walls: 5, infill: 30)
+  or made by print(walls: 5, infill: 30), material "PETG", warning "Nicht flammgeschützt"
+  use ganz = part("fuehrung_ganz.part")
+  // Die ganze Führung, an der Trennstelle abgeschnitten.
+  body = import(ganz)
+  cut_off = cut(below: yz(ganz.seam))
+  // Gegenstück zum Schwalbenschwanz, ringsum 0,2 mm größer.
+  sketch socket_up on xy(ganz.low + 18.5 mm) {
+    key = polygon([[ganz.seam - 1 mm, -44 mm], [ganz.seam, -44 mm], [ganz.seam + 5 mm, -46 mm], [ganz.seam + 5 mm, -36 mm], [ganz.seam, -38 mm], [ganz.seam - 1 mm, -38 mm]])
+    room = offset(key, 0.2 mm)
+  }
+  socket = cut(socket_up, depth: 20 mm)
+  // Senkschrauben M4, bündig in der Rückwand.
+  frame wall_face = place(origin: [0, -ganz.plate_t - ganz.wall_t, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch bore_plan on wall_face { bore = repeat(circle(d: 4.5 mm), at: [ganz.screws[4], ganz.screws[5], ganz.screws[6], ganz.screws[7]]) }
+  bores = cut(bore_plan, depth: 10 mm)
+  sketch sink_low on wall_face { rim = repeat(circle(d: 9 mm), at: [ganz.screws[4], ganz.screws[5], ganz.screws[6], ganz.screws[7]]) }
+  sinks = cut(sink_low, depth: 2.25 mm, draft: 45 deg)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -25 mm, ganz.low], z: [0, 0, -1], x: [1, 0, 0])
+}

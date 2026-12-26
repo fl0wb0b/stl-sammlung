@@ -1,0 +1,11 @@
+partdown 3
+part "Deckelschraube M3 x 12" {
+  material "304 stainless"
+  color "#b9bcc0"
+  bought
+  designation "ISO 10642 M3 x 12, Torx oder Innensechskant"
+  sketch half on xz { section = polygon([[0, 0], [2.9 mm, 0], [1.5 mm, -1.5 mm], [1.5 mm, -12 mm], [0, -12 mm]]) }
+  screw = revolve(half, axis: y)
+  socket = hole(screw.top, at: [0, 0], d: 2 mm, depth: 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

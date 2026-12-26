@@ -1,0 +1,11 @@
+partdown 3
+part "Moosgummi-Stopfen" {
+  // Reststück vom Wandband für die unbenutzte Kabelkerbe
+  material "EPDM foam" (density: 150 kg/m3)
+  color "#2a2a2b"
+  bought
+  designation "Reststück vom Moosgummiband 10 x 5 mm"
+  sketch plan on yz(145 mm) { plug = polygon([[140 mm, 600.1 mm], [144.9 mm, 600.1 mm], [144.9 mm, 592.5 mm], [140 mm, 596.3 mm]], corner: [1.8 mm, 0, 0, 1.8 mm]) }
+  plug = extrude(plan, 5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

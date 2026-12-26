@@ -1,0 +1,596 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "illustrated",
+ "place": {
+  "like": "garage",
+  "wall": "0 mm"
+ },
+ "design": {
+  "fixed": true,
+  "at": [
+   0,
+   0,
+   "1250 mm"
+  ]
+ },
+ "camera": {
+  "from": [
+   "38 deg",
+   "14 deg"
+  ],
+  "at": [
+   "halter",
+   0,
+   "-30 mm",
+   0
+  ],
+  "span": "430 mm"
+ },
+ "ropes": [],
+ "props": {
+  "rj1": {
+   "on": "design",
+   "shapes": [
+    {
+     "box": [
+      "12 mm",
+      "9 mm",
+      "24 mm"
+     ],
+     "at": [
+      "-28 mm",
+      "-halter.room - halter.plate - 9 mm",
+      "49 mm"
+     ],
+     "color": "#e8e8e8",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-28 mm",
+       "-halter.room - halter.plate - 9 mm",
+       "60 mm"
+      ],
+      [
+       "-28 mm",
+       "-halter.room - halter.plate - 9 mm",
+       "66 mm"
+      ],
+      [
+       "-28 mm",
+       "-halter.room - halter.plate + 3 mm",
+       "78 mm"
+      ],
+      [
+       "-28 mm",
+       "-halter.room - halter.plate + halter.rail_t + 3.3 mm",
+       "66 mm"
+      ],
+      [
+       "-28 mm",
+       "-halter.room - halter.plate + halter.rail_t + 3.3 mm",
+       "50 mm"
+      ],
+      [
+       "-28 mm",
+       "-halter.room - halter.plate + halter.rail_t + 3.3 mm",
+       "30 mm"
+      ],
+      [
+       "-28 mm",
+       "-halter.room / 2",
+       "-20 mm"
+      ],
+      [
+       "-28 mm",
+       "-halter.room / 2",
+       "-240 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#2f7fd0",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-31.5 mm",
+       "-halter.room - halter.plate + 2 mm",
+       "32.75 mm + halter.overhang"
+      ],
+      [
+       "-31.5 mm",
+       "-halter.room - halter.plate + halter.rail_t + 7.2 mm",
+       "32.75 mm + halter.overhang"
+      ],
+      [
+       "-24.5 mm",
+       "-halter.room - halter.plate + halter.rail_t + 7.2 mm",
+       "32.75 mm + halter.overhang"
+      ],
+      [
+       "-24.5 mm",
+       "-halter.room - halter.plate + 2 mm",
+       "32.75 mm + halter.overhang"
+      ],
+      [
+       "-31.5 mm",
+       "-halter.room - halter.plate + 2 mm",
+       "32.75 mm + halter.overhang"
+      ]
+     ],
+     "d": "1.6 mm",
+     "color": "#f4f4f4",
+     "ghost": true
+    }
+   ]
+  },
+  "rj2": {
+   "on": "design",
+   "shapes": [
+    {
+     "box": [
+      "12 mm",
+      "9 mm",
+      "24 mm"
+     ],
+     "at": [
+      "-14 mm",
+      "-halter.room - halter.plate - 9 mm",
+      "49 mm"
+     ],
+     "color": "#e8e8e8",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-14 mm",
+       "-halter.room - halter.plate - 9 mm",
+       "60 mm"
+      ],
+      [
+       "-14 mm",
+       "-halter.room - halter.plate - 9 mm",
+       "66 mm"
+      ],
+      [
+       "-14 mm",
+       "-halter.room - halter.plate + 3 mm",
+       "78 mm"
+      ],
+      [
+       "-14 mm",
+       "-halter.room - halter.plate + halter.rail_t + 2.3 mm",
+       "66 mm"
+      ],
+      [
+       "-14 mm",
+       "-halter.room - halter.plate + halter.rail_t + 2.3 mm",
+       "50 mm"
+      ],
+      [
+       "-14 mm",
+       "-halter.room - halter.plate + halter.rail_t + 2.3 mm",
+       "30 mm"
+      ],
+      [
+       "-14 mm",
+       "-halter.room / 2",
+       "-20 mm"
+      ],
+      [
+       "-14 mm",
+       "-halter.room / 2",
+       "-240 mm"
+      ]
+     ],
+     "d": "4 mm",
+     "color": "#d8b020",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-17.5 mm",
+       "-halter.room - halter.plate + 2 mm",
+       "32.75 mm + halter.overhang"
+      ],
+      [
+       "-17.5 mm",
+       "-halter.room - halter.plate + halter.rail_t + 5.2 mm",
+       "32.75 mm + halter.overhang"
+      ],
+      [
+       "-10.5 mm",
+       "-halter.room - halter.plate + halter.rail_t + 5.2 mm",
+       "32.75 mm + halter.overhang"
+      ],
+      [
+       "-10.5 mm",
+       "-halter.room - halter.plate + 2 mm",
+       "32.75 mm + halter.overhang"
+      ],
+      [
+       "-17.5 mm",
+       "-halter.room - halter.plate + 2 mm",
+       "32.75 mm + halter.overhang"
+      ]
+     ],
+     "d": "1.6 mm",
+     "color": "#f4f4f4",
+     "ghost": true
+    }
+   ]
+  },
+  "rj3": {
+   "on": "design",
+   "shapes": [
+    {
+     "box": [
+      "12 mm",
+      "9 mm",
+      "24 mm"
+     ],
+     "at": [
+      "3.5 mm",
+      "-halter.room - halter.plate - 9 mm",
+      "49 mm"
+     ],
+     "color": "#e8e8e8",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "3.5 mm",
+       "-halter.room - halter.plate - 9 mm",
+       "60 mm"
+      ],
+      [
+       "3.5 mm",
+       "-halter.room - halter.plate - 9 mm",
+       "66 mm"
+      ],
+      [
+       "3.5 mm",
+       "-halter.room - halter.plate + 3 mm",
+       "78 mm"
+      ],
+      [
+       "3.5 mm",
+       "-halter.room - halter.plate + halter.rail_t + 4.8 mm",
+       "66 mm"
+      ],
+      [
+       "3.5 mm",
+       "-halter.room - halter.plate + halter.rail_t + 4.8 mm",
+       "50 mm"
+      ],
+      [
+       "3.5 mm",
+       "-halter.room - halter.plate + halter.rail_t + 4.8 mm",
+       "30 mm"
+      ],
+      [
+       "3.5 mm",
+       "-halter.room / 2",
+       "-20 mm"
+      ],
+      [
+       "3.5 mm",
+       "-halter.room / 2",
+       "-240 mm"
+      ]
+     ],
+     "d": "9 mm",
+     "color": "#c04038",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-3.5 mm",
+       "-halter.room - halter.plate + 2 mm",
+       "32.75 mm + halter.overhang"
+      ],
+      [
+       "-3.5 mm",
+       "-halter.room - halter.plate + halter.rail_t + 10.2 mm",
+       "32.75 mm + halter.overhang"
+      ],
+      [
+       "10.5 mm",
+       "-halter.room - halter.plate + halter.rail_t + 10.2 mm",
+       "32.75 mm + halter.overhang"
+      ],
+      [
+       "10.5 mm",
+       "-halter.room - halter.plate + 2 mm",
+       "32.75 mm + halter.overhang"
+      ],
+      [
+       "-3.5 mm",
+       "-halter.room - halter.plate + 2 mm",
+       "32.75 mm + halter.overhang"
+      ]
+     ],
+     "d": "1.6 mm",
+     "color": "#f4f4f4",
+     "ghost": true
+    }
+   ]
+  },
+  "relais": {
+   "on": "design",
+   "shapes": [
+    {
+     "tube": [
+      [
+       "14 mm",
+       "-halter.room - halter.plate - 9 mm",
+       "-56 mm"
+      ],
+      [
+       "14 mm",
+       "-halter.room - halter.plate - 9 mm",
+       "-39 mm - halter.overhang_low - 6 mm"
+      ],
+      [
+       "14 mm",
+       "-halter.room - halter.plate + 3 mm",
+       "-39 mm - halter.overhang_low - 17 mm"
+      ],
+      [
+       "14 mm",
+       "-halter.room - halter.plate + halter.rail_t + 2.3 mm",
+       "-39 mm - halter.overhang_low - 5 mm"
+      ],
+      [
+       "14 mm",
+       "-halter.room - halter.plate + halter.rail_t + 2.3 mm",
+       "-39 mm - halter.overhang_low + 6 mm"
+      ],
+      [
+       "14 mm",
+       "-halter.room - halter.plate + halter.rail_t + 2.3 mm",
+       "-34 mm"
+      ],
+      [
+       "14 mm",
+       "-halter.room / 2",
+       "20 mm"
+      ],
+      [
+       "14 mm",
+       "-halter.room / 2",
+       "240 mm"
+      ]
+     ],
+     "d": "4 mm",
+     "color": "#4a9a5a",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "10.5 mm",
+       "-halter.room - halter.plate + 2.5 mm",
+       "-39 mm - halter.overhang_low + 6.25 mm"
+      ],
+      [
+       "10.5 mm",
+       "-halter.room - halter.plate + halter.rail_t + 5.2 mm",
+       "-39 mm - halter.overhang_low + 6.25 mm"
+      ],
+      [
+       "17.5 mm",
+       "-halter.room - halter.plate + halter.rail_t + 5.2 mm",
+       "-39 mm - halter.overhang_low + 6.25 mm"
+      ],
+      [
+       "17.5 mm",
+       "-halter.room - halter.plate + 2.5 mm",
+       "-39 mm - halter.overhang_low + 6.25 mm"
+      ],
+      [
+       "10.5 mm",
+       "-halter.room - halter.plate + 2.5 mm",
+       "-39 mm - halter.overhang_low + 6.25 mm"
+      ]
+     ],
+     "d": "1.6 mm",
+     "color": "#f4f4f4",
+     "ghost": true
+    }
+   ]
+  },
+  "power": {
+   "on": "design",
+   "shapes": [
+    {
+     "tube": [
+      [
+       "49 mm",
+       "-halter.room - halter.plate - 9 mm",
+       "-56 mm"
+      ],
+      [
+       "49 mm",
+       "-halter.room - halter.plate - 9 mm",
+       "-39 mm - halter.overhang_low - 6 mm"
+      ],
+      [
+       "38.5 mm",
+       "-halter.room - halter.plate + 3 mm",
+       "-39 mm - halter.overhang_low - 17 mm"
+      ],
+      [
+       "28 mm",
+       "-halter.room - halter.plate + halter.rail_t + 2.8 mm",
+       "-39 mm - halter.overhang_low - 5 mm"
+      ],
+      [
+       "28 mm",
+       "-halter.room - halter.plate + halter.rail_t + 2.8 mm",
+       "-39 mm - halter.overhang_low + 6 mm"
+      ],
+      [
+       "28 mm",
+       "-halter.room - halter.plate + halter.rail_t + 2.8 mm",
+       "-34 mm"
+      ],
+      [
+       "28 mm",
+       "-halter.room / 2",
+       "20 mm"
+      ],
+      [
+       "28 mm",
+       "-halter.room / 2",
+       "240 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#30343a",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "24.5 mm",
+       "-halter.room - halter.plate + 2.5 mm",
+       "-39 mm - halter.overhang_low + 6.25 mm"
+      ],
+      [
+       "24.5 mm",
+       "-halter.room - halter.plate + halter.rail_t + 6.2 mm",
+       "-39 mm - halter.overhang_low + 6.25 mm"
+      ],
+      [
+       "31.5 mm",
+       "-halter.room - halter.plate + halter.rail_t + 6.2 mm",
+       "-39 mm - halter.overhang_low + 6.25 mm"
+      ],
+      [
+       "31.5 mm",
+       "-halter.room - halter.plate + 2.5 mm",
+       "-39 mm - halter.overhang_low + 6.25 mm"
+      ],
+      [
+       "24.5 mm",
+       "-halter.room - halter.plate + 2.5 mm",
+       "-39 mm - halter.overhang_low + 6.25 mm"
+      ]
+     ],
+     "d": "1.6 mm",
+     "color": "#f4f4f4",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "title": "Kabel dahinter",
+   "duration": "8 s",
+   "expect": [],
+   "inputs": [
+    "halter.room >= 22 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "2 s",
+     "camera": {
+      "from": [
+       "72 deg",
+       "42 deg"
+      ],
+      "at": [
+       "halter",
+       0,
+       "-24 mm",
+       "42 mm"
+      ],
+      "span": "210 mm"
+     },
+     "button": "Oben ansehen"
+    },
+    {
+     "t": "3 s",
+     "for": "2 s",
+     "camera": {
+      "from": [
+       "150 deg",
+       "-28 deg"
+      ],
+      "at": [
+       "halter",
+       0,
+       "-24 mm",
+       "-40 mm"
+      ],
+      "span": "230 mm"
+     },
+     "button": "Unten ansehen"
+    },
+    {
+     "t": "6 s",
+     "for": "1.6 s",
+     "camera": {
+      "from": [
+       "38 deg",
+       "14 deg"
+      ],
+      "at": [
+       "halter",
+       0,
+       "-30 mm",
+       0
+      ],
+      "span": "430 mm"
+     },
+     "button": "Zurück"
+    }
+   ]
+  },
+  {
+   "title": "Cerbo abnehmen",
+   "duration": "5 s",
+   "expect": [],
+   "inputs": [
+    "halter.room >= 22 mm"
+   ],
+   "props": {
+    "rj1": null,
+    "rj2": null,
+    "rj3": null,
+    "relais": null,
+    "power": null
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.6 s",
+     "drive": "cerbo_ab",
+     "to": "110 mm",
+     "hold": "999 s",
+     "button": "Cerbo abnehmen"
+    },
+    {
+     "t": "3 s",
+     "for": "1.6 s",
+     "drive": "cerbo_ab",
+     "to": 0,
+     "hold": "999 s",
+     "button": "Cerbo aufsetzen"
+    }
+   ]
+  }
+ ]
+}

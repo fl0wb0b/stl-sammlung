@@ -1,0 +1,122 @@
+partdown 3
+part "Abstandshalter" {
+  material "PETG"
+  color "#55595d"
+  made by print(walls: 6, infill: 100)
+  or made by print(walls: 6, infill: 100), material "ASA" (density: 1070 kg/m3)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: bisher 2 bis 3 cm Abstand mit M6-Schrauben, größter Stecker ist RJ45
+  param room = 30 mm in 22..60 mm "Platz für Kabel hinter dem Cerbo"
+  param plate = 4 mm in 3..6 mm "Dicke der Frontplatte"
+  param wall = 3.2 mm in 2.4..5 mm "Wandstärke"
+  param lug = 6 mm in 6..14 mm "Dicke der Wandlaschen"
+  param wall_screw = 6.5 mm in 4..6.5 mm "Loch für Wandschraube, bis M6"
+  param screw_head = 16 mm in 13..16 mm "Platz für Schraubenkopf mit Scheibe"
+  param insert_d = 4.2 mm in 3.8..4.6 mm "Bohrung für Einpressmutter M3"
+  // why: oben und unten sitzen Kabelkanäle, daher so wenig Überstand wie möglich
+  // rough: Abstand zu den Kanälen ist nicht bekannt
+  param overhang = 9 mm in 9..16 mm "Überstand oben"
+  // why: unten so lang wie die Stecker von Relais und Versorgung, nicht länger
+  // rough: Stecker ragen 17 mm heraus, aus der Victron-Zeichnung skaliert
+  param overhang_low = 17 mm in 12..45 mm "Überstand unten"
+  param rail_t = 10 mm in 8..13 mm "Dicke der Zugentlastung"
+  let hole_x = 143 mm / 2
+  let hole_z = 58 mm / 2
+  let depth = room + plate
+  let screw_x = 55 mm
+  let screw_z = 27 mm
+
+  // Umriss wie die Rückseite des Cerbo, samt Ohren
+  // why: 154 x 78 und Lochbild 143 x 58 sind von Victron bemaßt
+  // rough: Form der Ohren ist aus der Victron-Zeichnung skaliert
+  let contour = formula(d, is: offset(polygon([[-61.5 mm, 39 mm], [-75.4 mm, 35 mm], [-77 mm, 23.5 mm], [-66 mm, 20.7 mm], [-66 mm, -20.7 mm], [-77 mm, -23.5 mm], [-75.4 mm, -35 mm], [-61.5 mm, -39 mm], [61.5 mm, -39 mm], [75.4 mm, -35 mm], [77 mm, -23.5 mm], [66 mm, -20.7 mm], [66 mm, 20.7 mm], [77 mm, 23.5 mm], [75.4 mm, 35 mm], [61.5 mm, 39 mm]], corner: [8 mm, 4 mm, 3 mm, 4 mm, 4 mm, 3 mm, 4 mm, 8 mm, 8 mm, 4 mm, 3 mm, 4 mm, 4 mm, 3 mm, 4 mm, 8 mm]), d))
+  sketch body_plan on xz { outline = contour(0 mm) }
+  body = extrude(body_plan, depth)
+  // Hohlraum für die Kabel, zur Wand hin offen
+  sketch room_plan on xz(room) { inner = contour(-wall) }
+  hollow = cut(room_plan, depth: room)
+
+  // Wandlaschen, 45 Grad abgestützt, druckt ohne Stützen
+  sketch lug_plan on yz(33 mm) { wedge = polygon([[0, 9 mm], [-lug, 9 mm], [-depth + 1 mm, depth + 8 mm - lug], [-depth + 1 mm, 37.5 mm], [0, 37.5 mm]]) }
+  lug_a = extrude(lug_plan, 32.5 mm)
+  lug_b = mirror(lug_a, across: yz)
+  lug_c = mirror(lug_a + lug_b, across: xy)
+
+  // Pfeiler neben den Durchlässen
+  // why: Zug am Kabel reißt sonst die Druckschichten neben der Leiste auf
+  sketch pillar_plan on xz { pillar = rect(12 mm, 12 mm, center: [42 mm, 32 mm]) }
+  pillar_a = extrude(pillar_plan, depth)
+  pillar_b = mirror(pillar_a, across: yz)
+  pillar_c = mirror(pillar_a + pillar_b, across: xy)
+
+  // Zapfen in den Ohren für die Einpressmuttern
+  sketch post_plan on xz(depth) { posts = repeat(circle(d: 10 mm), at: grid(center: [0, 0], count: [2, 2], step: [143 mm, 58 mm])) }
+  posts = extrude(post_plan, 14 mm, down: true)
+
+  // Fenster: durch die Mitte kommt man an die Wandschrauben
+  sketch window_plan on xz(depth) { window = rect(116 mm, 52 mm, corner: 8 mm) }
+  window = cut(window_plan, depth: plate)
+  // Freiraum für Schraubenkopf und Schraubendreher
+  sketch head_plan on xz(depth) { heads = repeat(circle(d: screw_head), at: grid(center: [0, 0], count: [2, 2], step: [2 * screw_x, 2 * screw_z])) }
+  heads = cut(head_plan, depth: depth - lug)
+  // why: scharfe Ecke am Bohrungsgrund reißt sonst zuerst
+  head_soft = fillet(edges(heads.floor, heads.walls), 1 mm)
+  // Langlöcher gleichen schiefe Bohrlöcher aus
+  sketch wall_hole_plan on xz(lug) { slots = repeat(slot(from: [-2 mm, 0], to: [2 mm, 0], width: wall_screw), at: grid(center: [0, 0], count: [2, 2], step: [2 * screw_x, 2 * screw_z])) }
+  wall_holes = cut(wall_hole_plan, depth: lug)
+
+  // Breite Durchlässe oben und unten für RJ45-Stecker, zur Wand offen
+  sketch gate_plan on xy { gate = rect(72 mm, room + 8 mm, center: [0, 4 mm - room / 2], corner: 8 mm) }
+  gates = cut(gate_plan)
+  // Durchlässe links und rechts
+  sketch side_plan on yz { gate = rect(room + 8 mm, 18 mm, center: [4 mm - room / 2, 0], corner: 6 mm) }
+  side_gates = cut(side_plan)
+
+  // Zugentlastung oben: Leiste hinter den Steckern, über dem Durchlass
+  // why: Kabelenden sollen mit Kabelbindern gesichert werden, bei montiertem Cerbo erreichbar
+  let slot_z = 39 mm + overhang - 6.25 mm
+  sketch rail_plan on xz(depth) { bar = rect(94 mm, overhang + 8 mm, center: [0, 35 mm + overhang / 2], corner: [0, 0, 4 mm, 4 mm]) }
+  rail = extrude(rail_plan, rail_t, down: true)
+  // Pfeiler laufen hinter den Enden der Leiste bis zur Oberkante aus
+  sketch top_rib_plan on yz(36 mm) { rib = polygon([[-depth + 1 mm, 34 mm], [-4 mm, 34 mm], [-4 mm, 39 mm], [-depth + rail_t + 2 mm, 39 mm + overhang], [-depth + 1 mm, 39 mm + overhang]]) }
+  top_rib_a = extrude(top_rib_plan, 12 mm)
+  top_rib_b = mirror(top_rib_a, across: yz)
+  top_soft = fillet(edges(rail.end, top_rib_a, concave) + edges(rail.end, top_rib_b, concave), 2.5 mm)
+  // Schlitze im Raster: für dünne Kabel zwei benachbarte, für dicke einen oder mehr überspringen
+  sketch rail_slot_plan on xz(depth) { slots = repeat(rect(3.2 mm, 5.5 mm, corner: 0.6 mm), at: grid(center: [0, slot_z], count: [10, 1], step: [7 mm, 0])) }
+  rail_slots = cut(rail_slot_plan, depth: rail_t)
+  // Rille vorn, damit das Band nicht an den Steckern reibt
+  sketch rail_groove_plan on xz(depth) { groove = rect(66.2 mm, 5.5 mm, center: [0, slot_z]) }
+  rail_groove = cut(rail_groove_plan, depth: 3 mm)
+
+  // Zugentlastung unten: Leiste hinter den Klemmensteckern, bündig mit deren Ende, breit genug für Relais und Versorgung
+  let low_z = -39 mm - overhang_low
+  let low_slot = low_z + 6.25 mm
+  sketch low_plan on xz(depth) {
+    bar = rect(118 mm, overhang_low + 4 mm, center: [0, (low_z - 35 mm) / 2], corner: [4 mm, 4 mm, 0, 0])
+  }
+  low_rail = extrude(low_plan, rail_t, down: true)
+  // Rippen hinter der Leiste, druckt ohne Stützen
+  sketch rib_plan on yz(36 mm) { rib = polygon([[-depth + 1 mm, -34 mm], [-4 mm, -34 mm], [-4 mm, -39 mm], [-depth + rail_t + 8 mm, low_z], [-depth + 1 mm, low_z]]) }
+  rib_a = extrude(rib_plan, 13 mm)
+  rib_b = mirror(rib_a, across: yz)
+  low_soft = fillet(edges(low_rail.end, rib_a, concave) + edges(low_rail.end, rib_b, concave), 2.5 mm)
+  sketch low_slot_plan on xz(depth) { slots = repeat(rect(3.2 mm, 5.5 mm, corner: 0.6 mm), at: grid(center: [0, low_slot], count: [10, 1], step: [7 mm, 0])) + repeat(rect(3.2 mm, 5.5 mm, corner: 0.6 mm), at: grid(center: [0, low_slot], count: [2, 1], step: [108 mm, 0])) }
+  low_slots = cut(low_slot_plan, depth: rail_t)
+  // Rille vorn: hinter den Steckern bleibt Platz, damit das Band umlenken kann
+  sketch low_groove_plan on xz(depth) { groove = rect(111.2 mm, 5.5 mm, center: [0, low_slot]) }
+  low_groove = cut(low_groove_plan, depth: 4 mm)
+
+  // Bohrungen für Einpressmuttern M3
+  inserts = hole(body.end, at: grid(center: [0, 0], count: [2, 2], step: [143 mm, 58 mm]), d: insert_d, depth: 9 mm)
+
+  frame print_bed = place(body.end, at: [0, 0])
+  frame wall_face = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame cerbo_seat = place(origin: [0, -depth, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame insert_seats = axis(inserts, at: body.end)
+  frame wall_seat_0 = place(origin: [screw_x, -lug, screw_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame wall_seat_1 = place(origin: [-screw_x, -lug, screw_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame wall_seat_2 = place(origin: [screw_x, -lug, -screw_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame wall_seat_3 = place(origin: [-screw_x, -lug, -screw_z], z: [0, -1, 0], x: [1, 0, 0])
+}

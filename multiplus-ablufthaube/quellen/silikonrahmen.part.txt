@@ -1,0 +1,10 @@
+partdown 3
+part "Silikonrahmen" {
+  material "Silicone" (density: 1150 kg/m3)
+  color "#7a4f35"
+  bought
+  designation "Silikon-Entkopplungsrahmen oder Eckpads 140 mm, 1 mm"
+  sketch plan on xy { outline = rect(140 mm, 140 mm, corner: 5 mm) - circle(d: 137 mm) - repeat(circle(d: 6 mm), at: grid(center: [0, 0], count: [2, 2], step: [124.5 mm, 124.5 mm])) }
+  ring_body = extrude(plan, 1 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
