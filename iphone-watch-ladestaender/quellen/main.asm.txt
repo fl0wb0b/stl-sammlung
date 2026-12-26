@@ -1,0 +1,17 @@
+partdown 3
+assembly "Ladeständer" {
+  use stand = part("stand.part")
+  use magsafe = part("magsafe.part")
+  use watchpuck = part("watchpuck.part")
+  use iphone = part("iphone.part")
+  use watch = part("watch.part")
+  use ballast_l = part("ballast.part")
+  use ballast_r = part("ballast.part")
+  joint ground = fixed(world, stand.seat, same_way: true)
+  joint puck_in = fixed(stand.phone, magsafe.face, same_way: true, offset_a: place(origin: [0, 0, 0.3 mm], z: [0, 0, 1]))
+  joint wpuck_in = fixed(stand.watch, watchpuck.face, same_way: true, offset_a: place(origin: [0, 0, 0.3 mm], z: [0, 0, 1]))
+  joint phone_on = fixed(magsafe.face, iphone.back, same_way: true)
+  joint watch_on = fixed(watchpuck.face, watch.back, same_way: true)
+  joint ballast_l_in = fixed(stand.ballast_l, ballast_l.top, same_way: true)
+  joint ballast_r_in = fixed(stand.ballast_r, ballast_r.top, same_way: true)
+}

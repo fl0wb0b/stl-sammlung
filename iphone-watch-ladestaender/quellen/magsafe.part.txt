@@ -1,0 +1,9 @@
+partdown 3
+part "MagSafe-Ladepuck 25 W" {
+  bought
+  mass 45 g
+  color "#e8e8ea"
+  sketch plan on xy { outline = circle(d: 55.5 mm) }
+  puck = extrude(plan, 4.4 mm)
+  frame face = place(puck.top, at: [0, 0])
+}

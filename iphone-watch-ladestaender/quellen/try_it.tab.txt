@@ -1,0 +1,130 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "place": "bedside",
+ "design": {},
+ "grips": {
+  "iphone": {
+   "kind": "finger",
+   "at": [
+    0,
+    "40 mm",
+    "8.75 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "28 deg",
+   "11 deg"
+  ],
+  "at": [
+   0,
+   "10 mm",
+   "110 mm"
+  ],
+  "span": "520 mm"
+ },
+ "scenes": [
+  {
+   "title": "Display antippen",
+   "duration": "4 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "70 mm <= stand.base_w <= 90 mm"
+   ],
+   "sliders": [
+    {
+     "name": "Tippkraft",
+     "id": "f",
+     "range": [
+      "0.2 N",
+      "4 N"
+     ],
+     "value": "0.8 N",
+     "step": "0.1 N",
+     "shownAs": "force (N)"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Neigung",
+     "tilt": "design"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.3 s",
+     "push": [
+      "iphone",
+      0,
+      "40 mm",
+      "8.75 mm"
+     ],
+     "force": [
+      0,
+      "f * cos(18 deg)",
+      "-f * sin(18 deg)"
+     ],
+     "button": "Antippen"
+    }
+   ]
+  },
+  {
+   "title": "Oben drücken",
+   "duration": "4 s",
+   "expect": [],
+   "inputs": [
+    "70 mm <= stand.base_w <= 90 mm"
+   ],
+   "sliders": [
+    {
+     "name": "Druckkraft",
+     "id": "f",
+     "range": [
+      "0.2 N",
+      "6 N"
+     ],
+     "value": "1 N",
+     "step": "0.1 N",
+     "shownAs": "force (N)"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Neigung",
+     "tilt": "design"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "1 s",
+     "push": [
+      "iphone",
+      0,
+      "75 mm",
+      "8.75 mm"
+     ],
+     "force": [
+      0,
+      "f * cos(18 deg)",
+      "-f * sin(18 deg)"
+     ],
+     "button": "Oben drücken"
+    }
+   ]
+  }
+ ]
+}

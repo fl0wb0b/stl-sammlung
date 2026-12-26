@@ -1,0 +1,14 @@
+partdown 3
+part "Apple Watch Series 10, 46 mm" {
+  bought
+  mass 42 g
+  color "#b9b4ab"
+  // Gehäuse 46 x 39 x 9,7 mm, liegt im Nachttischmodus quer
+  sketch plan on xy { outline = rect(46 mm, 39 mm, corner: 11 mm) }
+  body = extrude(plan, 9.7 mm)
+  edge_round = fillet(edges(body.top, body.sides), 2.5 mm)
+  sketch screen_plan on body.top { screen = rect(38 mm, 31 mm, corner: 8 mm) }
+  screen = extrude(screen_plan, 0.1 mm)
+  color screen.top "#22303c"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

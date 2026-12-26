@@ -1,0 +1,10 @@
+partdown 3
+part "Ballast, Stahl-Klebegewichte 10 x 5 g" {
+  bought
+  mass 50 g
+  color "#a9adb1"
+  // rough: Länge je 5-g-Stück mit 12 mm angenommen, zwei Lagen je 3,8 mm
+  sketch plan on xy { outline = rect(19 mm, 60 mm) }
+  bar = extrude(plan, 7.6 mm)
+  frame top = place(bar.top, at: [0, 0])
+}

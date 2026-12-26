@@ -1,0 +1,17 @@
+partdown 3
+part "iPhone 18 Pro Max" {
+  bought
+  mass 249 g
+  color "#c9c6c0"
+  // Außenmaße laut Apple 163,4 x 78,0 x 8,75 mm
+  sketch plan on xy { outline = rect(78 mm, 163.4 mm, corner: 13 mm) }
+  body = extrude(plan, 8.75 mm)
+  edge_round = fillet(edges(body.top, body.sides), 1.5 mm)
+  // rough: Lage und Höhe des Kameraplateaus geschätzt
+  sketch plateau_plan on xy { plateau = rect(74 mm, 40 mm, center: [0, 59 mm], corner: 12 mm) }
+  plateau = extrude(plateau_plan, 3.5 mm, down: true)
+  sketch screen_plan on body.top { screen = rect(73 mm, 158 mm, corner: 11 mm) }
+  screen = extrude(screen_plan, 0.1 mm)
+  color screen.top "#22303c"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

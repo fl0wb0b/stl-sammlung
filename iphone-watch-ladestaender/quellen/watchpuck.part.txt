@@ -1,0 +1,9 @@
+partdown 3
+part "Watch-Ladepuck" {
+  bought
+  mass 25 g
+  color "#e8e8ea"
+  sketch plan on xy { outline = circle(d: 27.8 mm) }
+  puck = extrude(plan, 6.1 mm)
+  frame face = place(puck.top, at: [0, 0])
+}
