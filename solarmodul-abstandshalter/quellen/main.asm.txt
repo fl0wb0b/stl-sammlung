@@ -1,0 +1,10 @@
+partdown 3
+assembly "Solarmodul-Abstandshalter 10 mm" {
+  use a = part("haelfte.part")
+  use b = part("haelfte.part")
+  frame seam = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint place_a = fixed(seam, a.joint, same_way: true)
+  joint place_b = fixed(a.joint, b.joint_turned, same_way: true)
+  check no_collisions()
+  check size.x < 402 mm
+}

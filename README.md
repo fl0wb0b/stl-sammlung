@@ -8,6 +8,7 @@
 | [Cerbo-GX-Wandhalter](cerbo-gx-wandhalter/) | Abstandshalter mit Kabelraum und Zugentlastung | 1 | ca. 161 g PETG |
 | [Glasfaser-Kabelführung](glasfaser-kabelfuehrung-19-zoll/) | 1 HE unter SFP-Switches | 2 | ca. 300 g, V-0 |
 | [innovaphone-Kabelhalter](innovaphone-kabelhalter-19-zoll/) | Zwei Kabelwannen vor dem 19"-Einbaurahmen, für IP29-8 und IP29-20 | 2 | ca. 179 g PETG |
+| [Solarmodul-Abstandshalter](solarmodul-abstandshalter/) | Montagehilfe für 10 mm Fuge zwischen Solarmodulen mit 30-mm-Rahmen | 2 | ca. 269 g PETG |
 | [iPhone- und Watch-Ladeständer](iphone-watch-ladestaender/) | iPhone 18 Pro Max und Apple Watch Series 10, für MagSafe 15 W oder 25 W | 1 | ca. 127 g PETG |
 
 Alle Teile passen einzeln auf ein Druckbett mit 256 × 256 mm.
