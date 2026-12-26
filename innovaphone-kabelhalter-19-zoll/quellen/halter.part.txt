@@ -1,0 +1,97 @@
+partdown 3
+part "Kabelwanne, eine Seite" {
+  material "PETG"
+  color "#2f7f86"
+  made by print(walls: 6, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param depth = 70 mm in 65..85 mm "Abstand der Vorderkante vor dem Rahmen"
+  param inner = 62 mm in 10..80 mm "Beginn, von der Rahmenmitte aus"
+  param tray = 45 mm in 36..50 mm "Tiefe der Wanne"
+  param wall_h = 11 mm in 9..22 mm "Höhe der Vorderwand"
+
+  // Standard 19-inch pattern: holes 465.1 mm apart, 31.75 mm between top and bottom of one unit.
+  let hole_x = 465.1 mm / 2
+  let low_hole = 5.85 mm
+  let end_x = 241 mm
+  let arm_x = 223 mm
+
+  // The floor carries the cables, which run sideways.
+  sketch floor_plan on xy {
+    outline = rect(arm_x - inner - 4 mm, tray, center: [(arm_x - 4 mm + inner) / 2, -depth + tray / 2])
+  }
+  floor = extrude(floor_plan, 5 mm)
+
+  // why: the tray is open at its end, because the cables leave there and turn up or down.
+  // The arm curves into the floor, so that the pull spreads over many layers.
+  sketch arm_plan on yz(arm_x - 24 mm) {
+    outline = polygon([[0, 0], [0, 43.4 mm], [-6 mm, 43.4 mm], [-26 mm, 28 mm], [-34 mm, 14 mm], [-43 mm, 10.8 mm], [-43 mm, 0]], corner: [0, 0, 1 mm, 4 mm, 9 mm, 0, 0])
+  }
+  arm = extrude(arm_plan, 24 mm)
+  // The inner side slopes down to clear the plug of the first socket.
+  sketch slope_plan on xz(4 mm) {
+    outline = polygon([[arm_x - 30 mm, 11 mm], [arm_x - 24 mm, 11 mm], [arm_x - 14 mm, 16 mm], [arm_x - 7 mm, 31 mm], [arm_x - 7 mm, 50 mm], [arm_x - 30 mm, 50 mm]], corner: [0, 0, 12 mm, 5 mm, 0, 0])
+  }
+  arm_slope = cut(slope_plan)
+
+  // why: only 11 mm high, because the user wants the LEDs (about 13 mm up) visible and the reset button (about 17 mm up) in reach.
+  // why: a plain wall and no comb, because the user's cables always leave sideways.
+  sketch wall_plan on xy {
+    outline = polygon([[inner, -depth], [arm_x, -depth], [arm_x, -depth + 6 mm], [inner, -depth + 6 mm]], corner: [0, 0, 4 mm, 0])
+  }
+  front_wall = extrude(wall_plan, wall_h)
+
+  // Round edge where the cables bend down at the open end.
+  sketch exit_plan on xz(depth - tray) {
+    outline = polygon([[arm_x - 5 mm, 0], [arm_x, 0], [arm_x, 5 mm], [arm_x - 5 mm, 5 mm]], corner: [0, 0, 4 mm, 0])
+  }
+  exit_edge = extrude(exit_plan, tray)
+
+  // The low rear rim stiffens the tray. The cables pass above it, and it ends in front of the plugs.
+  sketch rim_plan on xy {
+    outline = rect(arm_x - inner - 10 mm, 5 mm, center: [(arm_x - 10 mm + inner) / 2, -depth + tray - 2.5 mm])
+  }
+  rim = extrude(rim_plan, 11 mm)
+
+  // A sloped toe leads the pull from the floor into the arm without a sharp corner.
+  sketch toe_low on xy(4.9 mm) { outline = polygon([[arm_x - 40 mm, -56 mm], [arm_x - 5 mm, -56 mm], [arm_x - 5 mm, -28 mm], [arm_x - 40 mm, -28 mm]]) }
+  sketch toe_high on xy(10.8 mm) { outline = polygon([[arm_x - 22 mm, -42 mm], [arm_x - 5 mm, -42 mm], [arm_x - 5 mm, -28 mm], [arm_x - 22 mm, -28 mm]]) }
+  toe = loft([toe_low, toe_high])
+
+  // why: the web is about as low as the floor, because the sockets start about 7 mm above the gateway underside and their latches point down.
+  let web_in = arm_x - 83 mm
+  sketch web_plan on xy {
+    web = polygon([[web_in, -depth + tray - 2 mm], [arm_x, -depth + tray - 2 mm], [arm_x, 0], [arm_x - 13 mm, 0]])
+  }
+  corner_web = extrude(web_plan, 5 mm)
+
+  // The flange sits on the ear of the rack frame, under the same screws.
+  sketch flange_plan on xz {
+    outline = rect(end_x - arm_x + 6 mm, 43.4 mm, center: [(end_x + arm_x - 6 mm) / 2, 21.7 mm], corner: [0, 3 mm, 3 mm, 0])
+  }
+  flange = extrude(flange_plan, 5 mm)
+
+  // Slots take up the play of the rack and of the print.
+  sketch slot_plan on xz {
+    low = slot(from: [hole_x - 2 mm, low_hole], to: [hole_x + 2 mm, low_hole], width: 6.6 mm)
+    high = slot(from: [hole_x - 2 mm, low_hole + 31.75 mm], to: [hole_x + 2 mm, low_hole + 31.75 mm], width: 6.6 mm)
+  }
+  rack_slots = cut(slot_plan)
+
+  // The inner end is closed, so cables can't slide out toward the middle.
+  sketch cap_plan on yz(inner) {
+    outline = rect(tray, 11 mm, center: [-depth + tray / 2, 5.5 mm])
+  }
+  end_cap = extrude(cap_plan, 4 mm)
+
+  // Pairs of slots for hook-and-loop straps up to 20 mm wide. They hold the cables down in the tray.
+  sketch strap_plan on xy {
+    front_slot = slot(from: [-9 mm, -depth + 9.5 mm], to: [9 mm, -depth + 9.5 mm], width: 4 mm)
+    rear_slot = slot(from: [-9 mm, -depth + tray - 8 mm], to: [9 mm, -depth + tray - 8 mm], width: 4 mm)
+    outline = repeat(front_slot + rear_slot, at: [[82 mm, 0], [127 mm, 0], [172 mm, 0]])
+  }
+  strap_slots = cut(strap_plan)
+
+  frame print_bed = place(floor.bottom, at: [0, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

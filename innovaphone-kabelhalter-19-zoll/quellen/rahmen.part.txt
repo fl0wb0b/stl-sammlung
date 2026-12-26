@@ -1,0 +1,19 @@
+partdown 3
+part "Einbaurahmen, vereinfacht" {
+  material "304 stainless"
+  color "#b9b6ae"
+  bought
+  // rough: only width 482.6 and depth 183 are from the data sheet; the openings and the ears are read from a photo.
+  sketch face on xz(-1.5 mm) {
+    plate = rect(482.6 mm, 43.6 mm, center: [0, 22.2 mm], corner: 2 mm)
+    bay = rect(206 mm, 33 mm, center: [107 mm, 22.5 mm], corner: 3 mm)
+    screw = slot(from: [230.5 mm, 6.35 mm], to: [234.6 mm, 6.35 mm], width: 6.8 mm)
+    screw_high = slot(from: [230.5 mm, 38.1 mm], to: [234.6 mm, 38.1 mm], width: 6.8 mm)
+    cuts = bay + screw + screw_high
+    outline = plate - cuts - mirror(cuts, across: y)
+  }
+  front_plate = extrude(face, 1.5 mm)
+  sketch shelf_plan on xy(2 mm) { outline = rect(436 mm, 182 mm, center: [0, 92 mm]) }
+  shelf = extrude(shelf_plan, 1.5 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

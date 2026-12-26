@@ -1,0 +1,16 @@
+partdown 3
+assembly "Kabelhalter am Einbaurahmen" {
+  use rahmen = part("rahmen.part")
+  use rechts = part("halter.part")
+  use links = part("halter.part", mirror: yz)
+  use gateway_r = part("ip29_20.part")
+  use gateway_l = part("ip29_8.part")
+  // The holder starts 0.5 mm above the unit's lower edge, clear of the unit below.
+  frame seat = place(origin: [0, 0, 0.5 mm], z: [0, 0, 1])
+  frame bay_r = place(origin: [107 mm, 2 mm, 5 mm], z: [0, 0, 1])
+  frame bay_l = place(origin: [-107 mm, 2 mm, 5 mm], z: [0, 0, 1])
+  joint right_on_ear = fixed(seat, rechts.origin, same_way: true)
+  joint left_on_ear = fixed(seat, links.origin, same_way: true)
+  joint gateway_right = fixed(bay_r, gateway_r.origin, same_way: true)
+  joint gateway_left = fixed(bay_l, gateway_l.origin, same_way: true)
+}
