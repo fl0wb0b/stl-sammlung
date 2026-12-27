@@ -1,0 +1,21 @@
+partdown 3
+part "Passprobe" {
+  material "PETG"
+  color "#f26a1b"
+  made by print(walls: 3, infill: 20)
+  // Rechts Zunge, links Tasche mit denselben Maßen wie am Wandmodul
+  sketch plan on xz {
+    body = rect(29.7 mm, 30 mm)
+    key = polygon([[13 mm, -10 mm], [15 mm, -10 mm], [21 mm, -4 mm], [21 mm, 4 mm], [15 mm, 10 mm], [13 mm, 10 mm]])
+    outline = body + key
+  }
+  plate = extrude(plan, 4.4 mm)
+  sketch cover_plan on xz(4.4 mm) { cover = rect(14 mm, 30 mm, center: [-7.85 mm, 0]) }
+  cover = extrude(cover_plan, 3 mm)
+  sketch pocket_plan on xz(4.8 mm) {
+    p = polygon([[-16 mm, -10 mm], [-15 mm, -10 mm], [-9 mm, -4 mm], [-9 mm, 4 mm], [-15 mm, 10 mm], [-16 mm, 10 mm]])
+    outline = offset(p, 0.3 mm)
+  }
+  pocket = cut(pocket_plan, depth: 4.8 mm)
+  frame print_bed = place(plate.left, at: [0, 0])
+}

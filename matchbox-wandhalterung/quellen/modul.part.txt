@@ -1,0 +1,92 @@
+partdown 3
+part "Wandmodul" {
+  material "PETG"
+  color "#f26a1b"
+  made by print(walls: 5, infill: 35)
+  or made by print(walls: 5, infill: 35), material "PLA", warning "Belastung nur für PETG gerechnet"
+
+  param rows: count = 5 in 1..5 "Reihen"
+  param bay = 83 mm in 70..83 mm "Platz je Auto"
+  param pitch = 46 mm in 42..60 mm "Reihenabstand"
+  param depth = 50 mm in 46..60 mm "Tiefe ab Wand"
+  param plate_t = 4.4 mm in 2.4..5 mm "Dicke Rückwand"
+  param lip_h = 6 mm in 4..9 mm "Höhe der Vorderkante"
+  param gap = 0.3 mm in 0.1..0.5 mm "Spiel der Verbinder"
+  param screw_d = 4.5 mm in 3.5..6 mm "Schraubenloch"
+
+  let bays = 3
+  let wide = bays * bay
+  let high = rows * pitch
+  let side_t = 3 mm
+  let slope = tan(10 deg)
+  param floor_t = 6 mm in 4..12 mm "Bodendicke an der Wand"
+  let ramp = depth - 4 mm - lip_h
+  let lip_z = floor_t + ramp * slope + lip_h
+  // why: hohe, glatte Vorderkante ohne Kerben, sie trägt den Boden zwischen den Stegen
+  let nose_z = lip_z - lip_h - 8 mm
+
+  // Rückwand mit Verbindern: Zungen rechts und oben, sie liegen an der Wand
+  sketch back_plan on xz {
+    body = rect(wide - 0.3 mm, high - 0.3 mm, center: [0, high / 2])
+    key_r = polygon([[wide / 2 - 2 mm, high / 2 - 10 mm], [wide / 2, high / 2 - 10 mm], [wide / 2 + 6 mm, high / 2 - 4 mm], [wide / 2 + 6 mm, high / 2 + 4 mm], [wide / 2, high / 2 + 10 mm], [wide / 2 - 2 mm, high / 2 + 10 mm]])
+    key_t = polygon([[-10 mm, high - 2 mm], [-10 mm, high], [-4 mm, high + 6 mm], [4 mm, high + 6 mm], [10 mm, high], [10 mm, high - 2 mm]])
+    windows = repeat(slot(from: [-19 mm, 19 mm], to: [19 mm, 19 mm], width: 12 mm), at: grid(center: [0, (rows - 1) * pitch / 2], count: [bays, rows], step: [bay, pitch]))
+    outline = body + key_r + key_t - windows
+  }
+  plate = extrude(back_plan, plate_t)
+
+  // why: Böden bleiben massiv, unten ausgesparte Varianten fielen im Zugtest durch
+  // Schräge Böden: Autos lehnen zur Wand, 45-Grad-Kante hält sie vorn
+  sketch shelf_plan on yz(-wide / 2 + 0.15 mm) {
+    one = polygon([[0, 0.15 mm], [-depth, nose_z], [-depth, lip_z], [-depth + 4 mm, lip_z], [-ramp, lip_z - lip_h], [-plate_t - 4 mm, floor_t + (plate_t + 4 mm) * slope], [-plate_t, floor_t + 4 mm], [0, floor_t + 4 mm]], corner: [0, 1 mm, 0.8 mm, 0.8 mm, 0, 3 mm, 0, 0])
+    all = repeat(one, at: row(from: [0, 0], to: [0, (rows - 1) * pitch], count: rows))
+  }
+  shelves = extrude(shelf_plan, wide - 0.3 mm)
+
+  // Seitenwände, vorn ausgespart
+  sketch side_plan on yz(-wide / 2 + 0.15 mm) {
+    full = polygon([[0, 0.15 mm], [-depth, nose_z], [-depth, high - 0.15 mm], [0, high - 0.15 mm]])
+    bite = rect(60 mm, pitch - lip_z + nose_z, center: [-52 mm, lip_z + (pitch - lip_z + nose_z) / 2], corner: 8 mm)
+    outline = full - repeat(bite, at: row(from: [0, 0], to: [0, (rows - 1) * pitch], count: rows))
+  }
+  side_left = extrude(side_plan, side_t)
+  side_right = mirror(side_left, across: yz)
+
+  // why: Dachleiste, damit die obere Seitenwand beim Drucken auf der Seite aufliegt
+  sketch roof_plan on yz(-wide / 2 + 0.15 mm) { roof = rect(22 mm, 2.6 mm, center: [-11 mm, high - 1.45 mm]) }
+  roof = extrude(roof_plan, wide - 0.3 mm)
+
+  // Dreieckige Stege trennen die Stellplätze und stützen die Böden
+  sketch rib_plan on yz(bay / 2 - 1.5 mm) {
+    rib = polygon([[-1 mm, floor_t - 2 mm], [-ramp - 1 mm, floor_t - 2 mm + ramp * slope], [-ramp - 1 mm, floor_t + ramp * slope + 1.6 mm], [-ramp + 3 mm, floor_t + ramp * slope + 1.6 mm], [-14 mm, floor_t + 23 mm], [-14 mm, pitch + 5 mm], [-1 mm, pitch + 5 mm]])
+    above = rect(100 mm, 20 mm, center: [0, high + 9.5 mm])
+    all = repeat(rib, at: row(from: [0, 0], to: [0, (rows - 1) * pitch], count: rows)) - above
+  }
+  ribs_right = extrude(rib_plan, 3 mm)
+  ribs_left = mirror(ribs_right, across: yz)
+
+  // Vier Senklöcher, bündig, damit hohe Autos nicht anstoßen
+  // why: dicht neben den Stegen, dort ist die Rückwand am steifsten
+  let screws = grid(center: [0, high / 2 - pitch / 2 + 37 mm], count: [2, 2], step: [bay + 23 mm, (rows - 1) * pitch])
+  frame front_side = place(origin: [0, -plate_t, 0], z: [0, -1, 0], x: [1, 0, 0])
+  screw_holes = hole(front_side, at: screws, d: screw_d, countersink_d: 9 mm)
+
+  // Taschen links und unten, sie greifen über die Zungen des Nachbarn
+  sketch pocket_plan on xz(plate_t + 0.4 mm) {
+    left_p = polygon([[-wide / 2 - 1 mm, high / 2 - 10 mm], [-wide / 2, high / 2 - 10 mm], [-wide / 2 + 6 mm, high / 2 - 4 mm], [-wide / 2 + 6 mm, high / 2 + 4 mm], [-wide / 2, high / 2 + 10 mm], [-wide / 2 - 1 mm, high / 2 + 10 mm]])
+    low_p = polygon([[-10 mm, -1 mm], [-10 mm, 0], [-4 mm, 6 mm], [4 mm, 6 mm], [10 mm, 0], [10 mm, -1 mm]])
+    outline = offset(left_p, gap) + offset(low_p, gap)
+  }
+  pockets = cut(pocket_plan, depth: plate_t + 0.4 mm)
+
+  // Freie Ecken vorn abgerundet
+  sketch corner_plan on xy {
+    corner_r = path([wide / 2 + 1 mm, -depth - 1 mm], line([wide / 2 + 1 mm, -depth + 3 mm]), line([wide / 2 - 0.15 mm, -depth + 3 mm]), arc([wide / 2 - 3.15 mm, -depth], radius: 3 mm, way: cw), line([wide / 2 - 3.15 mm, -depth - 1 mm]))
+    outline = corner_r + mirror(corner_r, across: y)
+  }
+  soft_corners = cut(corner_plan)
+
+  // why: auf der linken Seite gedruckt laufen die Schichten quer durch Boden und Rückwand, liegend reißen die Böden ab
+  frame print_bed = place(side_left.start, at: [0, 0])
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

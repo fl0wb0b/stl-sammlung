@@ -1,0 +1,71 @@
+{
+ "title": "Zug am Boden",
+ "format": "5.160",
+ "target": 2,
+ "maxDeflection": "5 mm",
+ "body": "modul[0]",
+ "inputs": [
+  "modul.depth",
+  "modul.pitch",
+  "modul.bay"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dkt835s2166136261;axis=z;parts=mno32,30,13 n2kjt,3,3 r6dyc,20,9;mno32:contact=-124.3,130.5,-118.2,28,72.3,130.5 -50,0,-39.2,-39.2,-6.2,-6.2 0.2,236,7.7,113.6,134.7,236;n2kjt:contact=-124.3,130.5,-124.3,124.7,124.7,130.5,130.5,130.5 -50,0,-50,-50,-50,0,0,0 0.2,236,0.2,230.2,230.2,236,236,236;r6dyc:contact=-124.3,130.5,-119.2,-27.6,38.3,130.5 -50,0,-39.2,-39.2,-4.6,-4.6 0.2,236,53.7,150.4,176.7,236;r6dyc:material=Zinc;modul.depth @ modul.depth:mm1:50 @ modul.depth=50;modul.pitch @ modul.pitch:mm1:46 @ modul.pitch=46;modul.bay @ modul.bay:mm1:83 @ modul.bay=83;n2kjt:layout=0,156.7,166,0,153.3,254.8,50,235.8;#=13qa96c",
+  "touches": "0=0;1=0;2=0.42;2:r6dyc=0.42;3=0.42;3:r6dyc=0.42;4=0;5=0",
+  "strength": "formed=",
+  "answer": "source=dkt835s2166136261;axis=z;solid=2267471561;strength=1954529449;up=[0,0,1];asked=1389961409;seconds=101",
+  "edges": "m2bh7l=x 20~20 -124.35~124.35 middle min0:40 min1:-40,y -48~-48 -50~-30 middle min2:-46.33 min:-50,z 111.05~111.05 111.05~111.05 near min:111.05 min:111.05|ribs_right flat [-1,0,0] from [40,-41,99.64] to [40,-4.4,139.52] 0t7z-9cwt-44-ms7m-5zsl-@otfg|ribs_left flat [1,0,0] from [-40,-41,99.64] to [-40,-4.4,139.52] 0t7z-9cwt-44-aetz-bo9s-@vtx4|shelves convex [1,0,0] from [-121.35,-46.33,110.82] to [121.35,-45.77,111.05] 0t7z-8jb6-111-9ub2-i2iw-@e6gb"
+ },
+ "partBox": [
+  [-124.35,-50,0.15],
+  [130.5,0,236]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Schraube 1",
+   "faces": [
+    "screw_holes concave [0,-1,0] from [-57.5,-4.4,32.5] to [-48.5,-2.15,41.5] 0t7z-lbb2-83-ef7s-1om2-@lp3u"
+   ]
+  },
+  {
+   "name": "Schraube 2",
+   "faces": [
+    "screw_holes concave [0,-1,0] from [48.5,-4.4,32.5] to [57.5,-2.15,41.5] 0t7z-em1k-83-f3on-bejn-@ng8j"
+   ]
+  },
+  {
+   "name": "Schraube 3",
+   "faces": [
+    "screw_holes concave [0,-1,0] from [-57.5,-4.4,216.5] to [-48.5,-2.15,225.5] 0t7z-c520-83-bejn-f3on-@2w38"
+   ]
+  },
+  {
+   "name": "Schraube 4",
+   "faces": [
+    "screw_holes concave [0,-1,0] from [48.5,-4.4,216.5] to [57.5,-2.15,225.5] 0t7z-nsam-83-1om2-ef7s-@hpkt"
+   ]
+  },
+  {
+   "name": "Wand",
+   "faces": [
+    "plate flat [0,1,0] from [-124.35,0,0.15] to [130.5,0,236] 0t7z-lpm3-81-@cva5"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Kind zieht",
+   "faces": [
+    "side_right flat [0,0,1] from [-124.35,-50,111.05] to [124.35,-30,111.05] 0t7z-9r7u-16-gas5-y84p-@6dqc"
+   ],
+   "spot": ["20 mm","-48 mm","111.05 mm"],
+   "force": [0,"-50 N","-100 N"],
+   "supports": false
+  }
+ ]
+}

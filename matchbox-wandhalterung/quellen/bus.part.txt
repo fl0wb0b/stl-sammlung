@@ -1,0 +1,14 @@
+partdown 3
+part "Auto Transporter" {
+  material "Zinc" (density: 2000 kg/m3)
+  color "#f2c230"
+  bought
+  // rough: vereinfachtes Spielzeugauto als Größenvergleich
+  sketch side on xz(-14 mm) { shape = polygon([[-37 mm, 4 mm], [37 mm, 4 mm], [37 mm, 15 mm], [28 mm, 17 mm], [20 mm, 29 mm], [-37 mm, 29 mm]], corner: 2.5 mm) }
+  shell_body = extrude(side, 28 mm)
+  sketch wheels_plan on xz(-15 mm) { wheels = repeat(circle(d: 11 mm), at: [[-22 mm, 5.5 mm], [23 mm, 5.5 mm]]) }
+  wheels = extrude(wheels_plan, 30 mm)
+  soft = fillet(edges(shell_body.start + shell_body.end, shell_body.sides), 1.5 mm)
+  color wheels "#2b2d30"
+  frame ground = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Auto Sportwagen" {
+  material "Zinc" (density: 2000 kg/m3)
+  color "#1f6fd1"
+  bought
+  // rough: vereinfachtes Spielzeugauto als Größenvergleich
+  sketch side on xz(-14 mm) { shape = polygon([[-36 mm, 4 mm], [36 mm, 4 mm], [36 mm, 10 mm], [16 mm, 13 mm], [5 mm, 20 mm], [-14 mm, 20 mm], [-28 mm, 14 mm], [-36 mm, 13 mm]], corner: 2 mm) }
+  shell_body = extrude(side, 28 mm)
+  sketch wheels_plan on xz(-15 mm) { wheels = repeat(circle(d: 11 mm), at: [[-22 mm, 5.5 mm], [23 mm, 5.5 mm]]) }
+  wheels = extrude(wheels_plan, 30 mm)
+  soft = fillet(edges(shell_body.start + shell_body.end, shell_body.sides), 1.5 mm)
+  color wheels "#2b2d30"
+  frame ground = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
