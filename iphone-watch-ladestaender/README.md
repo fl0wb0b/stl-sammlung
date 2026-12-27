@@ -15,10 +15,10 @@ Kompakter Ständer für einen MagSafe-Puck und einen Apple-Watch-Ladepuck. Das i
 
 Nur **eine** der beiden Varianten drucken, passend zum MagSafe-Puck:
 
-| Teil | MagSafe-Puck | Mulde (mm) | STL-Maße (mm) | Wände / Füllung | Filament |
-|---|---|---|---|---|---|
-| `staender-magsafe-15w` | 15 W, 55,9 × 5,3 mm | 56,2 × 5,0 | 106 × 74 × 179,5 | 4 / 20 % | ca. 127 g PETG |
-| `staender-magsafe-25w` | 25 W, 55,5 × 4,4 mm | 55,8 × 4,1 | 106 × 74 × 179,5 | 4 / 20 % | ca. 127 g PETG |
+| Bild | Teil | MagSafe-Puck | Mulde (mm) | STL-Maße (mm) | Wände / Füllung | Filament |
+|---|---|---|---|---|---|---|
+| <img src="bilder/stl/staender-magsafe-15w.png" width="180" alt="staender-magsafe-15w"> | `staender-magsafe-15w` | 15 W, 55,9 × 5,3 mm | 56,2 × 5,0 | 106 × 74 × 179,5 | 4 / 20 % | ca. 127 g PETG |
+| <img src="bilder/stl/staender-magsafe-25w.png" width="180" alt="staender-magsafe-25w"> | `staender-magsafe-25w` | 25 W, 55,5 × 4,4 mm | 55,8 × 4,1 | 106 × 74 × 179,5 | 4 / 20 % | ca. 127 g PETG |
 
 Die Watch-Mulde ist in beiden 28,1 × 5,8 mm (Puck 27,8 × 6,1 mm).
 

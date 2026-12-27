@@ -13,10 +13,10 @@ Ladestation zum Anschrauben an die Wand. Das Ladegerät (4× USB-C, 4× USB-A) s
 
 ## Dateien
 
-| Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
-|---|---|---|---|---|
-| `gehaeuse` | 1 | 192 × 104 × 200 | 6 / 50 % | ca. 699 g ASA |
-| `blende` | 1 | 197 × 119 × 17 | 4 / 50 % | ca. 62 g ASA |
+| Bild | Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
+|---|---|---|---|---|---|
+| <img src="bilder/stl/gehaeuse.png" width="180" alt="gehaeuse"> | `gehaeuse` | 1 | 192 × 104 × 200 | 6 / 50 % | ca. 699 g ASA |
+| <img src="bilder/stl/blende.png" width="180" alt="blende"> | `blende` | 1 | 197 × 119 × 17 | 4 / 50 % | ca. 62 g ASA |
 
 `stl/` ist druckfertig ausgerichtet, `step/` für CAD, `3mf/` enthält beide Teile mit Druckeinstellungen.
 

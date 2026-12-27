@@ -13,10 +13,10 @@ Offene Kabelführung für SFP-Switches mit 12, 24 oder 48 Ports plus Erweiterung
 
 ## Dateien
 
-| Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
-|---|---|---|---|---|
-| `linke-haelfte` | 1 | 218,4 × 48 × 39 | 5 / 30 % | ca. 146 g |
-| `rechte-haelfte` | 1 | 227 × 48 × 39 | 5 / 30 % | ca. 153 g |
+| Bild | Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
+|---|---|---|---|---|---|
+| <img src="bilder/stl/linke-haelfte.png" width="180" alt="linke-haelfte"> | `linke-haelfte` | 1 | 218,4 × 48 × 39 | 5 / 30 % | ca. 146 g |
+| <img src="bilder/stl/rechte-haelfte.png" width="180" alt="rechte-haelfte"> | `rechte-haelfte` | 1 | 227 × 48 × 39 | 5 / 30 % | ca. 153 g |
 
 `stl/` ist druckfertig ausgerichtet, `step/` für CAD, `3mf/` mit Druckeinstellungen.
 

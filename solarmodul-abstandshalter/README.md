@@ -11,9 +11,9 @@ Montagehilfe, die beim Verlegen eine 10-mm-Fuge zwischen zwei Solarmodulen vorgi
 
 ## Dateien
 
-| Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
-|---|---|---|---|---|
-| `abstandshalter-haelfte` | 2 | 230 × 34 × 85 | 4 / 30 % | ca. 134 g PETG |
+| Bild | Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
+|---|---|---|---|---|---|
+| <img src="bilder/stl/abstandshalter-haelfte.png" width="180" alt="abstandshalter-haelfte"> | `abstandshalter-haelfte` | 2 | 230 × 34 × 85 | 4 / 30 % | ca. 134 g PETG |
 
 `stl/` ist druckfertig ausgerichtet, `step/` für CAD, `3mf/` enthält eine Hälfte mit Druckeinstellungen, also zweimal drucken.
 

@@ -11,10 +11,10 @@ Wandmodul zum Schrauben für lose Spielzeugautos im Maßstab um 1:64, zum Beispi
 
 ## Dateien
 
-| Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
-|---|---|---|---|---|
-| `wandmodul` | 1 je 15 Autos | 236 × 50 × 255 | 5 / 35 % | ca. 766 g PETG |
-| `passprobe` | 2, nur zum Testen | 30 × 7,4 × 36 | 3 / 20 % | ca. 6 g PETG je Stück |
+| Bild | Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
+|---|---|---|---|---|---|
+| <img src="bilder/stl/wandmodul.png" width="180" alt="wandmodul"> | `wandmodul` | 1 je 15 Autos | 236 × 50 × 255 | 5 / 35 % | ca. 766 g PETG |
+| <img src="bilder/stl/passprobe.png" width="180" alt="passprobe"> | `passprobe` | 2, nur zum Testen | 30 × 7,4 × 36 | 3 / 20 % | ca. 6 g PETG je Stück |
 
 `stl/` ist druckfertig ausgerichtet, `step/` für CAD, `3mf/` enthält das Modul mit Druckeinstellungen.
 

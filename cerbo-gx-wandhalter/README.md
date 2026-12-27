@@ -10,9 +10,9 @@ Gehäusemaße (154 × 78 mm) und Lochabstand (143 × 58 mm) stammen aus der [Vic
 
 ## Dateien
 
-| Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
-|---|---|---|---|---|
-| `cerbo-halter` | 1 | 153,3 × 104 × 34 | 6 / 100 % | ca. 161 g PETG |
+| Bild | Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
+|---|---|---|---|---|---|
+| <img src="bilder/stl/cerbo-halter.png" width="180" alt="cerbo-halter"> | `cerbo-halter` | 1 | 153,3 × 104 × 34 | 6 / 100 % | ca. 161 g PETG |
 
 `stl/` ist druckfertig ausgerichtet, `step/` für CAD, `3mf/` mit Druckeinstellungen.
 

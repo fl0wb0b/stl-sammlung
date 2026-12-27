@@ -11,10 +11,10 @@ Zwei flache Wannen für Patchkabel vor dem 19"-Einbaurahmen 01-00999-001 mit zwe
 
 ## Dateien
 
-| Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
-|---|---|---|---|---|
-| `kabelhalter-links` | 1 | 179 × 70 × 43,4 | 6 / 100 % | ca. 90 g PETG |
-| `kabelhalter-rechts` | 1 | 179 × 70 × 43,4 | 6 / 100 % | ca. 90 g PETG |
+| Bild | Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
+|---|---|---|---|---|---|
+| <img src="bilder/stl/kabelhalter-links.png" width="180" alt="kabelhalter-links"> | `kabelhalter-links` | 1 | 179 × 70 × 43,4 | 6 / 100 % | ca. 90 g PETG |
+| <img src="bilder/stl/kabelhalter-rechts.png" width="180" alt="kabelhalter-rechts"> | `kabelhalter-rechts` | 1 | 179 × 70 × 43,4 | 6 / 100 % | ca. 90 g PETG |
 
 `stl/` ist druckfertig ausgerichtet, `step/` für CAD, `3mf/` enthält beide Halter mit Druckeinstellungen.
 

@@ -12,11 +12,11 @@ Die Maße des Geräts stammen aus der [Victron-Zeichnung](https://www.victronene
 
 ## Dateien
 
-| Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
-|---|---|---|---|---|
-| `haube-links`, `haube-rechts` | je 1 | 162,5 × 151 × 95,8 | 3 / 25 % | ca. 172 g je Hälfte |
-| `luefterdeckel-links`, `luefterdeckel-rechts` | je 1 | 162,5 × 150,7 × 6 | 4 / 30 % | ca. 52 g je Stück |
-| `fanggitter-links`, `fanggitter-rechts` | je 1 | 142 × 79,4 × 3 | 4 / 100 % | ca. 15 g je Stück |
+| Bild | Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
+|---|---|---|---|---|---|
+| <img src="bilder/stl/haube-links.png" width="180" alt="haube-links"><br><img src="bilder/stl/haube-rechts.png" width="180" alt="haube-rechts"> | `haube-links`, `haube-rechts` | je 1 | 162,5 × 151 × 95,8 | 3 / 25 % | ca. 172 g je Hälfte |
+| <img src="bilder/stl/luefterdeckel-links.png" width="180" alt="luefterdeckel-links"><br><img src="bilder/stl/luefterdeckel-rechts.png" width="180" alt="luefterdeckel-rechts"> | `luefterdeckel-links`, `luefterdeckel-rechts` | je 1 | 162,5 × 150,7 × 6 | 4 / 30 % | ca. 52 g je Stück |
+| <img src="bilder/stl/fanggitter-links.png" width="180" alt="fanggitter-links"><br><img src="bilder/stl/fanggitter-rechts.png" width="180" alt="fanggitter-rechts"> | `fanggitter-links`, `fanggitter-rechts` | je 1 | 142 × 79,4 × 3 | 4 / 100 % | ca. 15 g je Stück |
 
 `stl/` ist druckfertig ausgerichtet, `step/` für CAD, `3mf/` enthält vier Druckplatten mit Einstellungen.
 
