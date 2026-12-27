@@ -1,0 +1,102 @@
+{
+ "title": "4,5 kg dauerhaft",
+ "format": "5.160",
+ "target": 2,
+ "maxDeflection": "4 mm",
+ "body": "ladestation",
+ "inputs": [
+  "ladestation.depth",
+  "ladestation.bay",
+  "ladestation.wall",
+  "ladestation.width"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d16ww5fb2166136261;axis=z;parts=55086,1,1 ngvc0,1,1;55086:contact=0,200,2.2,199.6 -104,0,-53.2,-36.2 0,192,54.2,172.8;ngvc0:contact=0,200,47,122 -104,0,-46.6,-12.6 0,192,54,162;ngvc0:material=ABS;ladestation.depth @ ladestation.depth:mm1:104 @ ladestation.depth=104;ladestation.bay @ ladestation.bay:mm1:40 @ ladestation.bay=40;ladestation.wall @ ladestation.wall:mm1:12 @ ladestation.wall=12;ladestation.width @ ladestation.width:mm1:200 @ ladestation.width=200;ngvc0:layout=8100,0,84.5,-29.6,108,200,104,192;55086:layout=23400,0,100.9,-44.7,113.5,200,104,192;#=1r7x9r8",
+  "touches": "0=0;1=0.27;1:ngvc0=0.27;2=0;3=0;4=0;5=0;6=0;7=0;8=0;9=0;10=0.7;10:ngvc0=0.41;10:55086=0.44",
+  "strength": "formed=",
+  "answer": "source=d16ww5fb2166136261;axis=z;solid=515166873;strength=698014478;up=[0,0,1];asked=1538767390;seconds=42"
+ },
+ "partBox": [
+  [0,-104,0],
+  [200,0,192]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "315576000 s",
+ "temperature": "45 °C",
+ "clamps": [
+  {
+   "name": "Schraube 1",
+   "faces": [
+    "screws concave [0,-1,0] from [13,-12,157] to [23,-9.5,167] 0t7z-uwus-83-isne-xe6k-@3a27"
+   ]
+  },
+  {
+   "name": "Schraube 2",
+   "faces": [
+    "screws concave [0,-1,0] from [68,-12,157] to [78,-9.5,167] 0t7z-caky-83-xe6k-26cs-@mot2"
+   ]
+  },
+  {
+   "name": "Schraube 3",
+   "faces": [
+    "screws concave [0,-1,0] from [122,-12,157] to [132,-9.5,167] 0t7z-3tuw-83-isne-fx14-@oond"
+   ]
+  },
+  {
+   "name": "Schraube 4",
+   "faces": [
+    "screws concave [0,-1,0] from [177,-12,157] to [187,-9.5,167] 0t7z-c7pn-83-xe6k-isne-@5v1c"
+   ]
+  },
+  {
+   "name": "Schraube 5",
+   "faces": [
+    "screws concave [0,-1,0] from [13,-12,23] to [23,-9.5,33] 0t7z-jbrx-83-h5ot-26cs-@ur0b"
+   ]
+  },
+  {
+   "name": "Schraube 6",
+   "faces": [
+    "screws concave [0,-1,0] from [95,-12,23] to [105,-9.5,33] 0t7z-wipg-83-jlta-j3yq-@5g1u"
+   ]
+  },
+  {
+   "name": "Schraube 7",
+   "faces": [
+    "screws concave [0,-1,0] from [177,-12,23] to [187,-9.5,33] 0t7z-uozq-83-h5ot-fx14-@tfad"
+   ]
+  },
+  {
+   "name": "Wand",
+   "faces": [
+    "body flat [0,1,0] from [0,0,0] to [200,0,187] 0t7z-llom-100-oy0o-2867-@vuij"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Geraete oben",
+   "faces": [
+    "body flat [0,0,1] from [0,-97,187] to [200,0,187] 0t7z-vjkt-94-u7st-1hd3-@cudg"
+   ],
+   "force": [0,0,"-29.41995 N"]
+  },
+  {
+   "name": "Geraete unten",
+   "faces": [
+    "body flat [0,0,1] from [0,-97,8] to [200,-20,8] 0t7z-cxcv-100-jznm-fqgs-@fepq"
+   ],
+   "force": [0,0,"-14.709975 N"]
+  },
+  {
+   "name": "Ladegeraet",
+   "faces": [
+    "body flat [0,0,1] from [0,-48,54] to [200,-16,54] 0t7z-658m-61-1hd3-fqgs-@d303"
+   ],
+   "force": [0,0,"-4.54047895 N"]
+  }
+ ]
+}

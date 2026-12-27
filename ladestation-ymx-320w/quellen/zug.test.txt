@@ -1,0 +1,44 @@
+{
+ "title": "25 N am obersten Stecker",
+ "format": "5.160",
+ "target": 2,
+ "body": "blende",
+ "inputs": [
+  "ladestation.charger_h",
+  "ladestation.charger_w",
+  "ladestation.width"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d7uy38m2166136261;axis=z;parts=7k7vq,1,1 ngvc0,1,1;7k7vq:contact=0,197.4,0,197.4 -3,14,-3,14 0,118.6,0,118.6;ngvc0:contact=0,197.4,44.8,119.8 -3,14,3.6,14 0,118.6,0,107.8;7k7vq:material=ASA;ladestation.charger_h @ ladestation.charger_h:mm1:108 @ ladestation.charger_h=108;ladestation.charger_w @ ladestation.charger_w:mm1:75 @ ladestation.charger_w=75;ladestation.width @ ladestation.width:mm1:200 @ ladestation.width=200;7k7vq:layout=38400,0,97.8,-1.8,41.8,197.4,17,118.6;#=ninkdf",
+  "touches": "0=1;0:7k7vq=1;1=1;1:7k7vq=1",
+  "strength": "formed=",
+  "answer": "source=d7uy38m2166136261;axis=z;solid=2242164135;strength=1022741948;up=[0,0,1];asked=1694877045;seconds=15",
+  "edges": "okgrcn=x 54~54 26.8~122.8 near min:26.8 max:122.8,y 9~9 3~13 near max:13 min:3,z 109~109 109~109 near min:109 min:109"
+ },
+ "partBox": [
+  [0,-3,0],
+  [197.4,14,118.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Obere Nut",
+   "faces": [
+    "plate flat [0,0,1] from [1,-3,118.6] to [196.4,0,118.6] 0t7z-lpm3-100-@icfm"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Lader drueckt Leiste hoch",
+   "faces": [
+    "hold_down flat [0,0,-1] from [26.8,3,109] to [122.8,13,109] 0t7z-8yqn-100-b00x-ahhc-@dua5"
+   ],
+   "spot": ["54 mm","9 mm","109 mm"],
+   "force": [0,0,"36.3970588 N"]
+  }
+ ]
+}

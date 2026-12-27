@@ -1,0 +1,10 @@
+partdown 3
+assembly "Wand-Ladestation mit Ladegeraet" {
+  use ladestation = part("ladestation.part")
+  use ladegeraet = part("ladegeraet.part")
+  use blende = part("blende.part")
+  joint seat = fixed(ladestation.charger_seat, ladegeraet.seat, same_way: true)
+  // Blende wird von rechts eingeschoben
+  joint slide = fixed(ladestation.cover_seat, blende.seat, same_way: true)
+  check no_collisions()
+}

@@ -1,0 +1,39 @@
+partdown 3
+part "Blende" {
+  use station = part("ladestation.part")
+  material "ASA"
+  color "#5b7f86"
+  made by print(walls: 4, infill: 50)
+  let w = station.width - 2.6 mm
+  let h = station.charger_h + 12 mm - 1.4 mm
+  let n = floor((station.width - 24 mm) / 12 mm)
+  let first = (w - (n - 1) * 12 mm) / 2
+  let cl = station.charger_x - 2.2 mm
+
+  // Blende laeuft seitlich in die Nut
+  sketch plan on xz { outline = rect(w, h, center: [w / 2, h / 2], corner: 1 mm) }
+  plate = extrude(plan, 3 mm)
+
+  // Lueftung: Zuluft unten, Abluft oben, Mitte bleibt geschlossen
+  sketch vent_plan on plate.front {
+    low = repeat(slot(from: [0, 12 mm], to: [0, 28 mm], width: 5 mm), at: row(from: [first, 0], to: [w - first, 0], count: n))
+    high = repeat(slot(from: [0, h - 31 mm], to: [0, h - 15 mm], width: 5 mm), at: row(from: [first, 0], to: [w - first, 0], count: n))
+  }
+  vents = cut(vent_plan)
+
+  // why: Leiste ueber dem Lader verhindert das Kippen beim Ziehen am obersten Stecker
+  let hz = station.charger_h + 1 mm
+  sketch hold_plan on yz(cl - 18 mm) {
+    ledge = polygon([[-1 mm, hz - 5 mm], [0, hz - 5 mm], [0, hz], [14 mm, hz], [14 mm, hz + 5.4 mm], [-1 mm, hz + 5.4 mm]], corner: [0, 0, 3 mm, 1 mm, 0.5 mm, 0])
+  }
+  hold_down = extrude(hold_plan, station.charger_w + 21 mm)
+  // Vier Noppen halten den Lader an der Rueckwand
+  sketch pad_plan on xz(-3 mm) { pads = repeat(rect(18 mm, 3 mm), at: [[cl + 16 mm, 38 mm], [cl + station.charger_w - 16 mm, 38 mm], [cl + 16 mm, 79 mm], [cl + station.charger_w - 16 mm, 79 mm]]) }
+  pads = extrude(pad_plan, 4 mm)
+
+  // Aussparung fuer die Rastnase
+  sketch notch_plan on xz(4 mm) { notch = polygon([[station.width - 18.8 mm, -1 mm], [station.width - 18.8 mm, 1.5 mm], [station.width - 13.4 mm, 1.5 mm], [station.width - 13.4 mm, -1 mm]]) }
+  latch_notch = cut(notch_plan, depth: 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.front, at: [0, 0])
+}

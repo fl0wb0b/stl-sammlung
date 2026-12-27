@@ -1,0 +1,88 @@
+{
+ "title": "Druck unten 100 N",
+ "format": "5.160",
+ "target": 2,
+ "body": "ladestation",
+ "inputs": [
+  "ladestation.depth",
+  "ladestation.bay",
+  "ladestation.wall",
+  "ladestation.width"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d16ww5fb2166136261;axis=z;parts=55086,1,1 ngvc0,1,1;55086:contact=0,200,2.2,199.6 -104,0,-53.2,-36.2 0,192,54.2,172.8;ngvc0:contact=0,200,47,122 -104,0,-46.6,-12.6 0,192,54,162;ngvc0:material=ABS;ladestation.depth @ ladestation.depth:mm1:104 @ ladestation.depth=104;ladestation.bay @ ladestation.bay:mm1:40 @ ladestation.bay=40;ladestation.wall @ ladestation.wall:mm1:12 @ ladestation.wall=12;ladestation.width @ ladestation.width:mm1:200 @ ladestation.width=200;#=1liba1k",
+  "touches": "0=0;1=0.27;1:ngvc0=0.27;2=0;3=0;4=0;5=0;6=0;7=0;8=0",
+  "strength": "formed=",
+  "answer": "source=d16ww5fb2166136261;axis=z;solid=515166873;strength=3578711134;up=[0,0,1];asked=634725491;seconds=41",
+  "edges": "1fn495k=x 188~188 0~200 near max:200 min:0,y -94~-94 -97~-20 near min:-97 max:-20,z 8~8 8~8 near min:8 min:8"
+ },
+ "partBox": [
+  [0,-104,0],
+  [200,0,192]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Schraube 1",
+   "faces": [
+    "screws concave [0,-1,0] from [13,-12,157] to [23,-9.5,167] 0t7z-uwus-83-isne-xe6k-@3a27"
+   ]
+  },
+  {
+   "name": "Schraube 2",
+   "faces": [
+    "screws concave [0,-1,0] from [68,-12,157] to [78,-9.5,167] 0t7z-caky-83-xe6k-26cs-@mot2"
+   ]
+  },
+  {
+   "name": "Schraube 3",
+   "faces": [
+    "screws concave [0,-1,0] from [122,-12,157] to [132,-9.5,167] 0t7z-3tuw-83-isne-fx14-@oond"
+   ]
+  },
+  {
+   "name": "Schraube 4",
+   "faces": [
+    "screws concave [0,-1,0] from [177,-12,157] to [187,-9.5,167] 0t7z-c7pn-83-xe6k-isne-@5v1c"
+   ]
+  },
+  {
+   "name": "Schraube 5",
+   "faces": [
+    "screws concave [0,-1,0] from [13,-12,23] to [23,-9.5,33] 0t7z-jbrx-83-h5ot-26cs-@ur0b"
+   ]
+  },
+  {
+   "name": "Schraube 6",
+   "faces": [
+    "screws concave [0,-1,0] from [95,-12,23] to [105,-9.5,33] 0t7z-wipg-83-jlta-j3yq-@5g1u"
+   ]
+  },
+  {
+   "name": "Schraube 7",
+   "faces": [
+    "screws concave [0,-1,0] from [177,-12,23] to [187,-9.5,33] 0t7z-uozq-83-h5ot-fx14-@tfad"
+   ]
+  },
+  {
+   "name": "Wand",
+   "faces": [
+    "body flat [0,1,0] from [0,0,0] to [200,0,187] 0t7z-llom-100-oy0o-2867-@vuij"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hand unten",
+   "faces": [
+    "body flat [0,0,1] from [0,-97,8] to [200,-20,8] 0t7z-cxcv-100-jznm-fqgs-@fepq"
+   ],
+   "spot": ["188 mm","-94 mm","8 mm"],
+   "force": [0,0,"-100 N"]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "YMX-320W Ladegeraet" {
+  material "ABS"
+  color "#4b4f57"
+  mass 463 g
+  bought
+  // rough: Aussenmass laut Hersteller, Rundungen nach Produktfoto geschaetzt
+  sketch side on yz { outline = rect(34 mm, 108 mm, center: [-17 mm, 54 mm], corner: 6 mm) }
+  body = extrude(side, 75 mm)
+  sketch port_plan on body.right {
+    usb_a = repeat(rect(13 mm, 6 mm, center: [-17 mm, 0]), at: row(from: [0, 12 mm], to: [0, 45 mm], count: 4))
+    usb_c = repeat(slot(from: [-20 mm, 0], to: [-14 mm, 0], width: 3.2 mm), at: row(from: [0, 58 mm], to: [0, 94 mm], count: 4))
+  }
+  ports = cut(port_plan, depth: 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

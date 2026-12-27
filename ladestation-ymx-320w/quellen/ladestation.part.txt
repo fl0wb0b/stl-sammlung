@@ -1,0 +1,72 @@
+partdown 3
+part "Wand-Ladestation" {
+  material "ASA"
+  color "#e9e6df"
+  made by print(walls: 6, infill: 50)
+
+  param width = 200 mm in 185..250 mm "Breite"
+  param depth = 104 mm in 90..110 mm "Tiefe der Ablagen"
+  param bay = 40 mm in 30..60 mm "Lichte Hoehe unten"
+  param wall = 12 mm in 8..12 mm "Rueckwand"
+  // Am Geraet gemessen 108 x 75 x 32 mm, Hersteller nennt 34 mm Dicke
+  param charger_h = 108 mm in 104..125 mm "Ladegeraet Hoehe"
+  param charger_w = 75 mm in 70..90 mm "Ladegeraet Breite"
+  param charger_t = 34 mm in 30..45 mm "Ladegeraet Dicke"
+  param charger_x = 47 mm in 40..90 mm "Ladegeraet Abstand links"
+  param screw_d = 5 mm in 4..6 mm "Schraubenloch"
+  let floor_z = 8 mm + bay
+  let box_z = floor_z + 6 mm
+  let roof_z = box_z + charger_h + 12 mm
+  let top_z = roof_z + 13 mm
+  // Lage der Blendennut: 3 mm Blende mit 0.4 mm Spiel
+  let g = wall + charger_t + 4 mm
+
+  // Durchgehendes Profil: Ablage unten, Laderfach, Ablage oben
+  sketch profile on yz {
+    outline = polygon([[0, 0], [-depth, 0], [-depth, 14 mm], [-depth + 4 mm, 14 mm], [-depth + 4 mm, 8 mm], [-wall, 8 mm], [-wall, floor_z], [-g - 6.4 mm, floor_z], [-g - 6.4 mm, box_z + 4 mm], [-g - 3.4 mm, box_z + 4 mm], [-g - 3.4 mm, box_z], [-g, box_z], [-g, box_z + 2 mm], [-g + 2 mm, box_z + 2 mm], [-g + 2 mm, box_z], [-wall, box_z], [-wall, roof_z], [-g + 2 mm, roof_z], [-g + 2 mm, roof_z - 4 mm], [-g, roof_z - 4 mm], [-g, roof_z], [-g - 3.4 mm, roof_z], [-g - 3.4 mm, roof_z - 4 mm], [-g - 6.4 mm, roof_z - 4 mm], [-g - 6.4 mm, roof_z], [-depth, roof_z + 3 mm], [-depth, top_z + 5 mm], [-depth + 4 mm, top_z + 5 mm], [-depth + 4 mm, top_z], [0, top_z]], corner: [0, 5 mm, 1.8 mm, 1.8 mm, 3 mm, 8 mm, 8 mm, 4 mm, 1 mm, 0.5 mm, 0, 0, 0.5 mm, 0.5 mm, 0, 4 mm, 5 mm, 0, 0.5 mm, 0.5 mm, 0, 0, 0.5 mm, 1 mm, 2.5 mm, 4 mm, 1.8 mm, 1.8 mm, 3 mm, 0])
+  }
+  body = extrude(profile, width)
+
+  // why: Kabel werden oft umgesteckt. Anschlaege halten den Lader unten seitlich, 9 mm hoch bleibt unter den Lueftungsschlitzen
+  let cx = charger_x + charger_w
+  sketch stop_left_plan on xz(wall - 1 mm) {
+    left_stop = polygon([[charger_x - 0.8 mm, box_z - 1 mm], [charger_x - 0.8 mm, box_z + 9 mm], [charger_x - 3.6 mm, box_z + 9 mm], [charger_x - 13 mm, box_z - 1 mm]])
+  }
+  stop_left = extrude(stop_left_plan, 25 mm)
+  // Rechts ein flaches Eck an Wand und Boden, davor sitzen die USB-Stecker
+  sketch stop_right_plan on yz(cx + 0.6 mm) {
+    right_stop = polygon([[-wall + 1 mm, box_z - 1 mm], [-wall + 1 mm, box_z + 14 mm], [-wall, box_z + 14 mm], [-wall - 14 mm, box_z], [-wall - 14 mm, box_z - 1 mm]])
+  }
+  stop_right = extrude(stop_right_plan, 6 mm)
+
+  // Nut links geschlossen, rechts eine Rastnase: Blende zum Loesen 1 mm anheben
+  sketch end_plan on yz { block = rect(4.4 mm, 5 mm, center: [-g - 1.7 mm, box_z + 1.5 mm]) }
+  groove_end = extrude(end_plan, 2 mm)
+  sketch nub_plan on xz(g - 0.5 mm) {
+    nub = polygon([[width - 16 mm, box_z - 1 mm], [width - 16 mm, box_z + 1 mm], [width - 14 mm, box_z + 1 mm], [width - 12 mm, box_z - 1 mm]])
+  }
+  latch = extrude(nub_plan, 4.4 mm)
+
+  // why: viele Geraete gleichzeitig. Reihe an der Rueckkante, damit Geraete davor liegen
+  param outlets: count = 6 in 2..6 "Kabelausgaenge oben"
+  sketch cable_plan on xy(roof_z + 20 mm) {
+    ports = repeat(rect(16 mm, 13 mm, corner: 5 mm, center: [0, -wall - 8 mm]), at: row(from: [26 mm, 0], to: [width - 26 mm, 0], count: outlets))
+  }
+  cable_top = cut(cable_plan, depth: 30 mm)
+
+  // Unten vier Ausgaenge neben dem Lader, darunter Lueftungsschlitze
+  sketch cable_low_plan on xy(box_z + 3 mm) {
+    ports = repeat(slot(from: [0, -wall - 14 mm], to: [0, -wall - 24 mm], width: 15 mm), at: [[18 mm, 0], [width - 60 mm, 0], [width - 38 mm, 0], [width - 16 mm, 0]])
+    vents = repeat(slot(from: [charger_x + 7 mm, 0], to: [charger_x + charger_w - 7 mm, 0], width: 7 mm), at: row(from: [0, -wall - 7 mm], to: [0, -wall - 29 mm], count: 2))
+  }
+  cable_low = cut(cable_low_plan, depth: 15 mm)
+
+  // Vier Schrauben hinter der Blende, drei ueber der unteren Ablage
+  frame wall_face = place(origin: [0, -wall, 0], z: [0, -1, 0], x: [1, 0, 0])
+  screws = hole(wall_face, at: [[18 mm, roof_z - 12 mm], [73 mm, roof_z - 12 mm], [width - 73 mm, roof_z - 12 mm], [width - 18 mm, roof_z - 12 mm], [18 mm, 28 mm], [width / 2, 28 mm], [width - 18 mm, 28 mm]], d: screw_d, countersink_d: 10 mm)
+
+  frame print_bed = place(body.left, at: [0, 0])
+  frame charger_seat = place(origin: [charger_x, -wall - 0.6 mm, box_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame cover_seat = place(origin: [2.2 mm, -g - 0.2 mm, box_z + 0.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  check min_wall > 1.8 mm
+}
