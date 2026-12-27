@@ -1,0 +1,72 @@
+partdown 3
+part "Halter" {
+  material "PETG"
+  color "#f4f1ea"
+  made by print(walls: 4, infill: 30)
+
+  // rough: read from a photo of a ruler; print the fit test first.
+  param rail_d = 22 mm in 18..30 mm "Durchmesser der Stange"
+  param width = 108 mm in 80..115 mm "Breite des Halters"
+  param arm = 3 mm in 2..4 mm "Dicke der Klammer"
+  param grip = 0.8 mm in 0..1 mm "Untermass, damit die Klammer klemmt"
+  let r = (rail_d - grip) / 2
+  let back = -(r + 1.7 mm)
+  let front = back - 4.6 mm
+
+  // Clip around the rail, open at the back, joined to the front plate.
+  sketch side_view on yz {
+    ring_outer = circle(r: r + arm)
+    bore = circle(r: r)
+    mouth = polygon([[0, 0], [40 mm, 40 mm * tan(60 deg)], [40 mm, -40 mm * tan(60 deg)]])
+    plate = rect(4.6 mm, 40.2 mm, center: [(back + front) / 2, 6.1 mm], corner: 1.5 mm)
+    slip = rect(1 mm, 28 mm, center: [back - 2.3 mm, 13 mm])
+    // Rails that hold the word strip, open at the right end.
+    rail_low = polygon([[front + 1 mm, 0.6 mm], [front - 1.6 mm, 0.6 mm], [front - 3 mm, 2 mm], [front - 3 mm, 3.2 mm], [front - 2.2 mm, 3.2 mm], [front - 2.2 mm, 2.2 mm], [front + 1 mm, 2.2 mm]])
+    rail_high = polygon([[front + 1 mm, 26.2 mm], [front - 1.6 mm, 26.2 mm], [front - 3 mm, 24.8 mm], [front - 3 mm, 23.6 mm], [front - 2.2 mm, 23.6 mm], [front - 2.2 mm, 24.6 mm], [front + 1 mm, 24.6 mm]])
+    outline = round(ring_outer - bore - mouth, 0.9 mm) + (plate - slip - bore) + rail_low + rail_high
+  }
+  body = extrude(side_view, width, both: true)
+
+  // The word strip stops here.
+  sketch stop_plan on yz(-width / 2) { stop = rect(3 mm, 24.2 mm, center: [front - 0.7 mm, 13.4 mm]) }
+  stop = extrude(stop_plan, 2 mm)
+
+  // why: the slope lets the upper clip print without supports, standing on its left end.
+  sketch window_plan on xy {
+    window = polygon([[-width / 2 + 24 mm, back], [width / 2 - 40 mm, back], [width / 2 - 10 mm, back + 30 mm], [-width / 2 + 24 mm, back + 30 mm]])
+  }
+  window = cut(window_plan)
+
+  // why: one side of each hook slopes by 45 degrees, for printing without supports.
+  let spots = [[-36 mm, 0], [0, 0], [36 mm, 0]]
+  // Left edge of a hook of half width w, at the depth y in front of the plate. It is exact where the card's back lies.
+  let left_at = formula(w, y, is: -w - 3.6 mm + y)
+  // why: a wide hook with sloped shoulders centers the card and keeps it level. The user asked for this.
+  let hook_shape = formula(w, is: polygon([[left_at(w, 0), front + 0.5 mm], [left_at(w, 0), front], [left_at(w, 9.6 mm), front - 9.6 mm], [w, front - 9.6 mm], [w, front + 0.5 mm]]))
+  sketch base_plan on xy(-11 mm) { bases = repeat(hook_shape(11 mm), at: spots) }
+  hook_base = extrude(base_plan, 2 mm)
+  sketch wide_1 on xy(-9 mm) { shape = move(hook_shape(11 mm), by: [-36 mm, 0]) }
+  sketch slim_1 on xy(-6 mm) { shape = move(hook_shape(8 mm), by: [-36 mm, 0]) }
+  shoulder_1 = loft([wide_1, slim_1])
+  sketch wide_2 on xy(-9 mm) { shape = hook_shape(11 mm) }
+  sketch slim_2 on xy(-6 mm) { shape = hook_shape(8 mm) }
+  shoulder_2 = loft([wide_2, slim_2])
+  sketch wide_3 on xy(-9 mm) { shape = move(hook_shape(11 mm), by: [36 mm, 0]) }
+  sketch slim_3 on xy(-6 mm) { shape = move(hook_shape(8 mm), by: [36 mm, 0]) }
+  shoulder_3 = loft([wide_3, slim_3])
+  // Stop behind the card, so that it can't slide back toward the plate.
+  sketch stop_block on xy(-6.5 mm) {
+    block = polygon([[left_at(6 mm, 0), front + 0.5 mm], [left_at(6 mm, 0), front], [left_at(6 mm, 3.6 mm), front - 3.6 mm], [6 mm, front - 3.6 mm], [6 mm, front + 0.5 mm]])
+    blocks = repeat(block, at: spots)
+  }
+  stop_blocks = extrude(stop_block, 4 mm)
+  // Raised tip that keeps a card from slipping off.
+  sketch tip_plan on xy(-6.5 mm) {
+    tip = polygon([[left_at(7 mm, 7.1 mm), front - 7.1 mm], [left_at(7 mm, 9.6 mm), front - 9.6 mm], [6 mm, front - 9.6 mm], [6 mm, front - 7.1 mm]], corner: [0, 0.8 mm, 0.8 mm, 0])
+    tips = repeat(tip, at: spots)
+  }
+  tips = extrude(tip_plan, 4 mm)
+
+  frame print_bed = place(body.left, at: [0, 0])
+  frame rail = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

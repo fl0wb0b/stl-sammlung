@@ -1,0 +1,72 @@
+# Garderoben-Infotafel
+
+Klemmhalter für eine runde Garderobenstange, einer je Kind. Drei Wendekarten zeigen den Eltern, was sie mitbringen sollen: Windeln, Wechselklamotten, Tücher. Rot heißt „bitte mitbringen“, Weiß mit Haken heißt „ist da“. Über die fünf Halter läuft der Satz „Schaut mal, was uns fehlt“, ein Wort je Halter.
+
+![Fünf Halter auf der Stange](bilder/ansichten.png)
+
+> **Hinweis:** Entwurf, noch nicht gedruckt und nicht real getestet. Vor dem Einsatz bei Kindern die Konstruktion von einer Fachkraft ansehen lassen. Nutzung auf eigenes Risiko.
+
+- Für Stangen mit 21, 22, 23 oder 24 mm Durchmesser, ohne Schrauben
+- Die Karten hängen auf schrägen Schultern und richten sich dadurch mittig aus
+- Zettelschlitz oben für Sonderfälle
+
+## Zuerst: Passprobe drucken
+
+`3mf/passprobe.3mf` enthält vier kurze Klammern für 21, 22, 23 und 24 mm, zusammen ca. 22 g. Jede auf die Stange drücken. Richtig ist die, die fest sitzt und sich nicht von selbst dreht. Danach nur den Halter in dieser Größe drucken.
+
+## Dateien
+
+| Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
+|---|---|---|---|---|
+| `passprobe-21mm` bis `passprobe-24mm` | je 1, nur zum Testen | ca. 29 × 25 × 16 | 4 / 30 % | ca. 5,5 g je Stück |
+| `halter-21mm` bis `halter-24mm` | 5 in der passenden Größe | ca. 41 × 34 × 108 | 4 / 30 % | ca. 37 g je Stück |
+| `karte-windeln`, `karte-wechselklamotten`, `karte-tuecher` | je 5 | 34 × 42 × 3 | 3 / 100 % | ca. 4,6 g je Stück |
+| `satz-1-schaut` bis `satz-5-fehlt` | je 1 | 105 × 22 × 1,8 | siehe 3MF | ca. 5,3 g je Stück |
+
+- `3mf/` ist der einfachste Weg: `passprobe`, `halter-…` (5 Stück), `karten` (alle 15) und `satzband` (alle 5) mit Farben und Druckeinstellungen.
+- `stl/`: Karten und Wortstreifen bestehen aus zwei Dateien, `-weiss` und `-rot`. Beide zusammen als ein Objekt mit mehreren Teilen laden, sie liegen passend zueinander.
+- `step/` ist für CAD.
+
+## Was du brauchst
+
+| Teil | Menge |
+|---|---|
+| PETG weiß und rot | zusammen ca. 280 g, dazu ca. 22 g für die Passprobe und der Spülabfall beim Farbwechsel |
+| Dünner Gummistreifen, nur falls sich ein Halter dreht | nach Bedarf |
+
+Die Karten und Wortstreifen brauchen einen Drucker mit Farbwechsel. Halter und Passprobe sind einfarbig.
+
+### Platz an der Garderobe
+
+| | |
+|---|---|
+| Halter | 108 mm breit, 40 mm hoch |
+| Abstand von Halter zu Halter | mindestens 110 mm, gezeichnet mit 120 mm |
+| Unterkante der Karten | 43 mm unter der Stangenmitte |
+
+## Anleitung
+
+### Drucken
+
+1. **Passprobe**, siehe oben.
+2. **Halter:** fünf Stück, stehend wie in der 3MF ausgerichtet, ohne Stützen. Brim einschalten.
+3. **Karten und Wortstreifen:** Filament 1 weiß, Filament 2 rot. Die rote Seite liegt auf dem Druckbett.
+
+Halter und Karten nur aus demselben Stand zusammen verwenden, Haken und Aussparung sind aufeinander abgestimmt.
+
+### Montieren
+
+![Halter mit Karten](bilder/halter.png)
+
+1. Wortstreifen von rechts in die Schiene schieben. Reihenfolge: Schaut, mal, was, uns, fehlt.
+2. Halter von vorn auf die Stange drücken, eine Seite zuerst.
+3. Karten einhängen: ca. 4 mm anheben, über die Hakennase führen, absenken. Zum Wenden genauso abnehmen.
+4. Dreht sich ein Halter mit der Zeit, einen dünnen Gummistreifen zwischen Klammer und Stange legen.
+
+## Grenzen
+
+- Die Klemmkraft ist nur überschlagen, nicht gemessen. PETG gibt mit der Zeit etwas nach.
+- Der Halter trägt nur die Karten. Keine Jacken oder Taschen daran hängen.
+- Die Karten sind lose Teile und kein Spielzeug. Außer Reichweite kleiner Kinder anbringen und beschädigte Karten aussortieren.
+
+Der Ordner `quellen/` enthält die editierbaren Partdown-Dateien aus Claude 3D Builds (`main.asm.txt` ist die Baugruppe, `rail_d` der Stangendurchmesser). Für andere CAD-Programme die STEP-Dateien nehmen. Schrift der Wortstreifen: Pacifico (SIL Open Font License).

@@ -1,0 +1,27 @@
+partdown 3
+part "Windeln weiß" {
+  material "PETG"
+  color "#f7f5f0"
+  made by print(walls: 3, infill: 100, multicolor: true, piece: "windeln")
+
+  // White back.
+  sketch back_plan on xz(-1.5 mm) {
+    card = rect(34 mm, 42 mm, center: [0, -16 mm], corner: 4 mm)
+    // Sloped shoulders that rest on the hook's.
+    slot_hole = polygon([[-7.6 mm, 0.4 mm], [7.6 mm, 0.4 mm], [11.3 mm, -3.3 mm], [11.3 mm, -9 mm], [-11.3 mm, -9 mm], [-11.3 mm, -3.3 mm]], corner: [0, 0, 0, 0.8 mm, 0.8 mm, 0])
+    outline = card - slot_hole
+  }
+  back = extrude(back_plan, 2 mm)
+  // The picture and the word reach through the red to the front.
+  sketch motif_plan on xz(0.4 mm) {
+    art = polygon([[-9.5 mm, -12 mm], [9.5 mm, -12 mm], [9.5 mm, -16 mm], [5 mm, -18.5 mm], [3.4 mm, -24 mm], [-3.4 mm, -24 mm], [-5 mm, -18.5 mm], [-9.5 mm, -16 mm]], corner: 0.8 mm)
+    words = text("Windeln", height: 5 mm, font: bold, at: [0, -33 mm], align: center)
+    motif = art + words
+    outline = motif
+  }
+  motif = extrude(motif_plan, 1.1 mm)
+  // Engraved tick on the back: this item is in stock.
+  sketch tick_plan on back.back { tick = stroke([[-8 mm, -21 mm], [-2.5 mm, -27 mm], [8 mm, -15 mm]], width: 3 mm) }
+  tick = cut(tick_plan, depth: 0.6 mm)
+  frame hang = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Stange der Garderobe" {
+  material "Pine"
+  color "#d9ac72"
+  bought
+  param rail_d = 22 mm in 18..30 mm "Durchmesser der Stange"
+  param length = 660 mm in 100..900 mm "Länge"
+  sketch section on yz { round_bar = circle(d: rail_d) }
+  bar = extrude(section, length, both: true)
+  frame axis_mid = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Wort mal rot" {
+  material "PETG"
+  color "#d8232a"
+  made by print(walls: 3, infill: 100, multicolor: true, piece: "wort_2")
+  // Letters that lie level in the white strip.
+  sketch word_plan on xz(1.2 mm) { word = move(import("satz_2.svg"), by: [-52.5 mm, 2.4 mm]) }
+  word = extrude(word_plan, 0.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

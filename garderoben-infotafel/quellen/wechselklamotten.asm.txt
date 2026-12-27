@@ -1,0 +1,6 @@
+partdown 3
+assembly "Karte Wechselklamotten" {
+  use weiss = part("wechselklamotten_weiss.part")
+  use rot = part("wechselklamotten_rot.part")
+  joint bond = fixed(weiss.hang, rot.hang, same_way: true)
+}

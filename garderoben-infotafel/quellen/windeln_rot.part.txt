@@ -1,0 +1,20 @@
+partdown 3
+part "Windeln rot" {
+  material "PETG"
+  color "#d8232a"
+  made by print(walls: 3, infill: 100, multicolor: true, piece: "windeln")
+
+  // Red front, with the picture and the word left open for the white.
+  sketch front_plan on xz(0.5 mm) {
+    card = rect(34 mm, 42 mm, center: [0, -16 mm], corner: 4 mm)
+    // Sloped shoulders that rest on the hook's.
+    slot_hole = polygon([[-7.6 mm, 0.4 mm], [7.6 mm, 0.4 mm], [11.3 mm, -3.3 mm], [11.3 mm, -9 mm], [-11.3 mm, -9 mm], [-11.3 mm, -3.3 mm]], corner: [0, 0, 0, 0.8 mm, 0.8 mm, 0])
+    art = polygon([[-9.5 mm, -12 mm], [9.5 mm, -12 mm], [9.5 mm, -16 mm], [5 mm, -18.5 mm], [3.4 mm, -24 mm], [-3.4 mm, -24 mm], [-5 mm, -18.5 mm], [-9.5 mm, -16 mm]], corner: 0.8 mm)
+    words = text("Windeln", height: 5 mm, font: bold, at: [0, -33 mm], align: center)
+    motif = art + words
+    outline = card - slot_hole - motif
+  }
+  front = extrude(front_plan, 1 mm)
+  frame print_bed = place(front.front, at: [0, 0])
+  frame hang = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

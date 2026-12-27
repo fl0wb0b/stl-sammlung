@@ -1,0 +1,14 @@
+partdown 3
+part "Wort Schaut weiß" {
+  material "PETG"
+  color "#f7f5f0"
+  made by print(walls: 3, infill: 100, multicolor: true, piece: "wort_1")
+  // Strip that slides into the holder from the right.
+  sketch strip_plan on xz { strip = rect(105 mm, 22 mm, center: [0, 13.4 mm], corner: 0.8 mm) }
+  strip = extrude(strip_plan, 1.8 mm)
+  // Room for the red letters, level with the front.
+  sketch word_plan on strip.front { word = move(import("satz_1.svg"), by: [-52.5 mm, 2.4 mm]) }
+  word = cut(word_plan, depth: 0.6 mm)
+  frame print_bed = place(strip.front, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

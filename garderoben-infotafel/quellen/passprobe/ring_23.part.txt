@@ -1,0 +1,21 @@
+partdown 3
+part "Passprobe" {
+  material "PETG"
+  made by print(walls: 4, infill: 30)
+  param rail_d = 23 mm in 18..30 mm "Stange"
+  param n: count = 22 in 18..30
+  let r = (rail_d - 0.8 mm) / 2
+  let back = -(r + 1.7 mm)
+  sketch s on yz {
+    ring_outer = circle(r: r + 3 mm)
+    bore = circle(r: r)
+    mouth = polygon([[0, 0], [40 mm, 40 mm * tan(60 deg)], [40 mm, -40 mm * tan(60 deg)]])
+    plate = rect(4.6 mm, 28 mm, center: [back - 2.3 mm, 0], corner: 1.5 mm)
+    outline = round(ring_outer - bore - mouth, 0.9 mm) + plate - bore
+  }
+  body = extrude(s, 16 mm, both: true)
+  sketch t on body.front { word = turn(text("23", height: 8 mm, font: bold, at: [0, -4 mm], align: center), 90 deg) }
+  word = cut(t, depth: 0.8 mm)
+  frame print_bed = place(body.left, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

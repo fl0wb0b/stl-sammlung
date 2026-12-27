@@ -1,0 +1,15 @@
+partdown 3
+assembly "Passprobe" {
+  use r21 = part("ring_21.part")
+  frame f21 = place(origin: [0 mm, 0, 0], z: [0, 0, 1])
+  joint j21 = fixed(f21, r21.o, same_way: true)
+  use r22 = part("ring_22.part")
+  frame f22 = place(origin: [40 mm, 0, 0], z: [0, 0, 1])
+  joint j22 = fixed(f22, r22.o, same_way: true)
+  use r23 = part("ring_23.part")
+  frame f23 = place(origin: [80 mm, 0, 0], z: [0, 0, 1])
+  joint j23 = fixed(f23, r23.o, same_way: true)
+  use r24 = part("ring_24.part")
+  frame f24 = place(origin: [120 mm, 0, 0], z: [0, 0, 1])
+  joint j24 = fixed(f24, r24.o, same_way: true)
+}

@@ -1,0 +1,6 @@
+partdown 3
+assembly "Wort mal" {
+  use weiss = part("wort_2_weiss.part")
+  use rot = part("wort_2_rot.part")
+  joint bond = fixed(weiss.seat, rot.seat, same_way: true)
+}

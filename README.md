@@ -12,6 +12,7 @@
 | <a href="matchbox-wandhalterung/"><img src="matchbox-wandhalterung/bilder/vorschau.png" width="220" alt="Matchbox-Wandhalterung"></a> | [Matchbox-Wandhalterung](matchbox-wandhalterung/) | Erweiterbares Wandmodul für 15 Spielzeugautos um 1:64 | 1 | ca. 766 g PETG je Modul |
 | <a href="ladestation-ymx-320w/"><img src="ladestation-ymx-320w/bilder/vorschau.png" width="220" alt="Wand-Ladestation YMX-320W"></a> | [Wand-Ladestation YMX-320W](ladestation-ymx-320w/) | Zwei Ablagen, verdecktes 320-W-Ladegerät, 10 Kabelausgänge | 2 | ca. 761 g ASA |
 | <a href="iphone-watch-ladestaender/"><img src="iphone-watch-ladestaender/bilder/vorschau.png" width="220" alt="iPhone- und Watch-Ladeständer"></a> | [iPhone- und Watch-Ladeständer](iphone-watch-ladestaender/) | iPhone 18 Pro Max und Apple Watch Series 10, für MagSafe 15 W oder 25 W | 1 | ca. 127 g PETG |
+| <a href="garderoben-infotafel/"><img src="garderoben-infotafel/bilder/vorschau.png" width="220" alt="Garderoben-Infotafel"></a> | [Garderoben-Infotafel](garderoben-infotafel/) | Klemmhalter mit rot-weißen Wendekarten für 5 Kinder: Windeln, Wechselklamotten, Tücher. Mit Passprobe für 21 bis 24 mm Stangen | 25 + Passprobe | ca. 280 g PETG in 2 Farben |
 
 Alle Teile passen einzeln auf ein Druckbett mit 256 × 256 mm. Die Matchbox-Wandhalterung braucht 255 mm Druckhöhe.
 
