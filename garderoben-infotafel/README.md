@@ -16,12 +16,14 @@ Klemmhalter für eine runde Garderobenstange, einer je Kind. Drei Wendekarten ze
 
 ## Dateien
 
-| Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
-|---|---|---|---|---|
-| `passprobe-21mm` bis `passprobe-24mm` | je 1, nur zum Testen | ca. 29 × 25 × 16 | 4 / 30 % | ca. 5,5 g je Stück |
-| `halter-21mm` bis `halter-24mm` | 5 in der passenden Größe | ca. 41 × 34 × 108 | 4 / 30 % | ca. 37 g je Stück |
-| `karte-windeln`, `karte-wechselklamotten`, `karte-tuecher` | je 5 | 34 × 42 × 3 | 3 / 100 % | ca. 4,6 g je Stück |
-| `satz-1-schaut` bis `satz-5-fehlt` | je 1 | 105 × 22 × 1,8 | siehe 3MF | ca. 5,3 g je Stück |
+| Bild | Teil | Anzahl | STL-Maße (mm) | Wände / Füllung | Filament |
+|---|---|---|---|---|---|
+| <img src="bilder/stl/passprobe-22mm.png" width="180" alt="passprobe-22mm"> | `passprobe-21mm` bis `passprobe-24mm` | je 1, nur zum Testen | ca. 29 × 25 × 16 | 4 / 30 % | ca. 5,5 g je Stück |
+| <img src="bilder/stl/halter-22mm.png" width="180" alt="halter-22mm"> | `halter-21mm` bis `halter-24mm` | 5 in der passenden Größe | ca. 41 × 34 × 108 | 4 / 30 % | ca. 37 g je Stück |
+| <img src="bilder/stl/karte-windeln.png" width="180" alt="karte-windeln"><br><img src="bilder/stl/karte-wechselklamotten.png" width="180" alt="karte-wechselklamotten"><br><img src="bilder/stl/karte-tuecher.png" width="180" alt="karte-tuecher"> | `karte-windeln`, `karte-wechselklamotten`, `karte-tuecher` | je 5 | 34 × 42 × 3 | 3 / 100 % | ca. 4,6 g je Stück |
+| <img src="bilder/stl/satz-1-schaut.png" width="180" alt="satz-1-schaut"><br><img src="bilder/stl/satz-2-mal.png" width="180" alt="satz-2-mal"><br><img src="bilder/stl/satz-3-was.png" width="180" alt="satz-3-was"><br><img src="bilder/stl/satz-4-uns.png" width="180" alt="satz-4-uns"><br><img src="bilder/stl/satz-5-fehlt.png" width="180" alt="satz-5-fehlt"> | `satz-1-schaut` bis `satz-5-fehlt` | je 1 | 105 × 22 × 1,8 | siehe 3MF | ca. 5,3 g je Stück |
+
+Bei Passprobe und Halter ist die 22-mm-Größe abgebildet, die anderen unterscheiden sich nur im Klammerdurchmesser. Karten und Wortstreifen sind von der Druckbettseite gezeigt.
 
 - `3mf/` ist der einfachste Weg: `passprobe`, `halter-…` (5 Stück), `karten` (alle 15) und `satzband` (alle 5) mit Farben und Druckeinstellungen.
 - `stl/`: Karten und Wortstreifen bestehen aus zwei Dateien, `-weiss` und `-rot`. Beide zusammen als ein Objekt mit mehreren Teilen laden, sie liegen passend zueinander.
