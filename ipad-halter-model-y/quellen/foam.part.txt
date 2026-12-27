@@ -1,0 +1,10 @@
+partdown 3
+part "Schaumstoff mit Klett" {
+  // rough: gekauft, Schaumstoff und Klettband zusammen 9 mm.
+  bought
+  mass 3 g
+  color "#d9b430"
+  sketch plan on yz(43 mm) { strip = polygon([[26.965 mm, 248.965 mm], [18.46 mm, 257.97 mm], [14.955 mm, 263.979 mm], [12.753 mm, 269.983 mm], [11.45 mm, 275.995 mm], [11.45 mm, 282.006 mm], [12.951 mm, 288.012 mm], [14.453 mm, 292.018 mm], [6.073 mm, 295.16 mm], [4.269 mm, 290.183 mm], [2.567 mm, 283.1 mm], [2.551 mm, 275.042 mm], [4.004 mm, 268.094 mm], [6.856 mm, 260.169 mm], [10.726 mm, 253.465 mm], [11.866 mm, 251.918 mm], [20.636 mm, 242.636 mm]]) }
+  strip = extrude(plan, 34 mm)
+  frame seam = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

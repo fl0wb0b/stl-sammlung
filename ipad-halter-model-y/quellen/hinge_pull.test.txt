@@ -1,0 +1,48 @@
+{
+ "title": "Zug oben auf eine Seite, Konsolenteil",
+ "format": "5.160",
+ "target": 2,
+ "body": "duct",
+ "inputs": [
+  "duct.zmax"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d19tkb5b2166136261;axis=z;parts=15u2s,1,1 8emjx,1,1 8zznx,1,1 bb17z,2,2 ddj9l,1,1 ol8sp,1,0 ow00m,2,0 ptq6d,2,2 xd7il,2,0;15u2s:contact=-96.4,96.4,-96.4,96.4 -31.5,46,-31.5,-7.4 238.4,364,238.4,364;8emjx:contact=-96.4,96.4,-96.4,96.4 -31.5,46,-31.5,-12.6 238.4,364,238.4,304.7;8zznx:contact=-96.4,96.4,-79,79 -31.5,46,-24.5,-16.2 238.4,364,256.2,268.8;bb17z:contact=-96.4,96.4,-77,43,-43,77 -31.5,46,2.6,2.6,27,27 238.4,364,242.6,242.6,295.2,295.2;ddj9l:contact=-96.4,96.4,-96.4,96.4 -31.5,46,11.5,46 238.4,364,238.4,364;ptq6d:contact=-96.4,96.4,-96.4,44,-44,96.4 -31.5,46,-31.5,-31.5,-11.9,-11.9 238.4,364,238.4,238.4,281.8,281.8;duct.zmax @ duct.zmax:mm1:364 @ duct.zmax=364;8emjx:layout=48600,0,0,-68.9,189.1,192.8,77.5,125.6;#=1f1u5yo",
+  "touches": "0=1;0:bb17z=1;1=1;1:bb17z=1;2=1;2:8emjx=1",
+  "strength": "formed=",
+  "answer": "source=d19tkb5b2166136261;axis=z;solid=4152885943;strength=3742896576;up=[0,0,1];asked=3864076057;seconds=16"
+ },
+ "partBox": [
+  [-96.4,-31.49,238.39],
+  [96.4,46,364]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "50 °C",
+ "clamps": [
+  {
+   "name": "Klett rechts",
+   "faces": [
+    "arm_right flat [0,1,0] from [42,2.55,275.04] to [78,2.57,283.1] 0t7z-lpm3-100-@mkll"
+   ]
+  },
+  {
+   "name": "Klett links",
+   "faces": [
+    "arm_left flat [0,1,0] from [-78,2.55,275.04] to [-42,2.57,283.1] 0t7z-lpm3-100-@w881"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Gelenk",
+   "faces": [
+    "hinge hole [-1,0,0] from [58.4,-25.7,288.1] to [69.4,-20.3,293.5] 0t7z-s0yb-314-maly-@mbi1"
+   ],
+   "force": [0,"-45 N",0],
+   "supports": false
+  }
+ ]
+}

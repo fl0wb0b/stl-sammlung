@@ -1,0 +1,19 @@
+partdown 3
+part "Kufe" {
+  // Liegt auf dem Teppich, darunter Klettband (Hakenseite).
+  material "ASA" (density: 1070 kg/m3)
+  color "#3f464d"
+  made by print(walls: 5, infill: 60, supports: false)
+  sketch plan on xy(-139 mm) { base = polygon([[58 mm, -158.592 mm], [92 mm, -158.592 mm], [92 mm, 43.408 mm], [58 mm, 43.408 mm]], corner: 5 mm) }
+  base = extrude(plan, 6 mm)
+  sketch web_plan on yz(70 mm) { web = polygon([[-158.592 mm, -134 mm], [-158.592 mm, -130 mm], [-96.592 mm, -117 mm], [-66.592 mm, -117 mm], [43.408 mm, -132 mm], [43.408 mm, -134 mm]]) }
+  web = extrude(web_plan, 6 mm)
+  sketch room_plan on xy(-99 mm) { room = rect(40 mm, 61 mm, center: [75 mm, -128.592 mm]) }
+  room = cut(room_plan, depth: 34 mm)
+  sketch bolt_plan on xy(-133 mm) { all = repeat(circle(d: 5.5 mm), at: [[81 mm, -148.592 mm], [81 mm, -108.592 mm]]) }
+  bolt = cut(bolt_plan)
+  sketch head_plan on xy(-136 mm) { all = repeat(circle(d: 10.4 mm), at: [[81 mm, -148.592 mm], [81 mm, -108.592 mm]]) }
+  head = cut(head_plan, depth: 3 mm)
+  frame seam = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(origin: [75 mm, -30 mm, -139 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

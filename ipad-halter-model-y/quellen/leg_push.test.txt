@@ -1,0 +1,42 @@
+{
+ "title": "Druck unten auf eine Stütze",
+ "format": "5.160",
+ "target": 2,
+ "body": "leg_right",
+ "inputs": [
+  "leg_right.zmax - leg_right.zmin"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d19tkb5b2166136261;axis=z;parts=15u2s,1,1 8emjx,1,1 8zznx,1,0 bb17z,2,0 ddj9l,1,0 jsa7s,1,0 ol8sp,1,1 ow00m,1,0 ptq6d,2,0 xd7il,2,1;15u2s:contact=58,92,58,92 -158.6,-98.6,-158.6,-98.6 -133,129.6,81.9,129.6;8emjx:contact=58,92,58,92 -158.6,-98.6,-153.2,-98.6 -133,129.6,73.6,129.6;ol8sp:contact=58,92,58,58 -158.6,-98.6,-158.6,-140.2 -133,129.6,72.1,108.7;xd7il:contact=58,92,58,92 -158.6,-98.6,-158.6,-98.6 -133,129.6,-133,-117;xd7il:material=ASA;leg_right.zmax - leg_right.zmin @ leg_right.zmax:mm1:129.571 leg_right.zmin:mm1:-133 @ leg_right.zmax-leg_right.zmin=262.571;8emjx:layout=48600,0,0,-97,189.1,34,60,262.6;#=rfm5i8",
+  "touches": "0=1;0:xd7il=1;1=1;1:8emjx=1",
+  "strength": "formed=",
+  "answer": "source=d19tkb5b2166136261;axis=z;solid=1629388526;strength=511959273;up=[0,0,1];asked=831910719;seconds=41"
+ },
+ "partBox": [
+  [58,-158.59,-133],
+  [92,-98.59,129.57]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "50 °C",
+ "clamps": [
+  {
+   "name": "Kufe",
+   "faces": [
+    "leg flat [0,0,-1] from [58,-158.59,-133] to [92,-98.59,-133] 0t7z-lpm3-98-@bvug"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Schraube",
+   "faces": [
+    "holes hole [-1,0,0] from [58,-128.79,115.87] to [71,-122.39,122.27] 0t7z-bqqz-314-w32g-kowg-@hft2"
+   ],
+   "force": [0,"60 N","-90 N"],
+   "supports": false
+  }
+ ]
+}

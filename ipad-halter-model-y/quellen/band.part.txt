@@ -1,0 +1,10 @@
+partdown 3
+part "Gummiband" {
+  // rough: gekauft, nur zur Ansicht. Hängt hinten in den Zapfen der seitlichen Klammern.
+  bought
+  mass 5 g
+  color "#c0392b"
+  sketch plan on xz(-25.5 mm) { loop = slot(from: [-73 mm, 181 mm], to: [73 mm, 181 mm], width: 12 mm) - slot(from: [-73 mm, 181 mm], to: [73 mm, 181 mm], width: 9 mm) }
+  loop = extrude(plan, 4 mm, down: true)
+  frame seam = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,41 @@
+partdown 3
+part "Konsolenteil mit Luftführung" {
+  // Haube vor den Düsen: führt die Luft hinter dem iPad nach unten in den Fußraum. Seitlich zu, damit nichts gegen die Sitze bläst.
+  material "ASA" (density: 1070 kg/m3)
+  color "#3f464d"
+  made by print(walls: 5, infill: 60, supports: false)
+  sketch roof_plan on xy(361.6 mm) { roof = polygon([[-96.4 mm, 10 mm], [96.4 mm, 10 mm], [96.4 mm, 60 mm], [-96.4 mm, 60 mm]]) }
+  roof = extrude(roof_plan, 2.4 mm)
+  sketch wall_plan on yz(-96.4 mm) { wall = polygon([[9.8 mm, 364 mm], [-8 mm, 337.5 mm], [-8 mm, 294 mm], [-5.6 mm, 294 mm], [-5.6 mm, 336.8 mm], [12.7 mm, 364 mm]]) }
+  wall = extrude(wall_plan, 192.8 mm)
+  sketch gap_plan on xz(12 mm) { gap = rect(71.2 mm, 60 mm, center: [0, 305.5 mm]) }
+  gap = cut(gap_plan, depth: 8 mm)
+  sketch bulge_plan on yz(-38 mm) { bulge = polygon([[-7 mm, 339 mm], [-16 mm, 325 mm], [-16 mm, 262 mm], [-13.6 mm, 262 mm], [-13.6 mm, 324.3 mm], [-5 mm, 337.1 mm]]) }
+  bulge = extrude(bulge_plan, 76 mm)
+  sketch cheek_right_plan on yz(35.6 mm) { cheek_right = polygon([[-7.5 mm, 338.3 mm], [-16 mm, 325 mm], [-16 mm, 262 mm], [-3 mm, 262 mm], [-3 mm, 338 mm]]) }
+  cheek_right = extrude(cheek_right_plan, 2.4 mm)
+  sketch cheek_left_plan on yz(-38 mm) { cheek_left = polygon([[-7.5 mm, 338.3 mm], [-16 mm, 325 mm], [-16 mm, 262 mm], [-3 mm, 262 mm], [-3 mm, 338 mm]]) }
+  cheek_left = extrude(cheek_left_plan, 2.4 mm)
+  sketch end_right_plan on yz(94 mm) { end_right = polygon([[9.8 mm, 364 mm], [-8 mm, 337.5 mm], [-8 mm, 294 mm], [11 mm, 294 mm], [15 mm, 304 mm], [19 mm, 312 mm], [25 mm, 320 mm], [31 mm, 328 mm], [34 mm, 336 mm], [34 mm, 364 mm]]) }
+  end_right = extrude(end_right_plan, 2.4 mm)
+  sketch end_left_plan on yz(-96.4 mm) { end_left = polygon([[9.8 mm, 364 mm], [-8 mm, 337.5 mm], [-8 mm, 294 mm], [11 mm, 294 mm], [15 mm, 304 mm], [19 mm, 312 mm], [25 mm, 320 mm], [31 mm, 328 mm], [34 mm, 336 mm], [34 mm, 364 mm]]) }
+  end_left = extrude(end_left_plan, 2.4 mm)
+  // Anlagen zur Konsole: davor Schaumstoff und Klett, zusammen 9 mm.
+  sketch arm_right_plan on yz(42 mm) { arm_right = polygon([[16.393 mm, 238.393 mm], [7.443 mm, 247.864 mm], [5.543 mm, 250.442 mm], [1.427 mm, 257.614 mm], [-1.86 mm, 266.824 mm], [-3.415 mm, 274.403 mm], [-3.388 mm, 283.833 mm], [-8 mm, 294 mm], [-8 mm, 325 mm], [-5.6 mm, 325 mm], [-5.6 mm, 322 mm], [8.073 mm, 300.5 mm], [6.073 mm, 295.16 mm], [4.269 mm, 290.183 mm], [2.567 mm, 283.1 mm], [2.551 mm, 275.042 mm], [4.004 mm, 268.094 mm], [6.856 mm, 260.169 mm], [10.726 mm, 253.465 mm], [11.866 mm, 251.918 mm], [20.636 mm, 242.636 mm]]) }
+  arm_right = extrude(arm_right_plan, 36 mm)
+  sketch arm_left_plan on yz(-78 mm) { arm_left = polygon([[16.393 mm, 238.393 mm], [7.443 mm, 247.864 mm], [5.543 mm, 250.442 mm], [1.427 mm, 257.614 mm], [-1.86 mm, 266.824 mm], [-3.415 mm, 274.403 mm], [-3.388 mm, 283.833 mm], [-8 mm, 294 mm], [-8 mm, 325 mm], [-5.6 mm, 325 mm], [-5.6 mm, 322 mm], [8.073 mm, 300.5 mm], [6.073 mm, 295.16 mm], [4.269 mm, 290.183 mm], [2.567 mm, 283.1 mm], [2.551 mm, 275.042 mm], [4.004 mm, 268.094 mm], [6.856 mm, 260.169 mm], [10.726 mm, 253.465 mm], [11.866 mm, 251.918 mm], [20.636 mm, 242.636 mm]]) }
+  arm_left = extrude(arm_left_plan, 36 mm)
+  // Laschen fürs Gelenk, Schraube M5.
+  sketch lug_right_plan on yz(58.4 mm) { lug_right = polygon([[-25.467 mm, 282.666 mm], [-26.634 mm, 283.116 mm], [-27.37 mm, 283.509 mm], [-28.708 mm, 284.502 mm], [-29.298 mm, 285.092 mm], [-30.067 mm, 286.078 mm], [-30.496 mm, 286.793 mm], [-31.003 mm, 287.936 mm], [-31.245 mm, 288.735 mm], [-31.459 mm, 289.967 mm], [-31.49 mm, 291.217 mm], [-31.408 mm, 292.047 mm], [-31.134 mm, 293.267 mm], [-30.853 mm, 294.053 mm], [-30.291 mm, 295.17 mm], [-29.827 mm, 295.863 mm], [-29.01 mm, 296.81 mm], [-6.5 mm, 318.8 mm], [1.0 mm, 318.8 mm], [1.0 mm, 277.8 mm], [-6.5 mm, 277.8 mm]]) }
+  lug_right = extrude(lug_right_plan, 11 mm)
+  sketch lug_left_plan on yz(-69.4 mm) { lug_left = polygon([[-25.467 mm, 282.666 mm], [-26.634 mm, 283.116 mm], [-27.37 mm, 283.509 mm], [-28.708 mm, 284.502 mm], [-29.298 mm, 285.092 mm], [-30.067 mm, 286.078 mm], [-30.496 mm, 286.793 mm], [-31.003 mm, 287.936 mm], [-31.245 mm, 288.735 mm], [-31.459 mm, 289.967 mm], [-31.49 mm, 291.217 mm], [-31.408 mm, 292.047 mm], [-31.134 mm, 293.267 mm], [-30.853 mm, 294.053 mm], [-30.291 mm, 295.17 mm], [-29.827 mm, 295.863 mm], [-29.01 mm, 296.81 mm], [-6.5 mm, 318.8 mm], [1.0 mm, 318.8 mm], [1.0 mm, 277.8 mm], [-6.5 mm, 277.8 mm]]) }
+  lug_left = extrude(lug_left_plan, 11 mm)
+  sketch clear_plan on yz(120 mm) { clear = polygon([[12 mm, 304.5 mm], [19 mm, 314 mm], [25 mm, 321 mm], [32 mm, 330 mm], [43 mm, 336 mm], [46 mm, 342 mm], [46 mm, 372 mm], [110 mm, 372 mm], [110 mm, 304.5 mm]]) }
+  clear = cut(clear_plan)
+  sketch hinge_plan on yz(120 mm) { hole = circle(d: 5.4 mm, center: [-23 mm, 290.8 mm]) }
+  hinge = cut(hinge_plan)
+  frame seam = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame mount = place(origin: [0, -116.3777 mm, 106.6462 mm], z: [0, 0.390731, 0.920505], x: [0, 0.920505, -0.390731])
+  frame ground = place(origin: [0, 28.1275 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 25 mm, 364 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

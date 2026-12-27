@@ -1,0 +1,55 @@
+{
+ "title": "Fahrt plus Druck nach unten, Klammer",
+ "format": "5.160",
+ "target": 2,
+ "body": "bottom",
+ "inputs": [
+  "bottom.ymin"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d19tkb5b2166136261;axis=z;parts=15u2s,1,1 8emjx,1,1 8zznx,1,0 bb17z,2,0 ddj9l,1,0 jsa7s,1,0 ow00m,2,2 ptq6d,2,0 xd7il,2,0;15u2s:contact=-57,57,-57,57 -12.4,6,-6.9,0 -35,-3,-26.9,-3;8emjx:contact=-57,57,-57,57 -12.4,6,2,6 -35,-3,-27,-3;ow00m:contact=-57,57,-57,57,-57,57 -12.4,6,-12.4,-12.4,6,6 -35,-3,-35,-35,-3,-3;8emjx:material=ASA;bottom.ymin @ bottom.ymin:mm1:-140.2225 @ bottom.ymin=-140.2225;#=r1vx16",
+  "touches": "0=1;0:8emjx=1;1=1;1:8emjx=1;2=0.88;2:8emjx=0.88;3=0",
+  "strength": "formed=",
+  "answer": "source=d19tkb5b2166136261;axis=z;solid=1678699791;strength=591221196;up=[0,-0.391,0.921];asked=3426666631;seconds=16"
+ },
+ "partBox": [
+  [-57,-12.4,-35],
+  [57,6,-3]
+ ],
+ "partUp": [0,-0.391,0.921],
+ "down": [0,0.39073,-0.9205],
+ "loadDuration": 0,
+ "temperature": "50 °C",
+ "clamps": [
+  {
+   "name": "Schraube links",
+   "faces": [
+    "head flat [0,-1,0] from [-44.3,2.6,-18.3] to [-35.7,2.6,-9.7] 0t7z-m3x4-57-409r-@yphn"
+   ]
+  },
+  {
+   "name": "Schraube rechts",
+   "faces": [
+    "head flat [0,-1,0] from [35.7,2.6,-18.3] to [44.3,2.6,-9.7] 0t7z-s0yb-57-hwfq-@yphn"
+   ]
+  },
+  {
+   "name": "Rahmen",
+   "faces": [
+    "shape flat [0,1,0] from [-57,6,-32] to [57,6,-3] 0t7z-qq7y-99-nfq1-qtjc-@5958"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Druck",
+   "faces": [
+    "shape flat [0,0,1] from [14.6,-6.4,-28] to [57,0,-28] 0t7z-hff8-99-6ffv-pkqp-@k3ov"
+   ],
+   "force": [0,0,"-75 N"],
+   "supports": false
+  }
+ ]
+}

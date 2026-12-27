@@ -1,0 +1,44 @@
+{
+ "title": "Klettband hält vorn, Kufe",
+ "format": "5.160",
+ "target": 2,
+ "body": "skid_right",
+ "inputs": [
+  "skid_right.ymax - skid_right.ymin"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d19tkb5b2166136261;axis=z;parts=15u2s,1,0 8emjx,1,0 8zznx,1,0 bb17z,2,0 ddj9l,1,0 jsa7s,1,0 ol8sp,1,0 ow00m,2,1 ptq6d,2,0 xd7il,1,0;ow00m:contact=58,92,58,92 -158.6,43.4,-158.6,-98.6 -139,-117,-133,-117;ow00m:material=ASA;skid_right.ymax - skid_right.ymin @ skid_right.ymax:mm1:71.5355 skid_right.ymin:mm1:-130.4645 @ skid_right.ymax-skid_right.ymin=202;#=yvx37k",
+  "touches": "0=0.34;0:ow00m=0.34;1=0",
+  "strength": "formed=",
+  "answer": "source=d19tkb5b2166136261;axis=z;solid=3499280465;strength=1619582551;up=[0,0,1];asked=179796100;seconds=28",
+  "edges": "1c1ijga=x 75~75 58~92 middle min:58 max:92,y 38~38 -158.59~43.41 near max:43.41 max0:-103.39,z -139~-139 -139~-139 near min:-139 min:-139|head hole [0,0,-1] from [75.8,-113.79,-139] to [86.2,-103.39,-136] 0t7z-o4ff-90-v4j3-@6da8"
+ },
+ "partBox": [
+  [58,-158.59,-139],
+  [92,43.41,-117]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "50 °C",
+ "clamps": [
+  {
+   "name": "Stütze",
+   "faces": [
+    "room flat [0,0,1] from [58,-158.59,-133] to [92,43.41,-133] 0t7z-lpm3-87-@mx67"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Klettband",
+   "faces": [
+    "base flat [0,0,-1] from [58,-158.59,-139] to [92,43.41,-139] 0t7z-lpm3-97-@5bdm"
+   ],
+   "spot": ["75 mm","38 mm","-139 mm"],
+   "force": [0,0,"-30 N"],
+   "supports": false
+  }
+ ]
+}

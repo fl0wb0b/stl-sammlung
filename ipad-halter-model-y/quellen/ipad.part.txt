@@ -1,0 +1,17 @@
+partdown 3
+part "iPad Pro 12,9 Zoll" {
+  // rough: Außenmaße vom Hersteller, Eckradius und Lage des Home-Buttons geschätzt.
+  bought
+  mass 723 g
+  color "#e6e7e9"
+  sketch plan on xz { outline = rect(220.6 mm, 305.7 mm, center: [0, 126 mm], corner: 11 mm) }
+  body = extrude(plan, 6.9 mm)
+  color body.end "#f3f3f4"
+  sketch glass_plan on body.end { glass = rect(197 mm, 262.9 mm, center: [0, 126 mm]) }
+  glass = cut(glass_plan, depth: 0.1 mm)
+  color glass.floor "#20262e"
+  sketch home_plan on body.end { home = circle(d: 14 mm, center: [0, -16 mm]) - circle(d: 12.6 mm, center: [0, -16 mm]) }
+  home = cut(home_plan, depth: 0.1 mm)
+  color home.floor "#9aa0a6"
+  frame seam = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

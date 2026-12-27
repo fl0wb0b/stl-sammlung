@@ -1,0 +1,19 @@
+partdown 3
+part "Klammer unten" {
+  // Trägt das iPad. Die Mitte bleibt frei für Lightning-Stecker und Home-Taste.
+  material "ASA" (density: 1070 kg/m3)
+  color "#3f464d"
+  made by print(walls: 6, infill: 100, supports: false)
+  sketch side on yz {
+    shape = polygon([[6 mm, -3 mm], [6 mm, -35 mm], [-12.4 mm, -35 mm], [-12.4 mm, -17 mm], [-7.4 mm, -17 mm], [-7.4 mm, -28 mm], [0, -28 mm], [0, -3 mm]], corner: [0, 3 mm, 4 mm, 1.5 mm, 1.5 mm, 1 mm, 0, 1 mm])
+  }
+  shape = extrude(side, 114 mm, both: true)
+  sketch plug_plan on xy(-10 mm) { gap = polygon([[-15 mm, -20 mm], [15 mm, -20 mm], [15 mm, 1.5 mm], [-15 mm, 1.5 mm]], corner: [0, 0, 3 mm, 3 mm]) }
+  gap = cut(plug_plan)
+  sketch bolt_plan on xz(0 mm) { all = repeat(circle(d: 4.5 mm), at: [[-40 mm, -14 mm], [40 mm, -14 mm]]) }
+  bolt = cut(bolt_plan)
+  sketch head_plan on xz(0 mm) { all = repeat(circle(d: 8.6 mm), at: [[-40 mm, -14 mm], [40 mm, -14 mm]]) }
+  head = cut(head_plan, depth: 2.6 mm)
+  frame seam = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(origin: [57 mm, 0, -20 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

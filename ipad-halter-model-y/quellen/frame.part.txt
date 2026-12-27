@@ -1,0 +1,37 @@
+partdown 3
+part "Rahmen" {
+  // y = 0 ist die Rückseite des iPads, y = 21 die Rückseite des Rahmens.
+  material "ASA" (density: 1070 kg/m3)
+  color "#3f464d"
+  made by print(walls: 6, infill: 40, supports: false)
+  sketch rail_plan on xz(-21 mm) { rails = repeat(rect(18 mm, 243 mm, center: [0, 94.5 mm], corner: 3 mm), at: [[-49 mm, 0], [49 mm, 0]]) }
+  rails = extrude(rail_plan, 17.5 mm)
+  sketch low_plan on xz(-21 mm) { low = rect(116 mm, 24 mm, center: [0, -15 mm], corner: 3 mm) }
+  low = extrude(low_plan, 15 mm)
+  // Querträger mit Führung für die beiden seitlichen Klammern.
+  sketch cross_plan on xz(-21 mm) { cross = rect(200 mm, 57 mm, center: [0, 164.5 mm], corner: 4 mm) }
+  cross = extrude(cross_plan, 19 mm)
+  sketch groove_front on xz(-2 mm) { grooves = repeat(rect(91 mm, 40.8 mm, center: [0, 165 mm]), at: [[-64.5 mm, 0], [64.5 mm, 0]]) }
+  grooves = cut(groove_front, depth: 9 mm)
+  groove_round = fillet(edges(grooves.floor, grooves.walls), 3.5 mm)
+  sketch middle_plan on xz(0 mm) { window = rect(30 mm, 34 mm, center: [0, 165 mm], corner: 5 mm) }
+  middle = cut(middle_plan)
+  // Platz für die untere Klammer.
+  sketch foot_plan on xz(0 mm) { foot = rect(130 mm, 30 mm, center: [0, -17.5 mm]) }
+  foot_cut = cut(foot_plan, depth: 6 mm)
+  // Langlöcher: unten Schraube M5, oben Zapfen für das Gummiband.
+  sketch slot_plan on xz(0 mm) { slots = repeat(slot(from: [-14.2 mm, 162 mm], to: [14.2 mm, 162 mm], width: 5.6 mm), at: [[-76.3 mm, 0], [76.3 mm, 0]]) }
+  slots = cut(slot_plan)
+  sketch peg_plan on xz(0 mm) { slots = repeat(rect(38 mm, 8.8 mm, center: [0, 181 mm]), at: [[-62.8 mm, 0], [62.8 mm, 0]]) }
+  peg_slots = cut(peg_plan)
+  // Oben Gelenk M5, unten Schraube M6 für die Raststufen.
+  sketch hinge_plan on yz(100 mm) { hole = circle(d: 5.4 mm, center: [14 mm, 206 mm]) }
+  hinge = cut(hinge_plan)
+  sketch leg_plan on yz(100 mm) { hole = circle(d: 6.4 mm, center: [18 mm, 6 mm]) }
+  leg_bolt = cut(leg_plan)
+  sketch small_plan on xz(0 mm) { all = repeat(circle(d: 4.5 mm), at: [[-40 mm, -14 mm], [40 mm, -14 mm]]) }
+  small = cut(small_plan)
+  frame seam = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 21 mm, 94 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,53 @@
+{
+ "title": "Zug oben, Klammer seitlich",
+ "format": "5.160",
+ "target": 2,
+ "body": "side_right",
+ "inputs": [
+  "side_right.xmax - frame_1.xmax"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d19tkb5b2166136261;axis=z;parts=15u2s,1,1 8emjx,1,1 8zznx,1,1 bb17z,2,1 ddj9l,1,1 jsa7s,1,1 ol8sp,1,0 ow00m,2,0 ptq6d,1,0 xd7il,2,0;15u2s:contact=44,117.8,44,110.3 -12.4,35,-6.9,0 145,185,145,185;8emjx:contact=44,117.8,44,100 -12.4,35,2,21 145,185,145,185;8zznx:contact=44,117.8,44,79 -12.4,35,25.5,29.5 145,185,175,185;bb17z:contact=44,117.8,44,77 -12.4,35,35,35 145,185,171.6,185;ddj9l:contact=44,117.8,44,96.5 -12.4,35,14,35 145,185,146.9,185;jsa7s:contact=44,117.8,44,96.4 -12.4,35,-12.4,35 145,185,154.4,185;8emjx:material=ASA;side_right.xmax - frame_1.xmax @ side_right.xmax:mm1:117.8 frame_1.xmax:mm1:100 @ side_right.xmax-frame_1.xmax=17.8;8emjx:layout=48600,0,0,11.5,94.5,73.8,47.4,40;15u2s:layout=67400,0,0,-3.5,126,73.8,47.4,40;#=1btgm95",
+  "touches": "0=1;0:8emjx=1;1=1;1:8emjx=1;2=1;2:15u2s=1",
+  "strength": "formed=",
+  "answer": "source=d19tkb5b2166136261;axis=z;solid=3850867545;strength=970582988;up=[0,-0.391,0.921];asked=3162159853;seconds=9",
+  "edges": "1jbolc6=x 44~54 44~111.8 near min:44 min0:66|peg flat [-1,0,0] from [66,10,177] to [66,35,185] 0t7z-lpm3-98-@35f3"
+ },
+ "partBox": [
+  [44,-12.4,145],
+  [117.8,35,185]
+ ],
+ "partUp": [0,-0.391,0.921],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "50 °C",
+ "clamps": [
+  {
+   "name": "Schraube",
+   "faces": [
+    "head flat [0,-1,0] from [78.8,2.8,156.8] to [89.2,2.8,167.2] 0t7z-lpm3-57-@yphn"
+   ]
+  },
+  {
+   "name": "Innenende",
+   "faces": [
+    "shape flat [0,1,0] from [44,11,148.6] to [111.8,11,181.4] 0t7z-o4ff-97-rfs2-@qufu"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["44 mm","54 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Zug",
+   "faces": [
+    "shape flat [0,1,0] from [104.8,-7.4,145] to [109.8,-7.4,185] 0t7z-s0yb-100-db7e-@l60e"
+   ],
+   "force": [0,"-65 N",0],
+   "supports": false
+  }
+ ]
+}
