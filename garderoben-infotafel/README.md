@@ -56,7 +56,7 @@ Die Karten und Wortstreifen brauchen einen Drucker mit Farbwechsel. Halter und P
 
 Erst `karten-test.3mf` drucken und am ersten Halter einhängen, dann den Rest.
 
-**Änderung vom 01.01.2027:** Die Aussparung der Karten ist jetzt rechteckig. Mit den früheren schrägen Ecken blieben gedruckte Karten durch Reibung schief hängen. Nur die Karten sind neu, schon gedruckte Halter passen weiter.
+**Änderung vom 01.01.2027:** Die Aussparung der Karten ist jetzt rechteckig und 25,5 mm breit. Mit den früheren schrägen Ecken blieben gedruckte Karten durch Reibung schief hängen. Nur die Karten sind neu, schon gedruckte Halter passen weiter.
 
 ### Montieren
 
@@ -69,6 +69,7 @@ Erst `karten-test.3mf` drucken und am ersten Halter einhängen, dann den Rest.
 
 ## Grenzen
 
+- Der Halt der Karten ist simuliert (eine starre Karte am Haken, verschiedene Reibwerte), nicht real getestet. Sie pendelt sich gerade aus und bleibt bei leichten Stößen hängen. Ein kräftiger Stoß schräg von unten kann sie aushängen. Seitlich hat sie bis ca. 3 mm Spiel, nach vorn und hinten ein paar Grad.
 - Die Klemmkraft ist nur überschlagen, nicht gemessen. PETG gibt mit der Zeit etwas nach.
 - Der Halter trägt nur die Karten. Keine Jacken oder Taschen daran hängen.
 - Die Karten sind lose Teile und kein Spielzeug. Außer Reichweite kleiner Kinder anbringen und beschädigte Karten aussortieren.
