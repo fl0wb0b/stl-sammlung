@@ -1,6 +1,6 @@
 partdown 3
 assembly "Infotafel für die Garderobe" {
-  param rail_d = 22 mm in 18..30 mm "Durchmesser der Stange"
+  param rail_d = 24 mm in 18..30 mm "Durchmesser der Stange"
   // rough: distance between the animal hooks, estimated from a photo.
   param pitch = 120 mm in 110..160 mm "Abstand der Kinderplätze"
   use stange = part("stange.part", rail_d: rail_d)

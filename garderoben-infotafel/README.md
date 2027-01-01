@@ -4,10 +4,10 @@ Klemmhalter für eine runde Garderobenstange, einer je Kind. Drei Wendekarten ze
 
 ![Fünf Halter auf der Stange](bilder/ansichten.png)
 
-> **Hinweis:** Entwurf, noch nicht gedruckt und nicht real getestet. Vor dem Einsatz bei Kindern die Konstruktion von einer Fachkraft ansehen lassen. Nutzung auf eigenes Risiko.
+> **Hinweis:** Entwurf. Gedruckt sind bisher die Passprobe und ein Halter in 24 mm, die Karten in der aktuellen Form noch nicht. Vor dem Einsatz bei Kindern die Konstruktion von einer Fachkraft ansehen lassen. Nutzung auf eigenes Risiko.
 
 - Für Stangen mit 21, 22, 23 oder 24 mm Durchmesser, ohne Schrauben
-- Die Karten hängen auf schrägen Schultern und richten sich dadurch mittig aus
+- Die Karten liegen mit gerader Oberkante auf dem Haken und pendeln sich dadurch gerade aus
 - Zettelschlitz oben für Sonderfälle
 
 ## Zuerst: Passprobe drucken
@@ -25,7 +25,7 @@ Klemmhalter für eine runde Garderobenstange, einer je Kind. Drei Wendekarten ze
 
 Bei Passprobe und Halter ist die 22-mm-Größe abgebildet, die anderen unterscheiden sich nur im Klammerdurchmesser. Karten und Wortstreifen sind von der Druckbettseite gezeigt.
 
-- `3mf/` ist der einfachste Weg: `passprobe`, `halter-…` (5 Stück), `karten` (alle 15) und `satzband` (alle 5) mit Farben und Druckeinstellungen.
+- `3mf/` ist der einfachste Weg: `passprobe`, `halter-…` (5 Stück), `karten` (alle 15), `karten-test` (je eine zum Ausprobieren, ca. 14 g) und `satzband` (alle 5) mit Farben und Druckeinstellungen.
 - `stl/`: Karten und Wortstreifen bestehen aus zwei Dateien, `-weiss` und `-rot`. Beide zusammen als ein Objekt mit mehreren Teilen laden, sie liegen passend zueinander.
 - `step/` ist für CAD.
 
@@ -54,7 +54,9 @@ Die Karten und Wortstreifen brauchen einen Drucker mit Farbwechsel. Halter und P
 2. **Halter:** fünf Stück, stehend wie in der 3MF ausgerichtet, ohne Stützen. Brim einschalten.
 3. **Karten und Wortstreifen:** Filament 1 weiß, Filament 2 rot. Die rote Seite liegt auf dem Druckbett.
 
-Halter und Karten nur aus demselben Stand zusammen verwenden, Haken und Aussparung sind aufeinander abgestimmt.
+Erst `karten-test.3mf` drucken und am ersten Halter einhängen, dann den Rest.
+
+**Änderung vom 01.01.2027:** Die Aussparung der Karten ist jetzt rechteckig. Mit den früheren schrägen Ecken blieben gedruckte Karten durch Reibung schief hängen. Nur die Karten sind neu, schon gedruckte Halter passen weiter.
 
 ### Montieren
 

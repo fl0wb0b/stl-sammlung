@@ -7,8 +7,8 @@ part "Windeln rot" {
   // Red front, with the picture and the word left open for the white.
   sketch front_plan on xz(0.5 mm) {
     card = rect(34 mm, 42 mm, center: [0, -16 mm], corner: 4 mm)
-    // Sloped shoulders that rest on the hook's.
-    slot_hole = polygon([[-7.6 mm, 0.4 mm], [7.6 mm, 0.4 mm], [11.3 mm, -3.3 mm], [11.3 mm, -9 mm], [-11.3 mm, -9 mm], [-11.3 mm, -3.3 mm]], corner: [0, 0, 0, 0.8 mm, 0.8 mm, 0])
+    // why: a straight top edge rests flat on the hook, so the card swings level by itself. Sloped shoulders jammed at a tilt when printed.
+    slot_hole = rect(23.2 mm, 9.3 mm, center: [0, -4.65 mm], corner: 0.4 mm)
     art = polygon([[-9.5 mm, -12 mm], [9.5 mm, -12 mm], [9.5 mm, -16 mm], [5 mm, -18.5 mm], [3.4 mm, -24 mm], [-3.4 mm, -24 mm], [-5 mm, -18.5 mm], [-9.5 mm, -16 mm]], corner: 0.8 mm)
     words = text("Windeln", height: 5 mm, font: bold, at: [0, -33 mm], align: center)
     motif = art + words
